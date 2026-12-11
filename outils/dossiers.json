@@ -161,7 +161,6 @@
           "prep/technique-lacher.html",
           "rifle/le-lacher.html",
           "tar/technique.html#lacher",
-          "prep/technique-visee-lacher.html",
           "pistol/manuel-fftir.html#mf-lacher"
         ]
       },
@@ -297,6 +296,364 @@
           "rifle/progression-pedagogique.html#pr-gag",
           "edt/progression-pedagogique.html#pg-gag",
           "prep/journal-main-gauche.html"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visee",
+    "titre": [
+      "La visée",
+      "Aiming",
+      "Das Zielen",
+      "La puntería",
+      "La mira",
+      "A pontaria"
+    ],
+    "intro": [
+      "Tous les liens des sites MonTirSportif sur la visée : le guidon net, la cible floue.",
+      "Every MonTirSportif link about aiming: sharp front sight, blurred target.",
+      "Alle MonTirSportif-Links zum Zielen: scharfes Korn, unscharfe Scheibe.",
+      "Todos los enlaces de MonTirSportif sobre la puntería: el punto de mira nítido, la diana borrosa.",
+      "Tutti i link di MonTirSportif sulla mira: mirino nitido, bersaglio sfocato.",
+      "Todas as ligações MonTirSportif sobre a pontaria: a massa de mira nítida, o alvo desfocado."
+    ],
+    "groupes": [
+      {
+        "titre": [
+          "Les pages de référence",
+          "Key pages",
+          "Die wichtigsten Seiten",
+          "Las páginas de referencia",
+          "Le pagine di riferimento",
+          "As páginas de referência"
+        ],
+        "sous": [
+          "Pour commencer : la visée au pistolet, aux armes de poing et aux armes longues.",
+          "To start: aiming with pistol, handguns and long guns.",
+          "Zum Einstieg: Zielen mit Pistole, Kurz- und Langwaffen.",
+          "Para empezar: la puntería con pistola, armas cortas y armas largas.",
+          "Per iniziare: la mira con pistola, armi corte e armi lunghe.",
+          "Para começar: a pontaria com pistola, armas curtas e armas longas."
+        ],
+        "liens": [
+          "prep/technique-visee.html",
+          "tar/technique.html#poing-visee",
+          "pistol/manuel-fftir.html#mf-visee"
+        ]
+      },
+      {
+        "titre": [
+          "Comprendre la visée",
+          "Understanding aiming",
+          "Das Zielen verstehen",
+          "Entender la puntería",
+          "Capire la mira",
+          "Compreender a pontaria"
+        ],
+        "sous": [
+          "Guidon, cran de mire, marge de blanc, regard et point naturel de visée.",
+          "Front sight, rear sight, white margin, gaze and natural point of aim.",
+          "Korn, Kimme, Weißrand, Blick und natürlicher Zielpunkt.",
+          "Punto de mira, alza, margen blanco, mirada y punto natural de puntería.",
+          "Mirino, tacca di mira, margine bianco, sguardo e punto naturale di mira.",
+          "Massa de mira, alça, margem branca, olhar e ponto natural de pontaria."
+        ],
+        "liens": [
+          "prep/technique-visee.html#visee",
+          "prep/technique-visee.html#visee-erreurs",
+          "prep/technique-visee.html#visee-detail",
+          "prep/technique-visee.html#adv-marge",
+          "prep/technique-visee.html#erreurs-visee-video",
+          "prep/lacher-phases.html#lc-10-1",
+          "prep/la-stabilite.html#st-tete",
+          "rifle/la-position-couche.html#pc-orienter",
+          "rifle/la-position-couche.html#pc-visee",
+          "rifle/la-position-a-genou.html#pg-visee"
+        ]
+      },
+      {
+        "titre": [
+          "Les erreurs",
+          "Mistakes",
+          "Fehler",
+          "Los errores",
+          "Gli errori",
+          "Os erros"
+        ],
+        "sous": [
+          "Regarder la cible, viser trop longtemps, la mauvaise zone de visée.",
+          "Looking at the target, aiming too long, the wrong aiming area.",
+          "Auf die Scheibe schauen, zu lange zielen, falscher Zielbereich.",
+          "Mirar la diana, apuntar demasiado tiempo, la zona de puntería equivocada.",
+          "Guardare il bersaglio, mirare troppo a lungo, la zona di mira sbagliata.",
+          "Olhar para o alvo, fazer pontaria demasiado tempo, a zona de pontaria errada."
+        ],
+        "liens": [
+          "prep/technique-tenue-annonce.html#erreurs",
+          "prep/scatt.html#scatt-erreurs",
+          "prep/scatt-traces.html#sp-5-1"
+        ]
+      },
+      {
+        "titre": [
+          "S’exercer",
+          "Practising",
+          "Üben",
+          "Practicar",
+          "Esercitarsi",
+          "Praticar"
+        ],
+        "sous": [
+          "Le regard sur le guidon, la visée sur carton blanc, sur la SQ Air et à l’école de tir.",
+          "Eyes on the front sight, aiming on a blank card, on the SQ Air and at shooting school.",
+          "Der Blick aufs Korn, Zielen auf weißer Scheibe, mit der SQ Air und in der Schießschule.",
+          "La mirada en el punto de mira, la puntería sobre cartón blanco, en la SQ Air y en la escuela de tiro.",
+          "Lo sguardo sul mirino, la mira su cartoncino bianco, sulla SQ Air e alla scuola di tiro.",
+          "O olhar na massa de mira, a pontaria em cartão branco, no SQ Air e na escola de tiro."
+        ],
+        "liens": [
+          "prep/technique-visee.html#exercices-visee",
+          "prep/s-entrainer.html#sx-visee",
+          "prep/s-entrainer.html#regard-guidon",
+          "sq/outils-entrainement.html#sq-visee-carton",
+          "sq/outils-entrainement.html#sq-bande-horizontale",
+          "edt/exercices.html#ex-visee"
+        ]
+      },
+      {
+        "titre": [
+          "Les réglages, la vue et les lunettes",
+          "Adjustments, eyesight and glasses",
+          "Einstellungen, Sehen und Brillen",
+          "Ajustes, vista y gafas",
+          "Regolazioni, vista e occhiali",
+          "Afinações, visão e óculos"
+        ],
+        "sous": [
+          "Régler ses organes de visée, les clics, les filtres et la vue du tireur.",
+          "Adjusting the sights, clicks, filters and the shooter’s eyesight.",
+          "Visierung einstellen, Klicks, Filter und das Sehvermögen des Schützen.",
+          "Ajustar los elementos de puntería, los clics, los filtros y la vista del tirador.",
+          "Regolare gli organi di mira, i clic, i filtri e la vista del tiratore.",
+          "Afinar os órgãos de pontaria, os cliques, os filtros e a visão do atirador."
+        ],
+        "liens": [
+          "prep/materiel-arme.html#reglages",
+          "prep/materiel-arme.html#reglage-clics",
+          "pistol/reglage-clics.html",
+          "sq/reglage-clics.html",
+          "prep/materiel-equipement.html#filtres",
+          "prep/materiel-equipement.html#protections-oculaires",
+          "prep/materiel-equipement.html#vue-tir",
+          "tar/techniques-tar.html#lunettes",
+          "prep/physique-exercices.html#yeux"
+        ]
+      },
+      {
+        "titre": [
+          "Enseigner",
+          "Teaching",
+          "Lehren",
+          "Enseñar",
+          "Insegnare",
+          "Ensinar"
+        ],
+        "sous": [
+          "La visée dans la progression pédagogique.",
+          "Aiming in the teaching progression.",
+          "Das Zielen im didaktischen Aufbau.",
+          "La puntería en la progresión pedagógica.",
+          "La mira nella progressione didattica.",
+          "A pontaria na progressão pedagógica."
+        ],
+        "liens": [
+          "prep/progression-pedagogique.html#pp-gag",
+          "rifle/progression-pedagogique.html#pr-gag",
+          "edt/progression-pedagogique.html#pg-gag"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "position",
+    "titre": [
+      "La position",
+      "Stance and position",
+      "Der Anschlag",
+      "La posición",
+      "La posizione",
+      "A posição"
+    ],
+    "intro": [
+      "Tous les liens des sites MonTirSportif sur la position : un socle stable, naturel et toujours le même.",
+      "Every MonTirSportif link about stance and position: a stable, natural base that is always the same.",
+      "Alle MonTirSportif-Links zum Anschlag: eine stabile, natürliche und immer gleiche Grundlage.",
+      "Todos los enlaces de MonTirSportif sobre la posición: una base estable, natural y siempre la misma.",
+      "Tutti i link di MonTirSportif sulla posizione: una base stabile, naturale e sempre uguale.",
+      "Todas as ligações MonTirSportif sobre a posição: uma base estável, natural e sempre igual."
+    ],
+    "groupes": [
+      {
+        "titre": [
+          "Les pages de référence",
+          "Key pages",
+          "Die wichtigsten Seiten",
+          "Las páginas de referencia",
+          "Le pagine di riferimento",
+          "As páginas de referência"
+        ],
+        "sous": [
+          "Au pistolet, à la carabine (debout, à genou, couché) et au TAR.",
+          "Pistol, rifle (standing, kneeling, prone) and service arms.",
+          "Pistole, Gewehr (stehend, kniend, liegend) und Ordonnanzwaffen.",
+          "Pistola, carabina (de pie, de rodillas, tendido) y armas reglamentarias.",
+          "Pistola, carabina (in piedi, in ginocchio, a terra) e armi d’ordinanza.",
+          "Pistola, carabina (de pé, de joelhos, deitado) e armas regulamentares."
+        ],
+        "liens": [
+          "prep/technique-fondamentaux.html",
+          "prep/la-stabilite.html",
+          "rifle/la-position-debout.html",
+          "rifle/la-position-a-genou.html",
+          "rifle/la-position-couche.html",
+          "tar/technique.html#poing-position",
+          "tar/technique.html#longues-position",
+          "pistol/manuel-fftir.html#mf-position"
+        ]
+      },
+      {
+        "titre": [
+          "Construire sa position",
+          "Building your stance",
+          "Den Anschlag aufbauen",
+          "Construir la posición",
+          "Costruire la posizione",
+          "Construir a posição"
+        ],
+        "sous": [
+          "Les pieds, le bassin, la tête, le placement face à la cible.",
+          "Feet, pelvis, head, alignment with the target.",
+          "Füße, Becken, Kopf, Ausrichtung zur Scheibe.",
+          "Los pies, la pelvis, la cabeza, la colocación frente a la diana.",
+          "I piedi, il bacino, la testa, il posizionamento rispetto al bersaglio.",
+          "Os pés, a bacia, a cabeça, o posicionamento face ao alvo."
+        ],
+        "liens": [
+          "prep/technique-fondamentaux.html#position",
+          "prep/technique-fondamentaux.html#position-loupe",
+          "prep/technique-fondamentaux.html#position-qualites",
+          "prep/technique-fondamentaux.html#placement",
+          "prep/la-stabilite.html#st-mecanique",
+          "prep/la-stabilite.html#st-bassin",
+          "prep/la-stabilite.html#st-tete",
+          "rifle/la-position-debout.html#pd-pieds",
+          "rifle/la-position-debout.html#pd-bassin"
+        ]
+      },
+      {
+        "titre": [
+          "La prise en main et la crosse",
+          "Grip and grip shape",
+          "Griff und Griffschale",
+          "La empuñadura y la culata",
+          "L’impugnatura e il calcio",
+          "A empunhadura e a coronha"
+        ],
+        "sous": [
+          "Tenir l’arme toujours de la même façon, chausser et adapter sa crosse.",
+          "Holding the gun the same way every time, fitting and adapting the grip.",
+          "Die Waffe immer gleich halten, die Griffschale anpassen.",
+          "Sujetar el arma siempre igual, calzar y adaptar la culata.",
+          "Tenere l’arma sempre allo stesso modo, calzare e adattare il calcio.",
+          "Segurar a arma sempre da mesma forma, calçar e adaptar a coronha."
+        ],
+        "liens": [
+          "prep/technique-fondamentaux.html#prise",
+          "prep/technique-fondamentaux.html#chausser",
+          "prep/technique-fondamentaux.html#chausser-rink",
+          "prep/materiel-crosse.html",
+          "prep/lacher-detente.html#lc-5",
+          "tar/technique.html#poing-prise"
+        ]
+      },
+      {
+        "titre": [
+          "S’exercer",
+          "Practising",
+          "Üben",
+          "Practicar",
+          "Esercitarsi",
+          "Praticar"
+        ],
+        "sous": [
+          "Construire, tester et stabiliser sa position, à sec ou au stand.",
+          "Building, testing and stabilising your stance, dry or at the range.",
+          "Den Anschlag aufbauen, testen und stabilisieren, trocken oder am Stand.",
+          "Construir, probar y estabilizar la posición, en seco o en la galería.",
+          "Costruire, provare e stabilizzare la posizione, a secco o al poligono.",
+          "Construir, testar e estabilizar a posição, a seco ou na carreira de tiro."
+        ],
+        "liens": [
+          "prep/s-entrainer.html#sx-position",
+          "prep/s-entrainer.html#sx-placement",
+          "prep/s-entrainer.html#stabilite-carton-blanc",
+          "prep/physique-stabilite.html#stabilite",
+          "prep/physique-exercices.html#ph4",
+          "sq/outils-entrainement.html#sq-bandes-verticales",
+          "edt/exercices.html#ex-position"
+        ]
+      },
+      {
+        "titre": [
+          "Selon l’épreuve et le public",
+          "By event and audience",
+          "Nach Disziplin und Zielgruppe",
+          "Según la prueba y el público",
+          "Secondo la gara e il pubblico",
+          "Consoante a prova e o público"
+        ],
+        "sous": [
+          "La position « prêt » au 25 m, les jeunes, le TAR, les positions contrôlées.",
+          "The “ready” position at 25 m, young shooters, service arms, checked positions.",
+          "Die Fertighaltung auf 25 m, junge Schützen, Ordonnanzwaffen, kontrollierte Anschläge.",
+          "La posición de «preparado» a 25 m, los jóvenes, el TAR, las posiciones controladas.",
+          "La posizione di «pronto» a 25 m, i giovani, il TAR, le posizioni controllate.",
+          "A posição de «pronto» a 25 m, os jovens, o TAR, as posições controladas."
+        ],
+        "liens": [
+          "pistol/epreuves/pistolet-25m.html#p25-pret",
+          "pistol/epreuves/vitesse-olympique.html#vo-pret",
+          "edt/epreuves/pistolet-precision.html#pistol-position",
+          "edt/epreuves/carabine-precision.html#carabi-position",
+          "edt/animer-une-seance.html#as-aides",
+          "tar/techniques-tar.html#vitesse-reglementaire",
+          "rifle/epreuves/carabine-50m-3x40.html#carabi-controles"
+        ]
+      },
+      {
+        "titre": [
+          "Mesurer et enseigner",
+          "Measuring and teaching",
+          "Messen und lehren",
+          "Medir y enseñar",
+          "Misurare e insegnare",
+          "Medir e ensinar"
+        ],
+        "sous": [
+          "La stabilité vue par le SCATT et la position dans la progression pédagogique.",
+          "Stability as seen by the SCATT, and stance in the teaching progression.",
+          "Die Stabilität im SCATT und der Anschlag im didaktischen Aufbau.",
+          "La estabilidad vista por el SCATT y la posición en la progresión pedagógica.",
+          "La stabilità vista dallo SCATT e la posizione nella progressione didattica.",
+          "A estabilidade vista pelo SCATT e a posição na progressão pedagógica."
+        ],
+        "liens": [
+          "prep/scatt-traces.html#sp-5",
+          "prep/scatt-traces.html#sp-5-3",
+          "prep/progression-pedagogique.html#pp-gag",
+          "rifle/progression-pedagogique.html#pr-gag",
+          "edt/progression-pedagogique.html#pg-gag"
         ]
       }
     ]
