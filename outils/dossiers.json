@@ -1,0 +1,304 @@
+[
+  {
+    "id": "annonce",
+    "titre": [
+      "L’annonce",
+      "Shot calling",
+      "Die Schussansage",
+      "El anuncio del disparo",
+      "La chiamata del colpo",
+      "O anúncio do disparo"
+    ],
+    "intro": [
+      "Tous les liens des sites MonTirSportif sur l’annonce : dire où est parti le coup avant de regarder la cible.",
+      "Every MonTirSportif link about shot calling: saying where the shot went before looking at the target.",
+      "Alle MonTirSportif-Links zur Schussansage: sagen, wo der Schuss sitzt, bevor man auf die Scheibe schaut.",
+      "Todos los enlaces de MonTirSportif sobre el anuncio del disparo: decir dónde ha ido el disparo antes de mirar la diana.",
+      "Tutti i link di MonTirSportif sulla chiamata del colpo: dire dove è andato il colpo prima di guardare il bersaglio.",
+      "Todas as ligações MonTirSportif sobre o anúncio do disparo: dizer onde foi o tiro antes de olhar para o alvo."
+    ],
+    "groupes": [
+      {
+        "titre": [
+          "L’application Mon annonce",
+          "The Shot calling app",
+          "Die App Schussansage",
+          "La aplicación Anuncio",
+          "L’app Chiamata",
+          "A aplicação Anúncio"
+        ],
+        "sous": [
+          "La même application sur chaque site : prenez celle de votre discipline.",
+          "The same app on every site: pick the one for your discipline.",
+          "Dieselbe App auf jeder Website: nehmen Sie die Ihrer Disziplin.",
+          "La misma aplicación en cada sitio: elija la de su disciplina.",
+          "La stessa app su ogni sito: scegli quella della tua disciplina.",
+          "A mesma aplicação em cada site: escolha a da sua disciplina."
+        ],
+        "liens": [
+          "pistol/annonce.html",
+          "rifle/annonce.html",
+          "sq/annonce.html",
+          "edt/annonce.html",
+          "tar/annonce.html",
+          "handi/annonce.html",
+          "pistol/outils.html#annonce-outil"
+        ]
+      },
+      {
+        "titre": [
+          "Comprendre l’annonce",
+          "Understanding shot calling",
+          "Die Schussansage verstehen",
+          "Entender el anuncio",
+          "Capire la chiamata",
+          "Compreender o anúncio"
+        ],
+        "sous": [
+          "Ce qu’elle est, pourquoi elle aide, comment la faire.",
+          "What it is, why it helps, how to do it.",
+          "Was sie ist, warum sie hilft, wie man sie macht.",
+          "Qué es, por qué ayuda, cómo hacerlo.",
+          "Cos’è, perché aiuta, come farla.",
+          "O que é, porque ajuda, como fazer."
+        ],
+        "liens": [
+          "prep/technique-tenue-annonce.html#annonce",
+          "prep/technique-tenue-annonce.html#tenue-annonce",
+          "prep/lacher-phases.html#lc-10",
+          "prep/lacher-phases.html#lc-10-2",
+          "pistol/bensport.html#bs-la-tenue-et-l-annonce",
+          "pistol/bensport.html#bs-les-vertus-de-la-tenue-et-de-l-annonce"
+        ]
+      },
+      {
+        "titre": [
+          "S’exercer",
+          "Practising",
+          "Üben",
+          "Practicar",
+          "Esercitarsi",
+          "Praticar"
+        ],
+        "sous": [
+          "Des exercices pour travailler l’annonce, à la cible papier ou électronique.",
+          "Exercises to work on calling, on paper or electronic targets.",
+          "Übungen zur Schussansage, auf Papier- oder elektronischen Scheiben.",
+          "Ejercicios para trabajar el anuncio, en diana de papel o electrónica.",
+          "Esercizi per lavorare sulla chiamata, su bersaglio di carta o elettronico.",
+          "Exercícios para trabalhar o anúncio, em alvo de papel ou eletrónico."
+        ],
+        "liens": [
+          "prep/lacher-exercices.html#lc-15",
+          "prep/lacher-exercices.html#lc-15-2",
+          "prep/technique-exercices.html#p3",
+          "sq/outils-entrainement.html#sq-rond-noir",
+          "sq/cible-visuels.html#sq-rond-noir"
+        ]
+      },
+      {
+        "titre": [
+          "Selon la discipline et le public",
+          "By discipline and audience",
+          "Nach Disziplin und Zielgruppe",
+          "Según la disciplina y el público",
+          "Secondo la disciplina e il pubblico",
+          "Consoante a disciplina e o público"
+        ],
+        "sous": [
+          "À la carabine, à l’école de tir et pour les encadrants.",
+          "Rifle, shooting school and coaches.",
+          "Gewehr, Schießschule und Betreuer.",
+          "Carabina, escuela de tiro y monitores.",
+          "Carabina, scuola di tiro e istruttori.",
+          "Carabina, escola de tiro e monitores."
+        ],
+        "liens": [
+          "rifle/la-position-debout.html#pd-sequence",
+          "edt/index.html#encadrants"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lacher",
+    "titre": [
+      "Le lâcher",
+      "The release",
+      "Die Schussabgabe",
+      "El disparo",
+      "Lo scatto",
+      "O disparo"
+    ],
+    "intro": [
+      "Tous les liens des sites MonTirSportif sur le lâcher : presser la détente sans perturber l’arme.",
+      "Every MonTirSportif link about the release: pressing the trigger without disturbing the gun.",
+      "Alle MonTirSportif-Links zur Schussabgabe: den Abzug drücken, ohne die Waffe zu stören.",
+      "Todos los enlaces de MonTirSportif sobre el disparo: presionar el disparador sin perturbar el arma.",
+      "Tutti i link di MonTirSportif sullo scatto: premere il grilletto senza disturbare l’arma.",
+      "Todas as ligações MonTirSportif sobre o disparo: pressionar o gatilho sem perturbar a arma."
+    ],
+    "groupes": [
+      {
+        "titre": [
+          "Les pages de référence",
+          "Key pages",
+          "Die wichtigsten Seiten",
+          "Las páginas de referencia",
+          "Le pagine di riferimento",
+          "As páginas de referência"
+        ],
+        "sous": [
+          "Pour commencer : le lâcher au pistolet, à la carabine et au TAR.",
+          "To start: the release with pistol, rifle and service arms.",
+          "Zum Einstieg: die Schussabgabe mit Pistole, Gewehr und Ordonnanzwaffen.",
+          "Para empezar: el disparo con pistola, carabina y armas reglamentarias.",
+          "Per iniziare: lo scatto con pistola, carabina e armi d’ordinanza.",
+          "Para começar: o disparo com pistola, carabina e armas regulamentares."
+        ],
+        "liens": [
+          "prep/le-lacher.html",
+          "prep/technique-lacher.html",
+          "rifle/le-lacher.html",
+          "tar/technique.html#lacher",
+          "prep/technique-visee-lacher.html",
+          "pistol/manuel-fftir.html#mf-lacher"
+        ]
+      },
+      {
+        "titre": [
+          "Comprendre la détente et le lâcher",
+          "Understanding the trigger and the release",
+          "Abzug und Schussabgabe verstehen",
+          "Entender el disparador y el disparo",
+          "Capire il grilletto e lo scatto",
+          "Compreender o gatilho e o disparo"
+        ],
+        "sous": [
+          "Définition, mécanisme, position du doigt, formes et phases du lâcher.",
+          "Definition, mechanism, finger position, forms and phases of the release.",
+          "Definition, Mechanik, Fingerposition, Formen und Phasen der Schussabgabe.",
+          "Definición, mecanismo, posición del dedo, formas y fases del disparo.",
+          "Definizione, meccanismo, posizione del dito, forme e fasi dello scatto.",
+          "Definição, mecanismo, posição do dedo, formas e fases do disparo."
+        ],
+        "liens": [
+          "prep/lacher-detente.html#lc-2",
+          "prep/lacher-detente.html#lc-3",
+          "prep/position-du-doigt.html#doigt-detente",
+          "prep/lacher-formes.html#lc-7",
+          "prep/lacher-phases.html#lc-8",
+          "prep/technique-lacher.html#lacher-types",
+          "rifle/le-lacher.html#rl-continue",
+          "rifle/le-lacher.html#rl-preparation"
+        ]
+      },
+      {
+        "titre": [
+          "Les erreurs et leurs causes",
+          "Mistakes and their causes",
+          "Fehler und ihre Ursachen",
+          "Los errores y sus causas",
+          "Gli errori e le loro cause",
+          "Os erros e as suas causas"
+        ],
+        "sous": [
+          "Coup de doigt, doigt de bois, et ce que montre le SCATT.",
+          "Trigger jerk, frozen finger, and what the SCATT shows.",
+          "Abzugsreißen, „Holzfinger“ und was der SCATT zeigt.",
+          "Golpe de dedo, dedo de madera y lo que muestra el SCATT.",
+          "Strappo, dito di legno e ciò che mostra lo SCATT.",
+          "Golpe de dedo, dedo de madeira e o que o SCATT mostra."
+        ],
+        "liens": [
+          "prep/lacher-formes.html#lc-6",
+          "prep/lacher-formes.html#lc-6-1",
+          "prep/lacher-formes.html#lc-6-2",
+          "prep/technique-tenue-annonce.html#erreurs",
+          "prep/scatt.html#scatt-erreurs",
+          "prep/scatt-traces.html#sp-6"
+        ]
+      },
+      {
+        "titre": [
+          "S’exercer",
+          "Practising",
+          "Üben",
+          "Practicar",
+          "Esercitarsi",
+          "Praticar"
+        ],
+        "sous": [
+          "Exercices à sec, sur carton blanc, sur cible électronique et à l’école de tir.",
+          "Dry-fire, blank-card, electronic-target and shooting-school exercises.",
+          "Trockenübungen, weiße Scheibe, elektronische Scheibe und Schießschule.",
+          "Ejercicios en seco, sobre cartón blanco, en diana electrónica y en la escuela de tiro.",
+          "Esercizi a secco, su cartoncino bianco, su bersaglio elettronico e alla scuola di tiro.",
+          "Exercícios a seco, em cartão branco, em alvo eletrónico e na escola de tiro."
+        ],
+        "liens": [
+          "prep/s-entrainer.html#sx-lacher",
+          "prep/s-entrainer.html#sx-lacher-pression",
+          "prep/s-entrainer.html#lacher-carton-blanc",
+          "prep/lacher-exercices.html",
+          "prep/lacher-exercices.html#lc-14-7",
+          "prep/technique-exercices.html#p3",
+          "rifle/le-lacher.html#rl-exercices",
+          "sq/outils-entrainement.html#sq-lacher-carton",
+          "edt/exercices.html#ex-lacher"
+        ]
+      },
+      {
+        "titre": [
+          "Le matériel et les réglages",
+          "Equipment and adjustments",
+          "Ausrüstung und Einstellungen",
+          "El material y los ajustes",
+          "Attrezzatura e regolazioni",
+          "Material e afinações"
+        ],
+        "sous": [
+          "Régler sa détente, comprendre sa mécanique, adapter le matériel.",
+          "Adjusting the trigger, understanding its mechanism, adapting equipment.",
+          "Den Abzug einstellen, seine Mechanik verstehen, die Ausrüstung anpassen.",
+          "Ajustar el disparador, entender su mecánica, adaptar el material.",
+          "Regolare il grilletto, capirne la meccanica, adattare l’attrezzatura.",
+          "Afinar o gatilho, compreender a sua mecânica, adaptar o material."
+        ],
+        "liens": [
+          "prep/materiel-arme.html#regler-detente-hausse",
+          "prep/materiel-arme.html#detente-pas-a-pas",
+          "prep/materiel-arme.html#detente-mecanisme",
+          "prep/lacher-phases.html#lc-12",
+          "rifle/le-lacher.html#rl-poids",
+          "rifle/reglage-de-la-carabine.html#rc-main",
+          "handi/index.html#materiel"
+        ]
+      },
+      {
+        "titre": [
+          "Enseigner et témoigner",
+          "Teaching and first-hand accounts",
+          "Lehren und Erfahrungsberichte",
+          "Enseñar y testimonios",
+          "Insegnare e testimonianze",
+          "Ensinar e testemunhos"
+        ],
+        "sous": [
+          "La progression pédagogique, et le journal d’un tireur qui réapprend à lâcher.",
+          "Teaching progression, and the diary of a shooter relearning the release.",
+          "Der didaktische Aufbau und das Tagebuch eines Schützen, der die Schussabgabe neu lernt.",
+          "La progresión pedagógica y el diario de un tirador que reaprende a disparar.",
+          "La progressione didattica e il diario di un tiratore che reimpara lo scatto.",
+          "A progressão pedagógica e o diário de um atirador que reaprende o disparo."
+        ],
+        "liens": [
+          "prep/progression-pedagogique.html#pp-gag",
+          "rifle/progression-pedagogique.html#pr-gag",
+          "edt/progression-pedagogique.html#pg-gag",
+          "prep/journal-main-gauche.html"
+        ]
+      }
+    ]
+  }
+]

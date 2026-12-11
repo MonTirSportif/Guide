@@ -8,6 +8,7 @@
   /* ---------- Textes de l'interface ---------- */
   var T = {
     fr: {
+      dossiers: 'Les dossiers', dossiersSous: 'Tous les liens sur un même sujet, réunis depuis tous les sites.', liens: 'liens',
       titre: 'Le guide MonTirSportif', accroche: 'Toutes les pages des sites MonTirSportif au même endroit : cherchez, suivez un parcours ou parcourez site par site.',
       chercher: 'Que cherchez-vous ? Lâcher, crosse, SCATT, école de tir…', effacer: 'Effacer',
       parcours: 'Par où commencer ?', parcoursSous: 'Choisissez ce qui vous ressemble : quelques pages pour bien démarrer.',
@@ -18,6 +19,7 @@
       langue: 'Langue', retour: 'Voir tous les sites'
     },
     en: {
+      dossiers: 'Collections', dossiersSous: 'Every link on one topic, gathered from all the sites.', liens: 'links',
       titre: 'The MonTirSportif guide', accroche: 'Every page of the MonTirSportif sites in one place: search, follow a path or browse site by site.',
       chercher: 'What are you looking for? Release, grip, SCATT, shooting school…', effacer: 'Clear',
       parcours: 'Where to start?', parcoursSous: 'Pick what sounds like you: a few pages to get going.',
@@ -28,6 +30,7 @@
       langue: 'Language', retour: 'See all sites'
     },
     de: {
+      dossiers: 'Themensammlungen', dossiersSous: 'Alle Links zu einem Thema, aus allen Websites zusammengetragen.', liens: 'Links',
       titre: 'Der MonTirSportif-Wegweiser', accroche: 'Alle Seiten der MonTirSportif-Websites an einem Ort: suchen, einem Weg folgen oder Website für Website stöbern.',
       chercher: 'Was suchen Sie? Abzug, Griff, SCATT, Schießschule…', effacer: 'Löschen',
       parcours: 'Wo anfangen?', parcoursSous: 'Wählen Sie, was zu Ihnen passt: ein paar Seiten für den Einstieg.',
@@ -38,6 +41,7 @@
       langue: 'Sprache', retour: 'Alle Websites anzeigen'
     },
     es: {
+      dossiers: 'Dossiers', dossiersSous: 'Todos los enlaces sobre un mismo tema, reunidos de todos los sitios.', liens: 'enlaces',
       titre: 'La guía MonTirSportif', accroche: 'Todas las páginas de los sitios MonTirSportif en un solo lugar: busque, siga un recorrido o explore sitio por sitio.',
       chercher: '¿Qué busca? Disparo, empuñadura, SCATT, escuela de tiro…', effacer: 'Borrar',
       parcours: '¿Por dónde empezar?', parcoursSous: 'Elija lo que se le parezca: unas páginas para empezar bien.',
@@ -48,6 +52,7 @@
       langue: 'Idioma', retour: 'Ver todos los sitios'
     },
     it: {
+      dossiers: 'Raccolte', dossiersSous: 'Tutti i link su uno stesso tema, raccolti da tutti i siti.', liens: 'link',
       titre: 'La guida MonTirSportif', accroche: 'Tutte le pagine dei siti MonTirSportif in un unico posto: cerca, segui un percorso o esplora sito per sito.',
       chercher: 'Cosa cerchi? Scatto, impugnatura, SCATT, scuola di tiro…', effacer: 'Cancella',
       parcours: 'Da dove cominciare?', parcoursSous: 'Scegli ciò che ti somiglia: qualche pagina per partire bene.',
@@ -58,6 +63,7 @@
       langue: 'Lingua', retour: 'Vedi tutti i siti'
     },
     pt: {
+      dossiers: 'Dossiês', dossiersSous: 'Todas as ligações sobre um mesmo tema, reunidas de todos os sites.', liens: 'ligações',
       titre: 'O guia MonTirSportif', accroche: 'Todas as páginas dos sites MonTirSportif num só lugar: pesquise, siga um percurso ou explore site a site.',
       chercher: 'O que procura? Disparo, empunhadura, SCATT, escola de tiro…', effacer: 'Limpar',
       parcours: 'Por onde começar?', parcoursSous: 'Escolha o que mais se parece consigo: algumas páginas para começar bem.',
@@ -220,7 +226,7 @@
     document.documentElement.lang = lang;
     document.title = t.titre + ' – MonTirSportif';
     $('#logo').src = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp';
-    [['#h-titre', 'titre'], ['#h-accroche', 'accroche'], ['#t-parcours', 'parcours'], ['#t-parcours-sous', 'parcoursSous'], ['#t-sites', 'sites'], ['#t-sites-sous', 'sitesSous']]
+    [['#t-dossiers', 'dossiers'], ['#t-dossiers-sous', 'dossiersSous'], ['#h-titre', 'titre'], ['#h-accroche', 'accroche'], ['#t-parcours', 'parcours'], ['#t-parcours-sous', 'parcoursSous'], ['#t-sites', 'sites'], ['#t-sites-sous', 'sitesSous']]
       .forEach(function (x) { $(x[0]).textContent = t[x[1]]; });
     inp.placeholder = t.chercher; inp.setAttribute('aria-label', t.chercher);
     $('#effacer').textContent = t.effacer;
@@ -237,6 +243,12 @@
   function demarrer() {
     textes();
     etat.textContent = t.chargement;
+    fetch('data/dossiers-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      $('#dossiers-liste').innerHTML = (d.dossiers || []).map(function (x) {
+        var n = x.groupes.reduce(function (a, g) { return a + g.liens.length; }, 0);
+        return '<a class="st dos" href="' + esc(x.id) + '.html?lang=' + lang + '" style="text-decoration:none"><b>' + esc(x.titre) + '</b><small>' + esc(x.intro) + '</small><i>' + n + ' ' + esc(t.liens) + '</i></a>';
+      }).join('');
+    }).catch(function () {});
     var attentes = [charger(lang)]; if (lang !== 'fr') attentes.push(charger('fr'));
     Promise.all(attentes).then(function (r) {
       data = r[0].pages; maj = r[0].maj;

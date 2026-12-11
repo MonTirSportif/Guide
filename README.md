@@ -8,3 +8,11 @@ https://guide.montirsportif.com/ — toutes les pages des sites MonTirSportif au
 - `.github/workflows/guide.yml` : relance cette construction chaque nuit.
 
 Les parcours (« Par où commencer ? ») se modifient dans `js/guide.js`, liste `PARCOURS`.
+
+## Dossiers thématiques
+
+`annonce.html`, `lacher.html`… : tous les liens sur un sujet, réunis depuis tous les sites.
+La liste des liens se modifie dans `outils/dossiers.json` (format `site/page.html#ancre`) ;
+chaque nuit, `outils/construire.py` trouve la version traduite de chaque page et ses vrais titres
+(`data/dossiers-XX.json`). Pour un nouveau dossier : l'ajouter à `dossiers.json` et copier
+`annonce.html` sous le nouveau nom, en changeant `data-dossier` et les textes de l'en-tête.

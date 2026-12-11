@@ -92,3 +92,58 @@ for lg in LANGUES:
     with open(f"data/pages-{lg}.json", "w", encoding="utf-8") as f:
         json.dump({"maj": jour, "pages": toutes}, f, ensure_ascii=False, separators=(",", ":"))
     print(lg, len(toutes), "pages", sum(len(p["sec"]) for p in toutes), "sections", os.path.getsize(f"data/pages-{lg}.json") // 1024, "ko")
+
+
+# ---------- Dossiers thématiques (outils/dossiers.json) ----------
+def titre_section(fichier, ancre):
+    """Texte du titre (h2/h3, ou premier gras) qui suit l'élément id=ancre."""
+    try:
+        h = open(fichier, encoding="utf-8").read()
+    except OSError:
+        return ""
+    import html as _h
+    m = re.search(r'id="' + re.escape(ancre) + r'"', h)
+    if not m:
+        return ""
+    debut = h.rfind("<", 0, m.start())
+    bout = h[debut: debut + 3000]
+    t = re.search(r"<h[234][^>]*>(.*?)</h[234]>", bout, re.S) or re.search(r"<(?:b|strong|summary)[^>]*>(.*?)</(?:b|strong|summary)>", bout, re.S)
+    if not t:
+        return ""
+    return _h.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t.group(1)))).strip().rstrip(" →")
+
+
+chemin_dossiers = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dossiers.json")
+if os.path.exists(chemin_dossiers):
+    dossiers = json.load(open(chemin_dossiers, encoding="utf-8"))
+    for i, lg in enumerate(LANGUES):
+        sortie = []
+        for d in dossiers:
+            groupes = []
+            for g in d["groupes"]:
+                liens = []
+                for lien in g["liens"]:
+                    site, rest = lien.split("/", 1)
+                    chemin, _, ancre = rest.partition("#")
+                    dossier = os.path.join(RACINE, site)
+                    local = chemin
+                    if lg != "fr" and os.path.exists(os.path.join(dossier, lg, chemin)):
+                        local = lg + "/" + chemin
+                    fichier = os.path.join(dossier, local)
+                    if not os.path.exists(fichier):
+                        print("lien introuvable :", lien)
+                        continue
+                    page = titre_html(fichier)
+                    sec = titre_section(fichier, ancre) if ancre else ""
+                    url = f"https://{site}.montirsportif.com/{local}" + ("#" + ancre if ancre else "")
+                    e = {"s": site, "u": url, "t": sec or page}
+                    if sec and page:
+                        e["p"] = page
+                    if lg != "fr" and not local.startswith(lg + "/"):
+                        e["fr"] = 1
+                    liens.append(e)
+                groupes.append({"titre": g["titre"][i], "sous": g["sous"][i], "liens": liens})
+            sortie.append({"id": d["id"], "titre": d["titre"][i], "intro": d["intro"][i], "groupes": groupes})
+        with open(f"data/dossiers-{lg}.json", "w", encoding="utf-8") as f:
+            json.dump({"maj": jour, "dossiers": sortie}, f, ensure_ascii=False, separators=(",", ":"))
+    print("dossiers :", len(dossiers))
