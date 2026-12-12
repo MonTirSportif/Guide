@@ -131,6 +131,7 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   function choisirLangue() {
+    if (LANGS.indexOf(window.MTS_GL) >= 0) return window.MTS_GL;  /* la langue de l’adresse (/en/, /de/…) */
     var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
     if (LANGS.indexOf(q) >= 0) return q;
     var m = lsGet('mts-guide-lang'); if (LANGS.indexOf(m) >= 0) return m;

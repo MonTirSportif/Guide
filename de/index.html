@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!--mts-langues-->
+<base href="/">
+<script>window.MTS_GL='de';(function(){try{var p=new URLSearchParams(location.search),l=(p.get('lang')||'').toLowerCase();if(/^(fr|en|de|es|it|pt)$/.test(l)&&l!==window.MTS_GL){p.delete('lang');var f=location.pathname.replace(/^\/(en|de|es|it|pt)\//,'/').replace(/^\//,'').replace(/^index\.html$/,'');var s=p.toString();location.replace('/'+(l==='fr'?'':l+'/')+f+(s?'?'+s:'')+location.hash);}}catch(e){}})();</script>
+<link rel="alternate" hreflang="fr" href="https://guide.montirsportif.com/">
+<link rel="alternate" hreflang="en" href="https://guide.montirsportif.com/en/">
+<link rel="alternate" hreflang="de" href="https://guide.montirsportif.com/de/">
+<link rel="alternate" hreflang="es" href="https://guide.montirsportif.com/es/">
+<link rel="alternate" hreflang="it" href="https://guide.montirsportif.com/it/">
+<link rel="alternate" hreflang="pt" href="https://guide.montirsportif.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://guide.montirsportif.com/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pt_PT">
+<!--/mts-langues-->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der MonTirSportif-Wegweiser</title>
+<meta name="description" content="Der MonTirSportif-Wegweiser: alle Seiten der Sportschieß-Websites von MonTirSportif an einem Ort, in 6 Sprachen. Suchen oder Website für Website stöbern.">
+<link rel="canonical" href="https://guide.montirsportif.com/de/">
+<meta property="og:title" content="Der MonTirSportif-Wegweiser">
+<meta property="og:description" content="Der MonTirSportif-Wegweiser: alle Seiten der Sportschieß-Websites von MonTirSportif an einem Ort, in 6 Sprachen. Suchen oder Website für Website stöbern.">
+<meta property="og:url" content="https://guide.montirsportif.com/de/">
+<meta property="og:image" content="https://guide.montirsportif.com/img/partage-accueil.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e9ecf0">
+<link rel="icon" type="image/png" href="img/coeur.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/guide.css?v=21">
+</head>
+<body>
+<a class="skip" href="de/#q">Aller à la recherche</a>
+<header class="top">
+  <a class="logo" href="./"><img id="logo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
+  <div class="top-d"><div id="sites-menu" class="sites-menu"></div>
+  <nav id="langues" class="langues" aria-label="Langue">
+    <a href="/" data-l="fr" lang="fr">FR</a><a href="/en/" data-l="en" lang="en">EN</a><a href="/de/" data-l="de" lang="de">DE</a><a href="/es/" data-l="es" lang="es">ES</a><a href="/it/" data-l="it" lang="it">IT</a><a href="/pt/" data-l="pt" lang="pt">PT</a>
+  </nav></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="h-titre">Le guide MonTirSportif</h1>
+    <p id="h-accroche" class="lead">Toutes les pages des sites MonTirSportif au même endroit : cherchez, suivez un parcours ou parcourez site par site.</p>
+    <div class="recherche">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Que cherchez-vous ?" aria-label="Que cherchez-vous ?">
+      <button type="button" id="effacer" hidden>Effacer</button>
+    </div>
+    <p id="etat" class="etat" aria-live="polite"></p>
+    <div id="chiffres" class="chiffres" aria-live="polite"></div>
+    <p class="tout"><a id="lien-themes" href="toutes-les-pages.html">Toutes les pages, par thème →</a></p>
+  </section>
+
+  <section class="bloc accueil">
+    <h2 id="t-dossiers">Les dossiers</h2>
+    <p id="t-dossiers-sous" class="sous">Tous les liens sur un même sujet, réunis depuis tous les sites.</p>
+    <div id="dossiers-liste" class="sites"></div>
+  </section>
+
+  <section class="bloc accueil">
+    <h2 id="t-parcours">Par où commencer ?</h2>
+    <p id="t-parcours-sous" class="sous">Choisissez ce qui vous ressemble : quelques pages pour bien démarrer.</p>
+    <div id="parcours-liste" class="parcours"></div>
+  </section>
+
+  <section class="bloc accueil">
+    <h2 id="t-sites">Les sites</h2>
+    <p id="t-sites-sous" class="sous">Touchez un site pour voir toutes ses pages.</p>
+    <div id="sites-liste" class="sites"></div>
+  </section>
+
+  <section class="bloc accueil" id="nouveautes" hidden>
+    <h2 id="t-nouv">Les nouveautés</h2>
+    <p id="t-nouv-sous" class="sous">Les dernières nouveautés des sites MonTirSportif.</p>
+    <div id="nouv-liste" class="nouv"></div>
+  </section>
+
+  <section class="bloc" id="resultats" aria-live="polite"></section>
+
+  <noscript><p class="bloc">Ce guide a besoin de JavaScript. Toutes les pages restent accessibles depuis chaque site : <a href="https://pistol.montirsportif.com/">site Pistolet</a>.</p></noscript>
+</main>
+
+<footer class="pied">
+  <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
+  <p class="foot-links ap-lien"><a href="a-propos.html">À propos du guide</a></p>
+</footer>
+<script src="js/visuels.js?v=11"></script>
+<script src="js/langues.js?v=2"></script>
+<script src="js/guide.js?v=10"></script>
+<script src="js/sites-menu.js?v=2"></script>
+<script defer src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
+<script defer src="js/fil.js?v=1"></script>
+</body>
+</html>

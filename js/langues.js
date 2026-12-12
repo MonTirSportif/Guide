@@ -36,3 +36,34 @@
   new MutationObserver(maj).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   maj();
 })();
+
+/* Une adresse par langue (/, /en/, /de/, /es/, /it/, /pt/) : le menu des langues ouvre
+   la même page dans l’autre langue, et les liens internes restent dans la langue de la page. */
+(function () {
+  'use strict';
+  var GL = window.MTS_GL; if (!GL) return;
+  var RE = /^(?:\.\/)?([\w-]+\.html)?(\?[^#]*)?(#.*)?$/;
+  function page() { var p = location.pathname.replace(/^\/(en|de|es|it|pt)\//, '/').replace(/^\//, ''); return p === 'index.html' ? '' : p; }
+  function adresse(l, p, q, h) {
+    var s = new URLSearchParams(q || ''); s.delete('lang'); s = s.toString();
+    return '/' + (l === 'fr' ? '' : l + '/') + (p === 'index.html' ? '' : (p || '')) + (s ? '?' + s : '') + (h || '');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('#langues a[data-l]'); if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { localStorage.setItem('mts-guide-lang', a.dataset.l); } catch (x) {}
+    if (a.dataset.l !== GL) location.href = adresse(a.dataset.l, page(), location.search, location.hash);
+  }, true);
+  function corriger(a) {
+    if (a.closest('#langues')) { if (a.dataset.l) { var v = adresse(a.dataset.l, page(), '', ''); if (a.getAttribute('href') !== v) a.setAttribute('href', v); } return; }
+    var h = a.getAttribute('href'); if (!h || /^(?:[a-z]+:|\/\/|\/)/i.test(h)) return;
+    if (h.charAt(0) === '#') { if (GL !== 'fr') a.setAttribute('href', location.pathname + location.search + h); return; }
+    var m = h.match(RE); if (!m || (!m[1] && !m[2] && h !== './' && h !== '')) return;
+    var q = new URLSearchParams(m[2] || ''), l = q.get('lang') || GL;
+    if (!/^(fr|en|de|es|it|pt)$/.test(l)) return;
+    var n = adresse(l, m[1] || '', m[2], m[3]); if (n !== h) a.setAttribute('href', n);
+  }
+  function tout(r) { Array.prototype.forEach.call((r || document).querySelectorAll('a[href]'), corriger); }
+  function go() { tout(); new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) { if (n.matches('a[href]')) corriger(n); tout(n); } }); if (m.type === 'attributes' && m.target.matches('a[href]')) corriger(m.target); }); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] }); }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
