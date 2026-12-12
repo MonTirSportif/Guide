@@ -34,6 +34,28 @@ def titre_html(fichier):
     return t.split(" – ")[0].strip()
 
 
+def description_html(fichier):
+    """Description de la page lue dans sa balise <meta name="description"> (texte rédigé pour la page)."""
+    try:
+        h = open(fichier, encoding="utf-8").read(30000)
+    except OSError:
+        return ""
+    m = re.search(r'<meta\s+(?:name="description"\s+content="([^"]*)"|content="([^"]*)"\s+name="description")', h)
+    if not m:
+        return ""
+    import html as _h
+    return court(_h.unescape(m.group(1) or m.group(2) or ""))
+
+
+def nettoyer(x):
+    """Texte recopié par l'index de recherche : retire les boutons et le fil d'Ariane du début de la page."""
+    x = re.sub(r"\s+", " ", x or "").strip()
+    x = re.sub(r"^(?:←\s*\S+\s*)?(?:🖨\s*\S+\s*)?", "", x)
+    if "›" in x[:120]:
+        x = x[x.rfind("›", 0, 120) + 1:].strip()
+    return x
+
+
 def pages_du_site(site, langue):
     dossier = os.path.join(RACINE, site)
     f = os.path.join(dossier, "js", "search-index.js" if langue == "fr" else f"search-index-{langue}.js")
@@ -60,7 +82,7 @@ def pages_du_site(site, langue):
         if not ancre:
             p["t"] = p["t"] or e.get("t", "")
             p["c"] = e.get("p", "") if e.get("p") not in ("Page",) else p["c"]
-            p["d"] = p["d"] or court(e.get("x", ""))
+            p["d"] = p["d"] or court(nettoyer(e.get("x", "")))
         else:
             if len(p["sec"]) < 40:
                 p["sec"].append([ancre, e.get("t", "")])
@@ -75,6 +97,9 @@ def pages_du_site(site, langue):
         tt = titre_html(fichier)
         if tt:
             p["t"] = tt
+        dd = description_html(fichier)
+        if dd:
+            p["d"] = dd
         if not p["t"]:
             continue
         if not p["fr"]:
