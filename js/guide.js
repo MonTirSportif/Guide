@@ -93,6 +93,8 @@
       ['Le tir pour tous : accueillir et encadrer.', 'Shooting for everyone: welcoming and coaching.', 'Schießen für alle: aufnehmen und betreuen.', 'El tiro para todos: acoger y acompañar.', 'Il tiro per tutti: accogliere e seguire.', 'O tiro para todos: acolher e acompanhar.']],
     ['club', '#c4302b', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'],
       ['Faire vivre son club : gestion, stand, législation.', 'Running a club: management, range, legislation.', 'Den Verein führen: Verwaltung, Stand, Recht.', 'Dar vida al club: gestión, galería, legislación.', 'Far vivere il club: gestione, poligono, normativa.', 'Fazer viver o clube: gestão, carreira de tiro, legislação.']],
+    ['iau', '#8a4b16', ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta'],
+      ['L’arbalète IAU : épreuves match et field, sécurité, règlements.', 'IAU crossbow: match and field events, safety, rules.', 'IAU-Armbrust: Match- und Field-Disziplinen, Sicherheit, Regeln.', 'Ballesta IAU: pruebas match y field, seguridad, reglamentos.', 'Balestra IAU: gare match e field, sicurezza, regolamenti.', 'Besta IAU: provas match e field, segurança, regulamentos.']],
     ['prov', '#7a4fa8', ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov'],
       ['Les matchs en Provence : calendrier, inscriptions, le jour du match.', 'Matches in Provence: calendar, entries, match day.', 'Wettkämpfe in der Provence: Kalender, Anmeldung, Wettkampftag.', 'Competiciones en Provenza: calendario, inscripciones, el día de la competición.', 'Gare in Provenza: calendario, iscrizioni, il giorno della gara.', 'Provas na Provença: calendário, inscrições, o dia da prova.']],
     ['actu', '#8a5f00', ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias'],
