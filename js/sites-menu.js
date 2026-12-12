@@ -1,6 +1,6 @@
 /* Guide MonTirSportif : sélecteur de site dans l'en-tête (menu déroulant), dans la langue de la page. */
 (function () {
-  var box = document.getElementById('sites-menu'); if (!box) return;
+  var box = document.getElementById('sites-menu') || document.createElement('div');
   var TR = ['pistol', 'prep', 'rifle', 'sq'];  // sites traduits (dossiers en/, de/…)
   var S = [
     ['pistol', 'picto-pistolet-fftir', ['Pistolet', 'Pistol', 'Pistole', 'Pistola', 'Pistola', 'Pistola']],
@@ -29,6 +29,8 @@
         (li && !trad ? '<small>' + FR[li].replace(' · ', '') + '</small>' : '') + '</span></a>';
     });
     box.innerHTML = h + '</div></details>';
+    var ap = document.querySelector('.ap-lien a');
+    if (ap) { ap.textContent = ['À propos du guide', 'About the guide', 'Über den Wegweiser', 'Acerca de la guía', 'Chi siamo: la guida', 'Sobre o guia'][li]; ap.href = 'a-propos.html?lang=' + lg; }
   }
   rendre();
   /* suit le changement de langue fait sur la page */

@@ -146,3 +146,14 @@ body.cherche .accueil{display:none}
 .sm-l img{width:22px;height:22px;border-radius:50%;object-fit:contain;background:#fff}
 .sm-l a span{display:flex;flex-direction:column;line-height:1.2}.sm-l small{color:var(--mut);font-size:.72rem}
 @media (max-width:560px){.top-d{gap:.3rem}.sm summary{padding:.25rem .55rem;font-size:.8rem}.sm-l{right:-4.5rem}}
+/* Page À propos */
+.ap .kicker{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:.2rem}
+.ap p{max-width:46rem}
+.somm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin-top:1rem}
+.somm .somm-t{margin:0 0 .3rem;font-weight:600}
+.somm ul{margin:0;padding-left:1.1rem}.somm li{margin:.2rem 0}.somm span{color:var(--mut);font-size:.85rem}
+.ap .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.5rem;margin:.6rem 0}
+.ap .links a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;text-decoration:none;color:var(--txt)}
+.ap .links a:hover b{color:var(--acc)}.ap .links small{color:var(--mut);font-size:.8rem}
+.ap-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
+.ap-2 .pg p{margin:.4rem 0}
