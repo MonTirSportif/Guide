@@ -11,6 +11,7 @@
     ['tar', 'picto-tar-fftir', ['TAR', 'TAR', 'TAR', 'TAR', 'TAR', 'TAR']],
     ['handi', 'picto-handy', ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro']],
     ['club', 'picto-club', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube']],
+    ['prov', 'picto-prov', ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov']],
     ['actu', 'picto-actu', ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias']],
     ['thot', 'picto-thot', ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']]
   ];

@@ -45,7 +45,7 @@
       [/^club\//, /^pistol\/hors-pistolet\/club/]],
     ['actu', ['Compétitions et actualités', 'Competitions and news', 'Wettkämpfe und Neuigkeiten', 'Competiciones y actualidad', 'Gare e notizie', 'Competições e notícias'],
       ['Le calendrier, les championnats, les résultats et les vidéos.', 'The calendar, championships, results and videos.', 'Der Kalender, die Meisterschaften, Ergebnisse und Videos.', 'El calendario, los campeonatos, los resultados y los vídeos.', 'Il calendario, i campionati, i risultati e i video.', 'O calendário, os campeonatos, os resultados e os vídeos.'],
-      [/^actu\/(index|calendrier|.*cdf)/, /^pistol\/(hors-pistolet\/competitions|videotheque|bensport)/]],
+      /^prov\//, [/^actu\/(index|calendrier|.*cdf)/, /^pistol\/(hors-pistolet\/competitions|videotheque|bensport)/]],
     ['culture', ['Culture et curiosités', 'Culture and curiosities', 'Kultur und Kurioses', 'Cultura y curiosidades', 'Cultura e curiosità', 'Cultura e curiosidades'],
       ['Le site Thot : mythologie, écriture et mots de passe.', 'The Thot site: mythology, writing and passwords.', 'Die Website Thot: Mythologie, Schrift und Passwörter.', 'El sitio Thot: mitología, escritura y contraseñas.', 'Il sito Thot: mitologia, scrittura e password.', 'O site Thot: mitologia, escrita e palavras-passe.'],
       [/^thot\/(index|eden|thot-)/]],
@@ -54,15 +54,15 @@
       [/\/(index|a-propos|qu-est-ce-qu-on-fait-la|c-est-nouveau|navigation|plan-du-site|questions-frequentes|liens-utiles|autres-sites|mentions-legales|confidentialite|installer-appli)\.html$/]]
   ];
   var AUTRES = ['Autres pages', 'Other pages', 'Weitere Seiten', 'Otras páginas', 'Altre pagine', 'Outras páginas'];
-  var ORDRE = ['pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'club', 'actu', 'thot'];
+  var ORDRE = ['pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'club', 'prov', 'actu', 'thot'];
   var N = {
     pistol: ['Pistolet', 'Pistol', 'Pistole', 'Pistola', 'Pistola', 'Pistola'], prep: ['Préparation', 'Preparation', 'Vorbereitung', 'Preparación', 'Preparazione', 'Preparação'],
     rifle: ['Carabine', 'Rifle', 'Gewehr', 'Carabina', 'Carabina', 'Carabina'], edt: ['École de tir', 'Shooting school', 'Schießschule', 'Escuela de tiro', 'Scuola di tiro', 'Escola de tiro'],
     sq: ['SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air'], tar: ['TAR', 'TAR', 'TAR', 'TAR', 'TAR', 'TAR'],
-    handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'], club: ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'],
+    handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'], club: ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'], prov: ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov'],
     actu: ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias'], thot: ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']
   };
-  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', club: '#c4302b', actu: '#8a5f00', thot: '#44546a' };
+  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', club: '#c4302b', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a' };
   function $(s) { return document.querySelector(s); }
   function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
