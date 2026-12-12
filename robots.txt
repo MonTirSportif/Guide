@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guide.montirsportif.com/sitemap.xml
+Sitemap: https://pistol.montirsportif.com/sitemap-index.xml
