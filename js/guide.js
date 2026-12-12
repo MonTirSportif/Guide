@@ -175,7 +175,7 @@
     PARCOURS.forEach(function (pc) {
       var pages = pc[2].map(pageParcours).filter(Boolean);
       if (!pages.length) return;
-      h += '<details class="pc"><summary>' + esc(pc[1][li]) + '<span>' + pages.length + ' ' + esc(pages.length > 1 ? t.pages : t.page) + '</span></summary><ol>' +
+      h += '<details class="pc"><summary>' + (window.MTS_V ? MTS_V.p(pc[0], 'pic pc-pic') : '') + '<em>' + esc(pc[1][li]) + '</em>' + '<span>' + pages.length + ' ' + esc(pages.length > 1 ? t.pages : t.page) + '</span></summary><ol>' +
         pages.map(function (p) { return '<li><a href="' + esc(p.u) + '"><span class="pg-s" style="--c:' + couleur(p.s) + '">' + esc(nomSite(p.s)) + '</span>' + esc(p.t) + badgeFr(p) + '</a></li>'; }).join('') +
         '</ol></details>';
     });
@@ -242,13 +242,35 @@
     return fetch('data/pages-' + l + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); });
   }
 
+  /* ---------- Bande de chiffres et nouveautés ---------- */
+  var CH = { fr: ['sites', 'pages', 'langues', 'dossiers', 'Les nouveautés', 'Les dernières nouveautés des sites MonTirSportif.'], en: ['sites', 'pages', 'languages', 'collections', 'What’s new', 'The latest news from the MonTirSportif sites.'],
+    de: ['Websites', 'Seiten', 'Sprachen', 'Sammlungen', 'Neuigkeiten', 'Das Neueste von den MonTirSportif-Websites.'], es: ['sitios', 'páginas', 'idiomas', 'dossiers', 'Novedades', 'Las últimas novedades de los sitios MonTirSportif.'],
+    it: ['siti', 'pagine', 'lingue', 'raccolte', 'Novità', 'Le ultime novità dei siti MonTirSportif.'], pt: ['sites', 'páginas', 'línguas', 'dossiês', 'Novidades', 'As últimas novidades dos sites MonTirSportif.'] };
+  var nbDossiers = 0;
+  function rendreChiffres() {
+    var c = CH[lang], ns = {}; data.forEach(function (p) { ns[p.s] = 1; });
+    var z = $('#chiffres'); if (!z) return;
+    z.innerHTML = [[Object.keys(ns).length, c[0]], [data.length, c[1]], [6, c[2]], [nbDossiers || 4, c[3]]].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+  }
+  function rendreNouveautes() {
+    var c = CH[lang]; $('#t-nouv').textContent = c[4]; $('#t-nouv-sous').textContent = c[5];
+    fetch('data/nouveautes-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+      $('#nouv-liste').innerHTML = (d.items || []).slice(0, 3).map(function (x) {
+        var j = x.j ? new Date(x.j + 'T12:00:00').toLocaleDateString(LOC[lang], { day: 'numeric', month: 'short' }) : '';
+        return '<a class="nv" href="' + esc(x.u) + '" style="--c:' + couleur(x.s) + '"><span class="nv-h"><span class="pg-s" style="--c:' + couleur(x.s) + '">' + esc(nomSite(x.s)) + '</span><time>' + esc(j) + '</time></span><b>' + esc(x.t) + '</b>' + badgeFr(x) + '<small>' + esc(x.d) + '</small></a>';
+      }).join('');
+      $('#nouveautes').hidden = !(d.items || []).length;
+    }).catch(function () { $('#nouveautes').hidden = true; });
+  }
+
   function demarrer() {
-    textes();
+    textes(); rendreNouveautes();
     etat.textContent = t.chargement;
     fetch('data/dossiers-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      nbDossiers = (d.dossiers || []).length; if (data.length) rendreChiffres();
       $('#dossiers-liste').innerHTML = (d.dossiers || []).map(function (x) {
         var n = x.groupes.reduce(function (a, g) { return a + g.liens.length; }, 0);
-        return '<a class="st dos" href="' + esc(x.id) + '.html?lang=' + lang + '" style="text-decoration:none"><b>' + esc(x.titre) + '</b><small>' + esc(x.intro) + '</small><i>' + n + ' ' + esc(t.liens) + '</i></a>';
+        return '<a class="st dos" href="' + esc(x.id) + '.html?lang=' + lang + '" style="text-decoration:none">' + (window.MTS_V ? MTS_V.p(x.id, 'pic dos-pic') : '') + '<b>' + esc(x.titre) + '</b><small>' + esc(x.intro) + '</small><i>' + n + ' ' + esc(t.liens) + '</i></a>';
       }).join('');
     }).catch(function () {});
     var attentes = [charger(lang)]; if (lang !== 'fr') attentes.push(charger('fr'));
@@ -258,8 +280,8 @@
       frParUrl = {}; (r[1] || r[0]).pages.forEach(function (p) { frParUrl[p.u] = p; });
       var s = new URLSearchParams(location.search).get('site'); if (s && data.some(function (p) { return p.s === s; })) siteActif = s;
       var q = new URLSearchParams(location.search).get('q'); if (q) inp.value = q;
-      etat.textContent = t.maj + ' ' + new Date(maj + 'T12:00:00').toLocaleDateString(LOC[lang], { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + data.length + ' ' + t.pages;
-      rendreParcours(); rendreSites(); chercher();
+      etat.textContent = t.maj + ' ' + new Date(maj + 'T12:00:00').toLocaleDateString(LOC[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+      rendreParcours(); rendreSites(); chercher(); rendreChiffres();
     }).catch(function () { etat.textContent = t.erreur; });
   }
 

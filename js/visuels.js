@@ -1,0 +1,112 @@
+/* Guide MonTirSportif : pictogrammes (dossiers, thèmes, profils) et schémas des dossiers, en SVG, 6 langues.
+   MTS_V.p(nom) → pictogramme ; MTS_V.schema(id, langue) → schéma légendé en tête d'un dossier. */
+(function () {
+  'use strict';
+  var P = {
+    /* dossiers */
+    annonce: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16.6" cy="7.4" r="2.2" stroke-dasharray="1.6 1.4"/><path d="M14.9 9.1 13 11"/>',
+    lacher: '<path d="M3 15h7.5a3.5 3.5 0 0 0 3.5-3.5V9"/><path d="M14 9c0 4 2 7.5 5 9"/><path d="M10.5 15c.5 2.5 2.2 4.4 4.5 5"/><path d="M3 19h6"/><path d="M17 6.5l2-2M19.5 9l2.5-.5"/>',
+    visee: '<path d="M3 16h7v-6h4v6h7"/><rect x="10.9" y="8" width="2.2" height="8" rx=".4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="2.2"/><path d="M3 19.5h18"/>',
+    position: '<circle cx="9" cy="4.5" r="2"/><path d="M9 7v7l-2.5 7M9 14l2.5 7"/><path d="M9 8.5h9.5"/><path d="M18.5 7.5v2"/><path d="M5 21h9"/>',
+    /* thèmes */
+    decouvrir: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    technique: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
+    outils: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4M12 2.5v3.5M18.5 6.5l1.5-1.5"/>',
+    preparation: '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M5 12.5h3.2l1.5-2.5 2.3 5 1.6-2.5H19"/>',
+    materiel: '<path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    securite: '<path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    encadrer: '<circle cx="8" cy="7" r="2.6"/><circle cx="17" cy="9" r="2"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h1A4.5 4.5 0 0 1 13 18.5V20M14.5 20v-1a3.5 3.5 0 0 1 3.5-3.5h.5A3 3 0 0 1 21.5 18.5V20"/>',
+    parents: '<circle cx="7" cy="5.5" r="2.2"/><circle cx="17" cy="5.5" r="2.2"/><circle cx="12" cy="12" r="1.8"/><path d="M4 21v-8a3 3 0 0 1 6 0M20 21v-8a3 3 0 0 0-6 0M10 21v-3a2 2 0 0 1 4 0v3"/>',
+    club: '<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5h4v5"/><path d="M15.5 6V2.5h3l-1 1 1 1h-3"/>',
+    actu: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m12 11.8 1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"/>',
+    culture: '<path d="M4 5.5c3-1 5.5-.8 8 1 2.5-1.8 5-2 8-1V19c-3-1-5.5-.8-8 1-2.5-1.8-5-2-8-1z"/><path d="M12 6.5V20"/>',
+    sites: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    autres: '<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',
+    /* profils de « Par où commencer ? » */
+    debuter: '<path d="M12 21v-9"/><path d="M12 12C12 7.5 9 5 4.5 5c0 4.5 3 7 7.5 7zM12 14c0-4 2.6-6.5 7-6.5 0 4-2.6 6.5-7 6.5z"/><path d="M7 21h10"/>',
+    progresser: '<path d="M3.5 20.5h17"/><path d="m4.5 16 5-5 3.5 3.5 6.5-7"/><path d="M15 7.5h4.5V12"/>',
+    competition: '<path d="M7.5 3.5h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5H4.5a3 3 0 0 0 3 4M16.5 5h3a3 3 0 0 1-3 4M12 13v3.5M8.5 20.5h7l-1-4h-5z"/>',
+    carabine: '<path d="M2.5 13.5h11l2.5-2h5.5v3h-4l-2 2.5h-3.5l-1-1.5H2.5z"/><path d="M8 13.5V11h4v2.5M21.5 11.5v-2"/>',
+    sq: '<rect x="3" y="3.5" width="18" height="13" rx="2"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 20.5h7M12 16.5v4"/>',
+    tar: '<path d="M4 16.5V9h12.5l2 2v3h-3v2.5z"/><path d="M8 16.5v4h3.5l1-4M16.5 9V6.5M4 12h12"/>',
+    handi: '<circle cx="11" cy="4" r="1.9"/><path d="M11 6.5V13h6l2.5 5"/><path d="M11 9h5"/><path d="M8 10.5a6 6 0 1 0 8.3 7"/>'
+  };
+  P.encadrer2 = P.encadrer;
+  function p(nom, cls) {
+    var d = P[nom] || P.autres;
+    return '<svg class="' + (cls || 'pic') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  }
+
+  /* ---------- Schémas des dossiers ---------- */
+  var L = function (a) { return a; };
+  var TXT = {
+    annonce: {
+      t: ['Annoncer, puis comparer', 'Call, then compare', 'Ansagen, dann vergleichen', 'Anunciar y luego comparar', 'Chiamare, poi confrontare', 'Anunciar e depois comparar'],
+      a: ['l’annonce : où je crois que le coup est parti', 'the call: where I think the shot went', 'die Ansage: wohin ich den Schuss vermute', 'el anuncio: donde creo que ha ido el disparo', 'la chiamata: dove penso sia andato il colpo', 'o anúncio: onde acho que o tiro foi'],
+      b: ['l’impact réel, vu ensuite sur la cible', 'the real shot, seen afterwards on the target', 'der echte Treffer, danach auf der Scheibe gesehen', 'el impacto real, visto después en el blanco', 'il colpo reale, visto dopo sul bersaglio', 'o impacto real, visto depois no alvo'],
+      c: ['l’écart : plus il est petit, plus l’annonce est juste', 'the gap: the smaller it is, the better the call', 'der Abstand: je kleiner, desto genauer die Ansage', 'la desviación: cuanto menor, más acertado el anuncio', 'lo scarto: più è piccolo, più la chiamata è giusta', 'o desvio: quanto menor, mais certo o anúncio']
+    },
+    lacher: {
+      t: ['Les trois temps du lâcher', 'The three stages of the release', 'Die drei Phasen der Schussabgabe', 'Los tres tiempos del disparo', 'I tre tempi dello sgancio', 'Os três tempos do disparo'],
+      a: ['Prise de bossette : le doigt prend contact, sans bouger l’arme', 'First stage: the finger takes up the slack without moving the gun', 'Vorweg: Der Finger nimmt den Vorweg, ohne die Waffe zu bewegen', 'Primer tiempo: el dedo toma contacto sin mover el arma', 'Primo tempo: il dito prende contatto senza muovere l’arma', 'Primeiro tempo: o dedo toma contacto sem mexer a arma'],
+      b: ['Pression continue, droite vers l’arrière, l’œil sur le guidon', 'Steady pressure, straight back, eye on the front sight', 'Gleichmäßiger Druck, gerade nach hinten, Blick aufs Korn', 'Presión continua, recta hacia atrás, el ojo en el punto de mira', 'Pressione continua, dritta all’indietro, occhio sul mirino', 'Pressão contínua, a direito para trás, o olho no ponto de mira'],
+      c: ['Le départ surprend… et l’on reste en position : la tenue', 'The shot breaks by surprise… and you stay in position: follow-through', 'Der Schuss bricht überraschend… und du bleibst im Anschlag: Nachhalten', 'El disparo sorprende… y uno se queda en posición: el mantenimiento', 'Il colpo parte a sorpresa… e si resta in posizione: la tenuta', 'O tiro sai de surpresa… e fica-se em posição: o acompanhamento']
+    },
+    visee: {
+      t: ['L’image de visée', 'The sight picture', 'Das Visierbild', 'La imagen de puntería', 'L’immagine di mira', 'A imagem de pontaria'],
+      a: ['Le guidon, bien net : c’est lui que l’œil regarde', 'The front sight, sharp: this is what the eye looks at', 'Das Korn, scharf: Darauf schaut das Auge', 'El punto de mira, bien nítido: es lo que mira el ojo', 'Il mirino, ben nitido: è lui che l’occhio guarda', 'O ponto de mira, bem nítido: é para ele que o olho olha'],
+      b: ['Le cran de mire : guidon au centre, jours égaux à gauche et à droite', 'The rear sight: front sight centred, equal light left and right', 'Die Kimme: Korn mittig, gleiches Licht links und rechts', 'El alza: punto de mira centrado, luces iguales a izquierda y derecha', 'La tacca: mirino al centro, luci uguali a sinistra e a destra', 'A alça: ponto de mira ao centro, luzes iguais à esquerda e à direita'],
+      c: ['La cible, floue, posée au-dessus : la zone de visée sous le noir', 'The target, blurred, sitting above: the aiming area below the black', 'Die Scheibe, unscharf, darüber: der Zielbereich unter dem Spiegel', 'El blanco, borroso, encima: la zona de puntería bajo el negro', 'Il bersaglio, sfocato, sopra: la zona di mira sotto il nero', 'O alvo, desfocado, por cima: a zona de pontaria por baixo do preto']
+    },
+    position: {
+      t: ['Une position stable, naturelle, toujours la même', 'A stable, natural position, always the same', 'Ein stabiler, natürlicher, immer gleicher Anschlag', 'Una posición estable, natural, siempre igual', 'Una posizione stabile, naturale, sempre uguale', 'Uma posição estável, natural, sempre igual'],
+      a: ['Les pieds écartés de la largeur des épaules, le poids réparti', 'Feet shoulder-width apart, weight spread evenly', 'Füße schulterbreit, Gewicht gleichmäßig verteilt', 'Los pies separados a la anchura de los hombros, el peso repartido', 'I piedi alla larghezza delle spalle, peso distribuito', 'Os pés afastados à largura dos ombros, o peso repartido'],
+      b: ['Le bras tendu sans crispation, l’épaule basse', 'Arm extended without tension, shoulder down', 'Arm gestreckt ohne Verkrampfung, Schulter tief', 'El brazo extendido sin tensión, el hombro bajo', 'Il braccio teso senza rigidità, spalla bassa', 'O braço esticado sem tensão, o ombro baixo'],
+      c: ['L’axe des pieds tourné vers la cible : l’arme y revient seule, yeux fermés', 'Foot line turned towards the target: the gun returns there on its own, eyes closed', 'Fußachse zur Scheibe gedreht: Die Waffe kehrt mit geschlossenen Augen von selbst dorthin zurück', 'El eje de los pies girado hacia el blanco: el arma vuelve sola, con los ojos cerrados', 'L’asse dei piedi rivolto al bersaglio: l’arma ci torna da sola, a occhi chiusi', 'O eixo dos pés virado para o alvo: a arma volta lá sozinha, de olhos fechados']
+    }
+  };
+  var A = '#e0601f', B = '#2c6fb7', N = '#1b2430', G = '#8a94a3';
+  function puce(n, x, y, col) { return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + col + '"/><text x="' + x + '" y="' + (y + 4.5) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif">' + n + '</text>'; }
+  var DESSIN = {
+    annonce: function () {
+      var s = '<rect x="20" y="10" width="200" height="200" rx="6" fill="#fff" stroke="#d3d9e1"/>';
+      [92, 76, 60, 44].forEach(function (r, i) { s += '<circle cx="120" cy="110" r="' + r + '" fill="' + (i >= 1 ? N : 'none') + '" stroke="' + (i >= 1 ? '#fff' : N) + '" stroke-width="1.2"/>'; });
+      [28, 14].forEach(function (r) { s += '<circle cx="120" cy="110" r="' + r + '" fill="none" stroke="#fff" stroke-width="1.2"/>'; });
+      s += '<line x1="146" y1="80" x2="160" y2="138" stroke="' + A + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
+      s += '<circle cx="146" cy="80" r="9" fill="none" stroke="' + A + '" stroke-width="3"/><circle cx="160" cy="138" r="7" fill="#fff" stroke="' + A + '" stroke-width="2"/>';
+      return s + puce(1, 146, 56, A) + puce(2, 186, 150, B) + puce(3, 176, 104, G);
+    },
+    lacher: function () {
+      var s = '<line x1="20" y1="170" x2="220" y2="170" stroke="#d3d9e1" stroke-width="2"/>';
+      s += '<path d="M30 160 C 60 160, 70 150, 90 140 S 130 120, 150 90 L 165 40" fill="none" stroke="' + A + '" stroke-width="3" stroke-linecap="round"/>';
+      s += '<line x1="165" y1="30" x2="165" y2="175" stroke="' + N + '" stroke-dasharray="4 4"/><path d="M165 22 l-6 -9 h12 z" fill="' + N + '"/>';
+      s += '<rect x="165" y="40" width="50" height="130" fill="rgba(44,111,183,.10)"/>';
+      s += '<text x="200" y="185" font-size="11" text-anchor="middle" fill="' + G + '" font-family="Inter,Arial,sans-serif">t →</text><text x="26" y="30" font-size="11" fill="' + G + '" font-family="Inter,Arial,sans-serif">↑ F</text>';
+      return s + puce(1, 50, 140, A) + puce(2, 112, 105, A) + puce(3, 190, 110, B);
+    },
+    visee: function () {
+      var s = '<rect x="20" y="10" width="200" height="200" rx="6" fill="#f4f6f8"/>';
+      s += '<circle cx="120" cy="62" r="34" fill="#3a4350" opacity=".55" filter="url(#flou)"/>';
+      s += '<rect x="30" y="122" width="70" height="78" fill="' + N + '"/><rect x="140" y="122" width="70" height="78" fill="' + N + '"/><rect x="100" y="150" width="40" height="50" fill="' + N + '"/>';
+      s += '<rect x="111" y="122" width="18" height="78" fill="' + N + '" stroke="#f4f6f8" stroke-width="1.2"/>';
+      s += '<line x1="100" y1="121.5" x2="140" y2="121.5" stroke="' + A + '" stroke-width="1.5"/>';
+      return '<defs><filter id="flou"><feGaussianBlur stdDeviation="4"/></filter></defs>' + s + puce(1, 120, 165, A) + puce(2, 65, 160, B) + puce(3, 168, 50, G);
+    },
+    position: function () {
+      var s = '<line x1="20" y1="196" x2="220" y2="196" stroke="#d3d9e1" stroke-width="2"/>';
+      s += '<circle cx="80" cy="44" r="14" fill="none" stroke="' + N + '" stroke-width="3"/>';
+      s += '<path d="M80 58 L80 125 M80 125 L60 194 M80 125 L100 194" fill="none" stroke="' + N + '" stroke-width="4" stroke-linecap="round"/>';
+      s += '<path d="M80 72 L180 72" stroke="' + N + '" stroke-width="4" stroke-linecap="round"/><path d="M180 66 h22 v10 h-14 v8 h-8 z" fill="' + N + '"/>';
+      s += '<path d="M48 196 h24 M88 196 h24" stroke="' + A + '" stroke-width="5" stroke-linecap="round"/>';
+      s += '<path d="M60 206 L100 206" stroke="' + B + '" stroke-width="2" stroke-dasharray="4 3"/><path d="M104 206 l-6 -4 v8 z" fill="' + B + '"/>';
+      return s + puce(1, 140, 180, A) + puce(2, 130, 52, A) + puce(3, 130, 214, B);
+    }
+  };
+  function schema(id, lang) {
+    var T = TXT[id]; if (!T) return '';
+    var li = Math.max(0, ['fr', 'en', 'de', 'es', 'it', 'pt'].indexOf(lang));
+    return '<figure class="schema"><svg viewBox="0 0 240 225" role="img" aria-label="' + T.t[li] + '">' + DESSIN[id]() + '</svg><figcaption><b>' + T.t[li] + '</b><ol><li>' + T.a[li] + '</li><li>' + T.b[li] + '</li><li>' + T.c[li] + '</li></ol></figcaption></figure>';
+  }
+  void L;
+  window.MTS_V = { p: p, schema: schema };
+})();

@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#e9ecf0">
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/guide.css?v=5">
+<link rel="stylesheet" href="css/guide.css?v=8">
 </head>
 <body>
 <a class="skip" href="#q">Aller à la recherche</a>
@@ -35,6 +35,7 @@
       <button type="button" id="effacer" hidden>Effacer</button>
     </div>
     <p id="etat" class="etat" aria-live="polite"></p>
+    <div id="chiffres" class="chiffres" aria-live="polite"></div>
     <p class="tout"><a id="lien-themes" href="toutes-les-pages.html">Toutes les pages, par thème →</a></p>
   </section>
 
@@ -56,6 +57,12 @@
     <div id="sites-liste" class="sites"></div>
   </section>
 
+  <section class="bloc accueil" id="nouveautes" hidden>
+    <h2 id="t-nouv">Les nouveautés</h2>
+    <p id="t-nouv-sous" class="sous">Les dernières nouveautés des sites MonTirSportif.</p>
+    <div id="nouv-liste" class="nouv"></div>
+  </section>
+
   <section class="bloc" id="resultats" aria-live="polite"></section>
 
   <noscript><p class="bloc">Ce guide a besoin de JavaScript. Toutes les pages restent accessibles depuis chaque site : <a href="https://pistol.montirsportif.com/">site Pistolet</a>.</p></noscript>
@@ -64,8 +71,9 @@
 <footer class="pied">
   <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
 </footer>
+<script src="js/visuels.js?v=6"></script>
 <script src="js/langues.js?v=1"></script>
-<script src="js/guide.js?v=4"></script>
+<script src="js/guide.js?v=6"></script>
 <script defer src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
 <script defer src="js/fil.js?v=1"></script>
 </body>

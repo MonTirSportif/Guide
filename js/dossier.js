@@ -44,6 +44,9 @@
       var ds = (d.dossiers || []).filter(function (x) { return x.id === id; })[0]; if (!ds) throw 0;
       document.title = ds.titre + ' – Le guide MonTirSportif';
       $('#d-titre').textContent = ds.titre; $('#d-intro').textContent = ds.intro; $('#etat').textContent = '';
+      var sc = $('#d-schema'); if (!sc) { sc = document.createElement('div'); sc.id = 'd-schema'; $('#d-groupes').parentNode.insertBefore(sc, $('#d-groupes')); }
+      sc.innerHTML = window.MTS_V ? MTS_V.schema(id, lang) : '';
+      if (window.MTS_V) $('#d-titre').innerHTML = MTS_V.p(id, 'pic h1-pic') + esc(ds.titre);
       $('#d-groupes').innerHTML = ds.groupes.map(function (g) {
         return '<section class="bloc"><h2>' + esc(g.titre) + '</h2><p class="sous">' + esc(g.sous) + '</p><ul class="pgs">' + g.liens.map(function (l) {
           return '<li class="pg"><a class="pg-l" href="' + esc(l.u) + '"><span class="pg-s" style="--c:' + (C[l.s] || '#44546a') + '">' + esc((N[l.s] || [l.s])[li]) + '</span><b>' + esc(l.t) + '</b>' +

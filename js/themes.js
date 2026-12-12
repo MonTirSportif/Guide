@@ -99,10 +99,10 @@
       (groupes[p.th] = groupes[p.th] || []).push(p); });
     var liste = TH.map(function (x) { return [x[0], x[1][li], x[2][li]]; }).concat([['autres', AUTRES[li], '']]).filter(function (x) { return groupes[x[0]]; });
     var nb = function (n) { return n + ' ' + (n > 1 ? t[8] : t[9]); };
-    $('#p-somm').innerHTML = liste.length ? '<p class="somm-t">' + esc(t[7]) + '</p><ol>' + liste.map(function (x) { return '<li><a href="#th-' + x[0] + '">' + esc(x[1]) + '</a> <span>' + groupes[x[0]].length + '</span></li>'; }).join('') + '</ol>' : '';
+    $('#p-somm').innerHTML = liste.length ? '<p class="somm-t">' + esc(t[7]) + '</p><ol>' + liste.map(function (x) { return '<li><a href="#th-' + x[0] + '">' + (window.MTS_V ? MTS_V.p(x[0], 'pic s-pic') : '') + esc(x[1]) + '</a> <span>' + groupes[x[0]].length + '</span></li>'; }).join('') + '</ol>' : '';
     $('#p-themes').innerHTML = liste.length ? liste.map(function (x) {
       var g = groupes[x[0]].slice().sort(function (a, b) { return ORDRE.indexOf(a.s) - ORDRE.indexOf(b.s) || a.i - b.i; });
-      return '<section class="bloc theme" id="th-' + x[0] + '"><h2>' + esc(x[1]) + ' <span>' + nb(g.length) + '</span></h2>' + (x[2] ? '<p class="sous">' + esc(x[2]) + '</p>' : '') +
+      return '<section class="bloc theme" id="th-' + x[0] + '"><h2>' + (window.MTS_V ? MTS_V.p(x[0], 'pic h2-pic') : '') + esc(x[1]) + ' <span>' + nb(g.length) + '</span></h2>' + (x[2] ? '<p class="sous">' + esc(x[2]) + '</p>' : '') +
         '<ul class="pgs">' + g.map(function (p) {
           return '<li class="pg"><a class="pg-l" href="' + esc(p.u) + '"><span class="pg-s" style="--c:' + (C[p.s] || '#44546a') + '">' + esc((N[p.s] || [p.s])[li]) + '</span><b>' + esc(p.t) + '</b>' +
             (p.fr ? ' <span class="fr" title="' + esc(t[1]) + '">FR</span>' : '') + (p.d ? '<small>' + esc(propre(p.d)) + '</small>' : '') + '</a></li>';

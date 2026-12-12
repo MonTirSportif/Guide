@@ -172,3 +172,59 @@ if os.path.exists(chemin_dossiers):
         with open(f"data/dossiers-{lg}.json", "w", encoding="utf-8") as f:
             json.dump({"maj": jour, "dossiers": sortie}, f, ensure_ascii=False, separators=(",", ":"))
     print("dossiers :", len(dossiers))
+
+# ---------- Nouveautés : les dernières entrées des pages « C'est nouveau » des sites ----------
+MOIS = {}
+for noms in (["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+             ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"],
+             ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"],
+             ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+             ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+             ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]):
+    for i, n in enumerate(noms):
+        MOIS[n] = i + 1
+
+
+def date_iso(texte):
+    m = re.search(r"(\d{1,2})\.?\s+(?:de\s+)?([a-zà-ÿ]+)\s+(?:de\s+)?(\d{4})", texte.lower())
+    if not m or m.group(2) not in MOIS:
+        return ""
+    return f"{m.group(3)}-{MOIS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+import html as _html
+for lg in LANGUES:
+    items = []
+    for rang, site in enumerate(SITES):
+        dossier = os.path.join(RACINE, site)
+        local = lg + "/c-est-nouveau.html" if lg != "fr" and os.path.exists(os.path.join(dossier, lg, "c-est-nouveau.html")) else "c-est-nouveau.html"
+        try:
+            h = open(os.path.join(dossier, local), encoding="utf-8").read()
+        except OSError:
+            continue
+        bloc = re.search(r'<div class="links">(.*?)</div>', h, re.S)
+        if not bloc:
+            continue
+        base = f"https://{site}.montirsportif.com/" + (lg + "/" if local.startswith(lg + "/") else "")
+        for n, a in enumerate(re.finditer(r'<a href="([^"]+)"><b>(.*?)</b><small>(.*?)</small></a>', bloc.group(1), re.S)):
+            if n >= 3:
+                break
+            href, titre, petit = a.groups()
+            nettoie = lambda x: _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))).strip()
+            petit = nettoie(petit)
+            jour_txt, _, texte = petit.partition(" · ")
+            url = href if href.startswith("http") else base + href
+            e = {"s": site, "u": url, "t": nettoie(titre), "j": date_iso(jour_txt), "d": court(texte or petit, 160), "r": rang * 10 + n}
+            if lg != "fr" and not local.startswith(lg + "/"):
+                e["fr"] = 1
+            items.append(e)
+    items.sort(key=lambda e: (e["j"] or "0000", -e["r"]), reverse=True)
+    for e in items:
+        del e["r"]
+    with open(f"data/nouveautes-{lg}.json", "w", encoding="utf-8") as f:
+        choix, par_site = [], {}
+        for e in items:  # au plus 2 nouveautés par site, pour voir tous les sites
+            if par_site.get(e["s"], 0) < 2:
+                choix.append(e); par_site[e["s"]] = par_site.get(e["s"], 0) + 1
+        json.dump({"maj": jour, "items": choix[:8]}, f, ensure_ascii=False, separators=(",", ":"))
+print("nouveautés :", len(items))
