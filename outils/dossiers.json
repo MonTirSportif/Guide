@@ -780,6 +780,156 @@
   ]
  },
  {
+  "id": "outils",
+  "titre": [
+   "Les outils",
+   "Tools",
+   "Die Werkzeuge",
+   "Las herramientas",
+   "Gli strumenti",
+   "As ferramentas"
+  ],
+  "intro": [
+   "Tous les outils gratuits des sites MonTirSportif : minuteries, feuille de match, carnet, réglages, fiches et cibles à imprimer.",
+   "Every free tool on the MonTirSportif sites: timers, score sheet, logbook, sight adjustment, printable forms and targets.",
+   "Alle kostenlosen Werkzeuge der MonTirSportif-Websites: Timer, Wettkampfbogen, Trainingsbuch, Visiereinstellung, Bögen und Scheiben zum Drucken.",
+   "Todas las herramientas gratuitas de los sitios MonTirSportif: temporizadores, hoja de tirada, cuaderno, ajustes, fichas y blancos para imprimir.",
+   "Tutti gli strumenti gratuiti dei siti MonTirSportif: timer, foglio di gara, diario, regolazioni, schede e bersagli da stampare.",
+   "Todas as ferramentas gratuitas dos sites MonTirSportif: temporizadores, folha de prova, caderno, ajustes, fichas e alvos para imprimir."
+  ],
+  "groupes": [
+   {
+    "titre": [
+     "Pour commencer",
+     "To start",
+     "Zum Einstieg",
+     "Para empezar",
+     "Per cominciare",
+     "Para começar"
+    ],
+    "sous": [
+     "Tous les outils sur une seule page, et un bilan pour savoir quoi travailler.",
+     "All the tools on one page, and a check-up to know what to work on.",
+     "Alle Werkzeuge auf einer Seite und eine Bestandsaufnahme, um zu wissen, woran man arbeiten soll.",
+     "Todas las herramientas en una sola página y un balance para saber qué trabajar.",
+     "Tutti gli strumenti in una sola pagina e un bilancio per sapere su cosa lavorare.",
+     "Todas as ferramentas numa só página e um balanço para saber o que trabalhar."
+    ],
+    "liens": [
+     "pistol/outils.html",
+     "pistol/faire-le-point.html",
+     "pistol/prototype.html"
+    ]
+   },
+   {
+    "titre": [
+     "Minuteries et chronomètres",
+     "Timers and stopwatches",
+     "Timer und Stoppuhren",
+     "Temporizadores y cronómetros",
+     "Timer e cronometri",
+     "Temporizadores e cronómetros"
+    ],
+    "sous": [
+     "Retrouver chez soi le rythme exact d’un match.",
+     "Recreate the exact rhythm of a match at home.",
+     "Den genauen Rhythmus eines Wettkampfs zu Hause nachstellen.",
+     "Reproducir en casa el ritmo exacto de una competición.",
+     "Ritrovare a casa il ritmo esatto di una gara.",
+     "Reproduzir em casa o ritmo exato de uma prova."
+    ],
+    "liens": [
+     "pistol/timer-match.html",
+     "rifle/timer-match.html",
+     "pistol/minuteries-de-tir.html",
+     "pistol/test-reactivite.html",
+     "pistol/chrono-tsv.html"
+    ]
+   },
+   {
+    "titre": [
+     "Noter et suivre",
+     "Recording and tracking",
+     "Notieren und verfolgen",
+     "Anotar y seguir",
+     "Annotare e seguire",
+     "Registar e acompanhar"
+    ],
+    "sous": [
+     "Les scores, les séances, la saison : garder une trace pour progresser.",
+     "Scores, sessions, the season: keep a record to improve.",
+     "Ergebnisse, Einheiten, Saison: alles festhalten, um besser zu werden.",
+     "Puntuaciones, sesiones, temporada: dejar constancia para progresar.",
+     "Punteggi, sedute, stagione: tenere traccia per progredire.",
+     "Pontuações, sessões, época: guardar registo para progredir."
+    ],
+    "liens": [
+     "pistol/feuille-de-match.html",
+     "pistol/carnet-de-seance.html",
+     "pistol/ma-progression.html",
+     "pistol/mon-plan-de-saison.html",
+     "pistol/facteurs-de-performance.html",
+     "sq/enregistrer-match.html",
+     "sq/analyser-seance.html",
+     "pistol/ma-categorie.html"
+    ]
+   },
+   {
+    "titre": [
+     "Travailler sa technique",
+     "Working on technique",
+     "An der Technik arbeiten",
+     "Trabajar la técnica",
+     "Lavorare sulla tecnica",
+     "Trabalhar a técnica"
+    ],
+    "sous": [
+     "Annonce, séquence de tir, réglage des organes de visée, SCATT, prise en main.",
+     "Shot calling, shot routine, sight adjustment, SCATT, grip.",
+     "Schussansage, Schussablauf, Visiereinstellung, SCATT, Griff.",
+     "Anuncio, secuencia de tiro, ajuste de los elementos de puntería, SCATT, empuñadura.",
+     "Chiamata, sequenza di tiro, regolazione degli organi di mira, SCATT, impugnatura.",
+     "Anúncio, sequência de tiro, ajuste dos órgãos de pontaria, SCATT, empunhadura."
+    ],
+    "liens": [
+     "pistol/annonce.html",
+     "rifle/annonce.html",
+     "pistol/sequence-de-tir.html",
+     "pistol/sequence-exercice.html",
+     "pistol/reglage-clics.html",
+     "sq/reglage-clics.html",
+     "pistol/lecteur-scatt.html",
+     "pistol/gripdoctor.html"
+    ]
+   },
+   {
+    "titre": [
+     "Fiches, cibles et jeux",
+     "Forms, targets and games",
+     "Bögen, Scheiben und Spiele",
+     "Fichas, blancos y juegos",
+     "Schede, bersagli e giochi",
+     "Fichas, alvos e jogos"
+    ],
+    "sous": [
+     "À imprimer ou à utiliser au club, pour l’entraîneur comme pour le tireur.",
+     "To print or use at the club, for coaches and shooters alike.",
+     "Zum Ausdrucken oder für den Verein, für Trainer wie für Schützen.",
+     "Para imprimir o usar en el club, tanto para el entrenador como para el tirador.",
+     "Da stampare o usare al club, per l’allenatore come per il tiratore.",
+     "Para imprimir ou usar no clube, tanto para o treinador como para o atirador."
+    ],
+    "liens": [
+     "prep/imprimer-ses-cibles.html",
+     "prep/fiche-observation.html",
+     "prep/fiche-evaluation.html",
+     "sq/outils-entrainement.html",
+     "sq/jeux.html"
+    ]
+   }
+  ]
+ },
+ {
   "id": "mental",
   "titre": [
    "Le mental en match",
