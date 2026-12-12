@@ -10,6 +10,7 @@
     ['sq', 'picto-sq', ['SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air']],
     ['tar', 'picto-tar-fftir', ['TAR', 'TAR', 'TAR', 'TAR', 'TAR', 'TAR']],
     ['handi', 'picto-handy', ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro']],
+    ['juge', 'picto-juge', ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem']],
     ['club', 'picto-club', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube']],
     ['iau', 'picto-arbalete', ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta']],
     ['prov', 'picto-prov', ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov']],

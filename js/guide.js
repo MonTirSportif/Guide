@@ -91,6 +91,8 @@
       ['Le tir aux armes réglementaires : épreuves, sécurité, moniteur.', 'Service-arms shooting: events, safety, instructor.', 'Schießen mit Ordonnanzwaffen: Disziplinen, Sicherheit, Ausbilder.', 'Tiro con armas reglamentarias: pruebas, seguridad, monitor.', 'Tiro con armi d’ordinanza: gare, sicurezza, istruttore.', 'Tiro com armas regulamentares: provas, segurança, monitor.']],
     ['handi', '#3d8f2a', ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'],
       ['Le tir pour tous : accueillir et encadrer.', 'Shooting for everyone: welcoming and coaching.', 'Schießen für alle: aufnehmen und betreuen.', 'El tiro para todos: acoger y acompañar.', 'Il tiro per tutti: accogliere e seguire.', 'O tiro para todos: acolher e acompanhar.']],
+    ['juge', '#a61e4d', ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem'],
+      ['Le juge-arbitre : rôle, formation, révision.', 'The referee: role, training, revision.', 'Der Kampfrichter: Aufgaben, Ausbildung, Wiederholung.', 'El juez-árbitro: función, formación, repaso.', 'Il giudice di gara: ruolo, formazione, ripasso.', 'O juiz-árbitro: função, formação, revisão.']],
     ['club', '#c4302b', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'],
       ['Faire vivre son club : gestion, stand, législation.', 'Running a club: management, range, legislation.', 'Den Verein führen: Verwaltung, Stand, Recht.', 'Dar vida al club: gestión, galería, legislación.', 'Far vivere il club: gestione, poligono, normativa.', 'Fazer viver o clube: gestão, carreira de tiro, legislação.']],
     ['iau', '#8a4b16', ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta'],

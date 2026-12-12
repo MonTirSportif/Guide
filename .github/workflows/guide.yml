@@ -14,7 +14,7 @@ jobs:
       - name: Récupérer les sites (lecture seule, dépôts publics)
         run: |
           mkdir -p "$RUNNER_TEMP/sites"
-          for s in pistol prep rifle edt sq tar THOT handi club iau prov actu; do
+          for s in pistol prep rifle edt sq tar THOT handi juge club iau prov actu; do
             git clone -q --depth 1 "https://github.com/MonTirSportif/$s" "$RUNNER_TEMP/sites/$(echo $s | tr A-Z a-z)" || echo "::warning::$s non récupéré"
           done
       - uses: actions/setup-python@v5
