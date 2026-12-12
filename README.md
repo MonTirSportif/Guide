@@ -3,6 +3,7 @@
 https://guide.montirsportif.com/ — toutes les pages des sites MonTirSportif au même endroit, en 6 langues.
 
 - `index.html`, `css/`, `js/guide.js` : la page (recherche, parcours, liste site par site).
+- `js/fil.js` : le fil d’Ariane en haut de chaque page (MonTirSportif › Le guide › …), dans la langue de la page.
 - `data/pages-XX.json` : la liste des pages, une par langue.
 - `outils/construire.py` : reconstruit ces listes à partir des index de recherche des 10 sites.
 - `.github/workflows/guide.yml` : relance cette construction chaque nuit.
