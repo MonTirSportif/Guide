@@ -1269,5 +1269,339 @@
     ]
    }
   ]
+ },
+ {
+  "id": "corps",
+  "titre": [
+   "Le corps : physique et respiration",
+   "The body: fitness and breathing",
+   "Der Körper: Fitness und Atmung",
+   "El cuerpo: físico y respiración",
+   "Il corpo: fisico e respirazione",
+   "O corpo: físico e respiração"
+  ],
+  "intro": [
+   "Tous les liens des sites MonTirSportif sur le corps du tireur : la préparation physique, l’échauffement, l’hygiène de vie et la respiration.",
+   "Every MonTirSportif link about the shooter’s body: physical preparation, warm-up, lifestyle and breathing.",
+   "Alle MonTirSportif-Links zum Körper des Schützen: körperliche Vorbereitung, Aufwärmen, Lebensweise und Atmung.",
+   "Todos los enlaces de MonTirSportif sobre el cuerpo del tirador: la preparación física, el calentamiento, los hábitos de vida y la respiración.",
+   "Tutti i link di MonTirSportif sul corpo del tiratore: la preparazione fisica, il riscaldamento, lo stile di vita e la respirazione.",
+   "Todas as ligações MonTirSportif sobre o corpo do atirador: a preparação física, o aquecimento, os hábitos de vida e a respiração."
+  ],
+  "groupes": [
+   {
+    "titre": [
+     "Pourquoi le physique compte",
+     "Why fitness matters",
+     "Warum die Fitness zählt",
+     "Por qué importa el físico",
+     "Perché il fisico conta",
+     "Porque o físico conta"
+    ],
+    "sous": [
+     "Le tir, un sport physique : les principes et la semaine type.",
+     "Shooting as a physical sport: the principles and a typical week.",
+     "Schießen als körperlicher Sport: Grundsätze und Musterwoche.",
+     "El tiro, un deporte físico: los principios y la semana tipo.",
+     "Il tiro, uno sport fisico: i principi e la settimana tipo.",
+     "O tiro, um desporto físico: os princípios e a semana tipo."
+    ],
+    "liens": [
+     "prep/preparation-physique.html",
+     "prep/physique-principes.html#pourquoi-physique",
+     "prep/physique-principes.html#physique-principes",
+     "pistol/pourquoi-le-tir.html#pq-bienfaits",
+     "rifle/michel-bury.html#mb-nutrition"
+    ]
+   },
+   {
+    "titre": [
+     "S’échauffer et s’entretenir",
+     "Warming up and keeping fit",
+     "Aufwärmen und fit bleiben",
+     "Calentar y mantenerse",
+     "Riscaldarsi e mantenersi",
+     "Aquecer e manter-se"
+    ],
+    "sous": [
+     "L’échauffement avant de tirer, les exercices au pas de tir, l’hygiène de vie.",
+     "Warming up before shooting, exercises on the firing line, lifestyle.",
+     "Aufwärmen vor dem Schießen, Übungen am Schießstand, Lebensweise.",
+     "El calentamiento antes de tirar, los ejercicios en la línea de tiro, los hábitos de vida.",
+     "Il riscaldamento prima di tirare, gli esercizi sulla linea di tiro, lo stile di vita.",
+     "O aquecimento antes de atirar, os exercícios na linha de tiro, os hábitos de vida."
+    ],
+    "liens": [
+     "prep/physique-echauffement.html#echauffement-physio",
+     "prep/physique-echauffement.html#hygiene",
+     "prep/s-entrainer.html#sx-echauffement",
+     "prep/physique-exercices.html#sur-pas-de-tir",
+     "edt/animer-une-seance.html#as-echauffement",
+     "edt/exercices.html#ex-condition"
+    ]
+   },
+   {
+    "titre": [
+     "Respirer",
+     "Breathing",
+     "Atmen",
+     "Respirar",
+     "Respirare",
+     "Respirar"
+    ],
+    "sous": [
+     "La respiration pendant le coup, et pour se calmer avant le match.",
+     "Breathing during the shot, and to calm down before the match.",
+     "Die Atmung während des Schusses und zur Beruhigung vor dem Wettkampf.",
+     "La respiración durante el disparo y para calmarse antes de la competición.",
+     "La respirazione durante il colpo e per calmarsi prima della gara.",
+     "A respiração durante o disparo e para acalmar antes da prova."
+    ],
+    "liens": [
+     "prep/technique-respiration.html#respiration",
+     "prep/mental-outils.html#respiration-mentale",
+     "prep/mental-outils.html#meditation",
+     "rifle/la-position-couche.html#pc-visee",
+     "prep/lacher-detente.html#lc-5-2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sq",
+  "titre": [
+   "La cible électronique SQ Air",
+   "The SQ Air electronic target",
+   "Die elektronische Scheibe SQ Air",
+   "La diana electrónica SQ Air",
+   "Il bersaglio elettronico SQ Air",
+   "O alvo eletrónico SQ Air"
+  ],
+  "intro": [
+   "Tous les liens des sites MonTirSportif sur la cible SQ Air : la découvrir, s’entraîner avec, suivre ses résultats et rejoindre le groupe des utilisateurs.",
+   "Every MonTirSportif link about the SQ Air target: discovering it, training with it, tracking your results and joining the user group.",
+   "Alle MonTirSportif-Links zur SQ Air: kennenlernen, damit trainieren, Ergebnisse verfolgen und der Nutzergruppe beitreten.",
+   "Todos los enlaces de MonTirSportif sobre la diana SQ Air: descubrirla, entrenar con ella, seguir sus resultados y unirse al grupo de usuarios.",
+   "Tutti i link di MonTirSportif sul bersaglio SQ Air: scoprirlo, allenarsi, seguire i propri risultati e unirsi al gruppo degli utenti.",
+   "Todas as ligações MonTirSportif sobre o alvo SQ Air: descobri-lo, treinar com ele, acompanhar os resultados e juntar-se ao grupo de utilizadores."
+  ],
+  "groupes": [
+   {
+    "titre": [
+     "Découvrir la SQ Air",
+     "Discovering the SQ Air",
+     "Die SQ Air kennenlernen",
+     "Descubrir la SQ Air",
+     "Scoprire la SQ Air",
+     "Descobrir a SQ Air"
+    ],
+    "sous": [
+     "Ce que fait la cible, et pourquoi s’entraîner sur cible électronique.",
+     "What the target does, and why train on an electronic target.",
+     "Was die Scheibe kann und warum man auf einer elektronischen Scheibe trainiert.",
+     "Lo que hace la diana y por qué entrenar con diana electrónica.",
+     "Cosa fa il bersaglio e perché allenarsi su bersaglio elettronico.",
+     "O que o alvo faz e porquê treinar com alvo eletrónico."
+    ],
+    "liens": [
+     "sq/index.html",
+     "sq/index.html#promesses",
+     "sq/ma-cible-electronique.html",
+     "prep/materiel-cibles.html#cible-electronique-acces",
+     "pistol/index.html#sq-accueil"
+    ]
+   },
+   {
+    "titre": [
+     "S’entraîner",
+     "Training",
+     "Trainieren",
+     "Entrenar",
+     "Allenarsi",
+     "Treinar"
+    ],
+    "sous": [
+     "Tir de précision, contrats, jeux et outils d’entraînement.",
+     "Precision shooting, contracts, games and training tools.",
+     "Präzisionsschießen, Aufgaben, Spiele und Trainingswerkzeuge.",
+     "Tiro de precisión, contratos, juegos y herramientas de entrenamiento.",
+     "Tiro di precisione, contratti, giochi e strumenti di allenamento.",
+     "Tiro de precisão, contratos, jogos e ferramentas de treino."
+    ],
+    "liens": [
+     "sq/tir-de-precision.html",
+     "sq/cible-contrats.html#sq-contrats",
+     "sq/jeux.html",
+     "sq/outils-entrainement.html"
+    ]
+   },
+   {
+    "titre": [
+     "Suivre ses résultats",
+     "Tracking your results",
+     "Ergebnisse verfolgen",
+     "Seguir los resultados",
+     "Seguire i risultati",
+     "Acompanhar os resultados"
+    ],
+    "sous": [
+     "Enregistrer ses matchs, analyser une séance, exporter et entretenir la cible.",
+     "Saving your matches, analysing a session, exporting and maintaining the target.",
+     "Wettkämpfe speichern, eine Einheit auswerten, exportieren und die Scheibe pflegen.",
+     "Guardar las competiciones, analizar una sesión, exportar y mantener la diana.",
+     "Salvare le gare, analizzare una sessione, esportare e curare il bersaglio.",
+     "Guardar as provas, analisar uma sessão, exportar e manter o alvo."
+    ],
+    "liens": [
+     "sq/enregistrer-match.html",
+     "sq/analyser-seance.html",
+     "sq/suivi.html"
+    ]
+   },
+   {
+    "titre": [
+     "Le groupe des utilisateurs",
+     "The user group",
+     "Die Nutzergruppe",
+     "El grupo de usuarios",
+     "Il gruppo degli utenti",
+     "O grupo de utilizadores"
+    ],
+    "sous": [
+     "Rejoindre les tireurs qui s’entraînent sur SQ Air.",
+     "Join the shooters who train on the SQ Air.",
+     "Sich den Schützen anschließen, die auf der SQ Air trainieren.",
+     "Unirse a los tiradores que entrenan con la SQ Air.",
+     "Unirsi ai tiratori che si allenano sulla SQ Air.",
+     "Juntar-se aos atiradores que treinam com a SQ Air."
+    ],
+    "liens": [
+     "sq/groupe-utilisateurs.html",
+     "sq/index.html#groupe"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "competition",
+  "titre": [
+   "La compétition",
+   "Competition",
+   "Der Wettkampf",
+   "La competición",
+   "La gara",
+   "A competição"
+  ],
+  "intro": [
+   "Tous les liens des sites MonTirSportif sur la compétition : se préparer, tirer son match, l’analyser ensuite et connaître les championnats.",
+   "Every MonTirSportif link about competition: getting ready, shooting your match, analysing it afterwards and knowing the championships.",
+   "Alle MonTirSportif-Links zum Wettkampf: sich vorbereiten, den Wettkampf schießen, ihn danach auswerten und die Meisterschaften kennen.",
+   "Todos los enlaces de MonTirSportif sobre la competición: prepararse, tirar la competición, analizarla después y conocer los campeonatos.",
+   "Tutti i link di MonTirSportif sulla gara: prepararsi, tirare la gara, analizzarla dopo e conoscere i campionati.",
+   "Todas as ligações MonTirSportif sobre a competição: preparar-se, atirar a prova, analisá-la depois e conhecer os campeonatos."
+  ],
+  "groupes": [
+   {
+    "titre": [
+     "Se préparer",
+     "Getting ready",
+     "Sich vorbereiten",
+     "Prepararse",
+     "Prepararsi",
+     "Preparar-se"
+    ],
+    "sous": [
+     "Les niveaux de compétition, la saison, la veille et le jour du match.",
+     "Competition levels, the season, the day before and match day.",
+     "Wettkampfebenen, die Saison, der Vortag und der Wettkampftag.",
+     "Los niveles de competición, la temporada, la víspera y el día de la competición.",
+     "I livelli di gara, la stagione, la vigilia e il giorno della gara.",
+     "Os níveis de competição, a época, a véspera e o dia da prova."
+    ],
+    "liens": [
+     "prep/tactique-competitions.html#competitions",
+     "prep/planification-saison.html",
+     "prep/tactique-avant-match.html",
+     "rifle/michel-bury.html#mb-competition",
+     "prep/tactique-competitions.html#code-vestimentaire",
+     "actu/49e-cdf-10-18m-chalons.html#preparer"
+    ]
+   },
+   {
+    "titre": [
+     "Pendant le match",
+     "During the match",
+     "Während des Wettkampfs",
+     "Durante la competición",
+     "Durante la gara",
+     "Durante a prova"
+    ],
+    "sous": [
+     "La routine, le stress, réagir après un mauvais coup.",
+     "The routine, stress, reacting after a bad shot.",
+     "Die Routine, der Stress, nach einem schlechten Schuss reagieren.",
+     "La rutina, el estrés, reaccionar tras un mal disparo.",
+     "La routine, lo stress, reagire dopo un colpo sbagliato.",
+     "A rotina, o stress, reagir depois de um mau disparo."
+    ],
+    "liens": [
+     "prep/tactique-pendant-match.html",
+     "prep/technique-tenue-annonce.html#routine",
+     "prep/tir-et-sante.html#ts-stress",
+     "prep/perf-diagnostic.html#pm-6-4",
+     "prep/perf-diagnostic.html#pm-6-5",
+     "prep/la-stabilite.html#st-competition"
+    ]
+   },
+   {
+    "titre": [
+     "Après le match et les outils",
+     "After the match and the tools",
+     "Nach dem Wettkampf und die Werkzeuge",
+     "Después de la competición y las herramientas",
+     "Dopo la gara e gli strumenti",
+     "Depois da prova e as ferramentas"
+    ],
+    "sous": [
+     "Noter son match, l’analyser, s’entraîner au rythme du match.",
+     "Recording your match, analysing it, training at match pace.",
+     "Den Wettkampf festhalten, auswerten, im Wettkampfrhythmus trainieren.",
+     "Anotar la competición, analizarla, entrenar al ritmo de la competición.",
+     "Annotare la gara, analizzarla, allenarsi al ritmo di gara.",
+     "Registar a prova, analisá-la, treinar ao ritmo da prova."
+    ],
+    "liens": [
+     "prep/tactique-apres-match.html",
+     "pistol/feuille-de-match.html",
+     "sq/enregistrer-match.html",
+     "pistol/timer-match.html",
+     "rifle/timer-match.html"
+    ]
+   },
+   {
+    "titre": [
+     "Les championnats",
+     "The championships",
+     "Die Meisterschaften",
+     "Los campeonatos",
+     "I campionati",
+     "Os campeonatos"
+    ],
+    "sous": [
+     "Du club au championnat de France, y compris pour les jeunes.",
+     "From the club to the French championship, including for young shooters.",
+     "Vom Verein bis zur französischen Meisterschaft, auch für junge Schützen.",
+     "Del club al campeonato de Francia, también para los jóvenes.",
+     "Dal club al campionato di Francia, anche per i giovani.",
+     "Do clube ao campeonato de França, incluindo para os jovens."
+    ],
+    "liens": [
+     "actu/index.html#competitions",
+     "edt/index.html#competitions",
+     "edt/parents-competitions.html#par-competitions",
+     "pistol/ecole-de-tir.html#edt-cdf"
+    ]
+   }
+  ]
  }
 ]

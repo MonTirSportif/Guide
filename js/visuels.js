@@ -10,6 +10,9 @@
     position: '<circle cx="9" cy="4.5" r="2"/><path d="M9 7v7l-2.5 7M9 14l2.5 7"/><path d="M9 8.5h9.5"/><path d="M18.5 7.5v2"/><path d="M5 21h9"/>',
     scatt: '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M5.5 13.5c2-3.5 3.5 1 5-2s2.5-3 4-1 2 .5 3.5-1"/><circle cx="17.8" cy="9.6" r="1.1" fill="currentColor"/><path d="M8.5 20.5h7M12 17v3.5"/>',
     mental: '<path d="M9.5 20.5v-3a6.5 6.5 0 1 1 6-3.6l1.5 2.6-2 .7v2.3h-2.5"/><path d="M11 8.2a2.3 2.3 0 1 1 3 2.2c-.6.2-.9.7-.9 1.3"/><circle cx="13.1" cy="13.8" r=".4" fill="currentColor"/>',
+    corps: '<circle cx="12" cy="4.5" r="2"/><path d="M5 9.5l7 1.5 7-1.5M12 11v4.5l-3 5.5M12 15.5l3 5.5"/><path d="M19 13.5c1 .8 1.5 1.8 1.5 3M5 13.5c-1 .8-1.5 1.8-1.5 3"/>',
+    sq: '<rect x="3" y="3.5" width="18" height="14" rx="2"/><circle cx="12" cy="10.5" r="4.5"/><circle cx="12" cy="10.5" r="1.5"/><circle cx="14.2" cy="8.6" r=".9" fill="currentColor"/><path d="M9 20.5h6M12 17.5v3"/>',
+    competition: '<path d="M7.5 3.5h9v4a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5H4.5a3 3 0 0 0 3 3.5M16.5 5h3a3 3 0 0 1-3 3.5"/><path d="M12 12v4M8.5 20.5h7l-1-4.5h-5z"/>',
     /* sites */
     pistol: '<path d="M3 7.5h16.5v4H11l-1.5 2H8l-1.5 6.5h-4L5 11.5H3z"/><path d="M10.2 11.5c0 1.6.6 2.4 1.8 2.4"/>',
     edt: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3 2 8 2 11 0v-4.5M21.5 9.5v5"/>',
