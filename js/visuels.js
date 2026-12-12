@@ -39,7 +39,7 @@
     tar: '<path d="M4 16.5V9h12.5l2 2v3h-3v2.5z"/><path d="M8 16.5v4h3.5l1-4M16.5 9V6.5M4 12h12"/>',
     handi: '<circle cx="11" cy="4" r="1.9"/><path d="M11 6.5V13h6l2.5 5"/><path d="M11 9h5"/><path d="M8 10.5a6 6 0 1 0 8.3 7"/>'
   };
-  P.encadrer2 = P.encadrer;
+  P.encadrer2 = P.encadrer; P.ecole = P.edt;
   function p(nom, cls) {
     var d = P[nom] || P.autres;
     return '<svg class="' + (cls || 'pic') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
@@ -85,6 +85,24 @@
     a: ['Avant : un plan de match, une check-list, une routine connue par cœur', 'Before: a match plan, a checklist, a routine known by heart', 'Vorher: ein Wettkampfplan, eine Checkliste, eine auswendig gelernte Routine', 'Antes: un plan de competición, una lista de control, una rutina sabida de memoria', 'Prima: un piano di gara, una checklist, una routine conosciuta a memoria', 'Antes: um plano de prova, uma lista de verificação, uma rotina sabida de cor'],
     b: ['Pendant : penser au geste, pas au score ; respirer, rester dans le présent', 'During: think of the technique, not the score; breathe, stay in the present', 'Währenddessen: an die Technik denken, nicht ans Ergebnis; atmen, im Moment bleiben', 'Durante: pensar en el gesto, no en la puntuación; respirar, quedarse en el presente', 'Durante: pensare al gesto, non al punteggio; respirare, restare nel presente', 'Durante: pensar no gesto, não na pontuação; respirar, ficar no presente'],
     c: ['Après : analyser à froid ce qui a marché, pour le prochain match', 'After: calmly analyse what worked, for the next match', 'Danach: in Ruhe auswerten, was funktioniert hat, für den nächsten Wettkampf', 'Después: analizar en frío lo que ha funcionado, para la próxima competición', 'Dopo: analizzare a mente fredda ciò che ha funzionato, per la prossima gara', 'Depois: analisar a frio o que resultou, para a próxima prova']
+  };
+  TXT.materiel = {
+    t: ['Régler son pistolet, dans l’ordre', 'Adjusting your pistol, in order', 'Die Pistole einstellen, der Reihe nach', 'Ajustar la pistola, por orden', 'Regolare la pistola, in ordine', 'Ajustar a pistola, por ordem'],
+    a: ['La crosse : adaptée à la main, pour une prise toujours identique', 'The grip: fitted to the hand, for an identical hold every time', 'Der Griff: an die Hand angepasst, für einen immer gleichen Griff', 'La empuñadura: adaptada a la mano, para un agarre siempre idéntico', 'L’impugnatura: adattata alla mano, per una presa sempre identica', 'A coronha: adaptada à mão, para uma pega sempre idêntica'],
+    b: ['La détente : sa position sous le doigt, sa course et son poids', 'The trigger: its position under the finger, its travel and weight', 'Der Abzug: seine Lage unter dem Finger, sein Weg und sein Gewicht', 'El gatillo: su posición bajo el dedo, su recorrido y su peso', 'Il grilletto: la posizione sotto il dito, la corsa e il peso', 'O gatilho: a posição sob o dedo, o curso e o peso'],
+    c: ['La hausse : un clic ≈ 1,2 mm à 10 m, dans le sens où l’on veut voir partir les impacts', 'The rear sight: one click ≈ 1.2 mm at 10 m, in the direction you want the shots to go', 'Die Kimme: ein Klick ≈ 1,2 mm auf 10 m, in die Richtung, in die die Treffer wandern sollen', 'El alza: un clic ≈ 1,2 mm a 10 m, en el sentido en que se quiere que vayan los impactos', 'La tacca: un clic ≈ 1,2 mm a 10 m, nella direzione in cui si vogliono spostare i colpi', 'A alça: um clique ≈ 1,2 mm a 10 m, no sentido para onde se quer que os impactos vão']
+  };
+  TXT.securite = {
+    t: ['Les règles d’or', 'The golden rules', 'Die goldenen Regeln', 'Las reglas de oro', 'Le regole d’oro', 'As regras de ouro'],
+    a: ['Toujours considérer une arme comme chargée, et la diriger vers les cibles', 'Always treat a gun as loaded, and point it at the targets', 'Eine Waffe immer als geladen betrachten und auf die Scheiben richten', 'Considerar siempre un arma como cargada y dirigirla hacia los blancos', 'Considerare sempre un’arma come carica e puntarla verso i bersagli', 'Considerar sempre uma arma como carregada e apontá-la para os alvos'],
+    b: ['Le doigt hors de la détente tant qu’on n’est pas prêt à tirer', 'Finger off the trigger until you are ready to shoot', 'Finger weg vom Abzug, solange man nicht schussbereit ist', 'El dedo fuera del gatillo mientras no se esté listo para disparar', 'Il dito fuori dal grilletto finché non si è pronti a sparare', 'O dedo fora do gatilho enquanto não se está pronto para atirar'],
+    c: ['Arme posée en sécurité : mécanisme ouvert, drapeau de sécurité ; protéger yeux et oreilles', 'Gun put down safe: action open, safety flag; protect eyes and ears', 'Waffe sicher abgelegt: Verschluss offen, Sicherheitsfahne; Augen und Ohren schützen', 'Arma dejada en seguridad: mecanismo abierto, bandera de seguridad; proteger ojos y oídos', 'Arma posata in sicurezza: otturatore aperto, bandierina di sicurezza; proteggere occhi e orecchie', 'Arma pousada em segurança: mecanismo aberto, bandeira de segurança; proteger olhos e ouvidos']
+  };
+  TXT.ecole = {
+    t: ['Les cibles couleur, comme les ceintures au judo', 'The colour targets, like belts in judo', 'Die Farbscheiben, wie die Gürtel im Judo', 'Los blancos de color, como los cinturones en judo', 'I bersagli colorati, come le cinture nel judo', 'Os alvos de cor, como os cintos no judo'],
+    a: ['Découverte : blanche et jaune, le tir en sécurité et les bases', 'Discovery: white and yellow, safe shooting and the basics', 'Entdecken: Weiß und Gelb, sicheres Schießen und die Grundlagen', 'Descubrimiento: blanca y amarilla, el tiro seguro y las bases', 'Scoperta: bianca e gialla, il tiro in sicurezza e le basi', 'Descoberta: branca e amarela, o tiro em segurança e as bases'],
+    b: ['Initiation : orange et verte, la position, la séquence, les premiers matchs', 'Initiation: orange and green, position, sequence, first matches', 'Einführung: Orange und Grün, Anschlag, Ablauf, erste Wettkämpfe', 'Iniciación: naranja y verde, la posición, la secuencia, las primeras competiciones', 'Iniziazione: arancione e verde, la posizione, la sequenza, le prime gare', 'Iniciação: laranja e verde, a posição, a sequência, as primeiras provas'],
+    c: ['Perfectionnement : bleue, marron et arc-en-ciel, vers l’autonomie', 'Improvement: blue, brown and rainbow, towards autonomy', 'Vervollkommnung: Blau, Braun und Regenbogen, hin zur Selbstständigkeit', 'Perfeccionamiento: azul, marrón y arcoíris, hacia la autonomía', 'Perfezionamento: blu, marrone e arcobaleno, verso l’autonomia', 'Aperfeiçoamento: azul, castanha e arco-íris, rumo à autonomia']
   };
   var A = '#e0601f', B = '#2c6fb7', N = '#1b2430', G = '#8a94a3';
   function puce(n, x, y, col) { return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + col + '"/><text x="' + x + '" y="' + (y + 4.5) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif">' + n + '</text>'; }
@@ -142,10 +160,30 @@
     s += '<path d="M78 118 h14 M148 118 h14" stroke="' + N + '" stroke-width="2"/><path d="M92 113 l6 5 -6 5 M162 113 l6 5 -6 5" fill="none" stroke="' + N + '" stroke-width="2"/>';
     return s + puce(1, 50, 72, A) + puce(2, 120, 72, B) + puce(3, 190, 72, G);
   };
+  DESSIN.materiel = function () {
+    var s = '<path d="M30 70 h170 v30 h-90 l-12 16 h-14 l-14 66 h-40 l24 -82 h-24 z" fill="#eef1f4" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<path d="M104 116 c0 12 4 18 14 18" fill="none" stroke="' + N + '" stroke-width="3"/><rect x="186" y="58" width="12" height="12" fill="' + N + '"/><rect x="40" y="58" width="8" height="12" fill="' + N + '"/>';
+    return s + puce(1, 58, 150, A) + puce(2, 120, 150, A) + puce(3, 192, 38, A);
+  };
+  DESSIN.securite = function () {
+    var s = '<rect x="20" y="40" width="200" height="140" rx="10" fill="#fff" stroke="#d3d9e1"/>';
+    s += '<circle cx="190" cy="110" r="22" fill="' + N + '"/><circle cx="190" cy="110" r="12" fill="none" stroke="#fff" stroke-width="1.5"/>';
+    s += '<path d="M40 100 h70 v14 h-36 l-6 8 h-6 l-6 30 h-16 l10 -38 h-10 z" fill="' + N + '"/>';
+    s += '<path d="M118 107 h44" stroke="#2e9e4f" stroke-width="3" stroke-dasharray="6 4"/><path d="M162 101 l9 6 -9 6 z" fill="#2e9e4f"/>';
+    s += '<path d="M62 92 l8 -22 h26 l-4 10 4 10 h-26" fill="#ffd400" stroke="' + N + '" stroke-width="1.5"/>';
+    return s + puce(1, 140, 88, A) + puce(2, 80, 150, B) + puce(3, 106, 62, G);
+  };
+  DESSIN.ecole = function () {
+    var cols = ['#ffffff', '#ffd400', '#f28c28', '#2e9e4f', '#2c6fb7', '#7b4a2a', 'arc'], s = '<defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#e5473d"/><stop offset=".33" stop-color="#ffd400"/><stop offset=".66" stop-color="#2e9e4f"/><stop offset="1" stop-color="#2c6fb7"/></linearGradient></defs>';
+    cols.forEach(function (c, i) { var x = 34 + i * 29, y = 150 - i * 14;
+      s += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + (c === 'arc' ? 'url(#arc)' : c) + '" stroke="' + N + '" stroke-width="1.6"/><circle cx="' + x + '" cy="' + y + '" r="5" fill="none" stroke="' + (c === '#ffffff' || c === '#ffd400' ? N : '#fff') + '" stroke-width="1.3"/>'; });
+    s += '<path d="M28 178 h184" stroke="#d3d9e1" stroke-width="2"/>';
+    return s + puce(1, 48, 186, A) + puce(2, 106, 186, B) + puce(3, 178, 186, G);
+  };
   function schema(id, lang) {
     var T = TXT[id]; if (!T) return '';
     var li = Math.max(0, ['fr', 'en', 'de', 'es', 'it', 'pt'].indexOf(lang));
-    return '<figure class="schema"><svg viewBox="' + ({ mental: '10 50 220 100' }[id] || '0 0 240 225') + '" role="img" aria-label="' + T.t[li] + '">' + DESSIN[id]() + '</svg><figcaption><b>' + T.t[li] + '</b><ol>' + ['a', 'b', 'c', 'd'].filter(function (k) { return T[k]; }).map(function (k) { return '<li>' + T[k][li] + '</li>'; }).join('') + '</ol></figcaption></figure>';
+    return '<figure class="schema"><svg viewBox="' + ({ mental: '10 50 220 100', materiel: '10 20 220 180', securite: '10 30 220 160', ecole: '10 50 220 150' }[id] || '0 0 240 225') + '" role="img" aria-label="' + T.t[li] + '">' + DESSIN[id]() + '</svg><figcaption><b>' + T.t[li] + '</b><ol>' + ['a', 'b', 'c', 'd'].filter(function (k) { return T[k]; }).map(function (k) { return '<li>' + T[k][li] + '</li>'; }).join('') + '</ol></figcaption></figure>';
   }
   void L;
   window.MTS_V = { p: p, schema: schema };

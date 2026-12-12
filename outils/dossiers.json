@@ -901,5 +901,373 @@
     ]
    }
   ]
+ },
+ {
+  "id": "materiel",
+  "titre": [
+   "Le matériel et les réglages",
+   "Equipment and settings",
+   "Ausrüstung und Einstellungen",
+   "El material y los ajustes",
+   "L’attrezzatura e le regolazioni",
+   "O material e os ajustes"
+  ],
+  "intro": [
+   "Tous les liens des sites MonTirSportif sur le matériel : choisir, régler et entretenir son arme et son équipement.",
+   "Every MonTirSportif link about equipment: choosing, adjusting and maintaining your gun and gear.",
+   "Alle MonTirSportif-Links zur Ausrüstung: Waffe und Zubehör auswählen, einstellen und pflegen.",
+   "Todos los enlaces de MonTirSportif sobre el material: elegir, ajustar y mantener el arma y el equipo.",
+   "Tutti i link di MonTirSportif sull’attrezzatura: scegliere, regolare e mantenere arma ed equipaggiamento.",
+   "Todas as ligações MonTirSportif sobre o material: escolher, ajustar e manter a arma e o equipamento."
+  ],
+  "groupes": [
+   {
+    "titre": [
+     "Les pages de référence",
+     "Key pages",
+     "Die wichtigsten Seiten",
+     "Las páginas de referencia",
+     "Le pagine di riferimento",
+     "As páginas de referência"
+    ],
+    "sous": [
+     "Pour commencer : l’arme, la crosse, l’équipement.",
+     "To start: the gun, the grip, the gear.",
+     "Zum Einstieg: Waffe, Griff, Ausrüstung.",
+     "Para empezar: el arma, la empuñadura, el equipo.",
+     "Per cominciare: l’arma, l’impugnatura, l’equipaggiamento.",
+     "Para começar: a arma, a coronha, o equipamento."
+    ],
+    "liens": [
+     "prep/preparation-materielle.html",
+     "prep/materiel-arme.html",
+     "prep/materiel-crosse.html",
+     "prep/materiel-equipement.html",
+     "pistol/materiel-par-marque.html"
+    ]
+   },
+   {
+    "titre": [
+     "Régler son arme",
+     "Adjusting your gun",
+     "Die Waffe einstellen",
+     "Ajustar el arma",
+     "Regolare l’arma",
+     "Ajustar a arma"
+    ],
+    "sous": [
+     "La hausse, les clics, la détente, la crosse, la carabine.",
+     "Rear sight, clicks, trigger, grip, rifle.",
+     "Kimme, Klicks, Abzug, Griff, Gewehr.",
+     "El alza, los clics, el gatillo, la empuñadura, la carabina.",
+     "La tacca, i clic, il grilletto, l’impugnatura, la carabina.",
+     "A alça, os cliques, o gatilho, a coronha, a carabina."
+    ],
+    "liens": [
+     "prep/materiel-arme.html#reglages",
+     "prep/materiel-arme.html#reglage-clics",
+     "pistol/reglage-clics.html",
+     "prep/materiel-arme.html#regler-detente-hausse",
+     "prep/materiel-arme.html#detente-pas-a-pas",
+     "prep/materiel-crosse.html#adapter-crosse",
+     "rifle/reglage-de-la-carabine.html#rc-ordre",
+     "rifle/reglage-de-la-carabine.html#rc-noter"
+    ]
+   },
+   {
+    "titre": [
+     "Choisir son matériel",
+     "Choosing your equipment",
+     "Ausrüstung wählen",
+     "Elegir el material",
+     "Scegliere l’attrezzatura",
+     "Escolher o material"
+    ],
+    "sous": [
+     "Les marques, l’équipement du tireur, la vue, les cibles.",
+     "Brands, shooter’s gear, eyesight, targets.",
+     "Marken, Schützenausrüstung, Sehen, Scheiben.",
+     "Las marcas, el equipo del tirador, la vista, los blancos.",
+     "Le marche, l’equipaggiamento del tiratore, la vista, i bersagli.",
+     "As marcas, o equipamento do atirador, a visão, os alvos."
+    ],
+    "liens": [
+     "pistol/marque-steyr.html#steyr-choisir",
+     "prep/materiel-arme.html#marques",
+     "prep/materiel-crosse.html#crosses-issf-2026",
+     "prep/materiel-equipement.html#vue-tir",
+     "prep/materiel-equipement.html#protections-auditives",
+     "prep/materiel-cibles.html#ciblerie"
+    ]
+   },
+   {
+    "titre": [
+     "Entretenir et transporter",
+     "Maintaining and transporting",
+     "Pflegen und transportieren",
+     "Mantener y transportar",
+     "Mantenere e trasportare",
+     "Manter e transportar"
+    ],
+    "sous": [
+     "L’entretien, l’air comprimé, le sac du tireur.",
+     "Maintenance, compressed air, the shooting bag.",
+     "Pflege, Druckluft, die Schießtasche.",
+     "El mantenimiento, el aire comprimido, la bolsa del tirador.",
+     "La manutenzione, l’aria compressa, la borsa del tiratore.",
+     "A manutenção, o ar comprimido, o saco do atirador."
+    ],
+    "liens": [
+     "prep/materiel-entretien.html#entretien",
+     "prep/materiel-entretien.html#air-comprime",
+     "prep/materiel-entretien.html#arme-a-feu",
+     "prep/materiel-entretien.html#bagage"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "securite",
+  "titre": [
+   "La sécurité",
+   "Safety",
+   "Die Sicherheit",
+   "La seguridad",
+   "La sicurezza",
+   "A segurança"
+  ],
+  "intro": [
+   "Tous les liens des sites MonTirSportif sur la sécurité : les règles d’or, le pas de tir, la santé et la législation.",
+   "Every MonTirSportif link about safety: the golden rules, the firing line, health and legislation.",
+   "Alle MonTirSportif-Links zur Sicherheit: die goldenen Regeln, der Schießstand, Gesundheit und Recht.",
+   "Todos los enlaces de MonTirSportif sobre la seguridad: las reglas de oro, la línea de tiro, la salud y la legislación.",
+   "Tutti i link di MonTirSportif sulla sicurezza: le regole d’oro, la linea di tiro, la salute e la normativa.",
+   "Todas as ligações MonTirSportif sobre a segurança: as regras de ouro, a linha de tiro, a saúde e a legislação."
+  ],
+  "groupes": [
+   {
+    "titre": [
+     "Les règles de sécurité",
+     "Safety rules",
+     "Sicherheitsregeln",
+     "Las reglas de seguridad",
+     "Le regole di sicurezza",
+     "As regras de segurança"
+    ],
+    "sous": [
+     "Les règles d’or, au pistolet, à la carabine et au TAR.",
+     "The golden rules, for pistol, rifle and service arms.",
+     "Die goldenen Regeln, für Pistole, Gewehr und Ordonnanzwaffen.",
+     "Las reglas de oro, con pistola, carabina y armas reglamentarias.",
+     "Le regole d’oro, con pistola, carabina e armi d’ordinanza.",
+     "As regras de ouro, com pistola, carabina e armas regulamentares."
+    ],
+    "liens": [
+     "pistol/infos-pratiques.html#securite",
+     "pistol/infos-pratiques.html#securite-8",
+     "pistol/infos-pratiques.html#securite-definitions",
+     "rifle/securite.html#s-regles",
+     "tar/securite-pas-de-tir.html#regles",
+     "pistol/manuel-fftir.html#mf-etats"
+    ]
+   },
+   {
+    "titre": [
+     "Au pas de tir",
+     "On the firing line",
+     "Am Schießstand",
+     "En la línea de tiro",
+     "Sulla linea di tiro",
+     "Na linha de tiro"
+    ],
+    "sous": [
+     "Arriver au poste, les incidents, diriger un pas de tir, l’arbitrage.",
+     "Arriving at the firing point, incidents, running a range, refereeing.",
+     "Am Stand ankommen, Störungen, einen Stand leiten, Schiedsrichterwesen.",
+     "Llegar al puesto, los incidentes, dirigir una línea de tiro, el arbitraje.",
+     "Arrivare in postazione, gli inconvenienti, dirigere una linea di tiro, l’arbitraggio.",
+     "Chegar ao posto, os incidentes, dirigir uma linha de tiro, a arbitragem."
+    ],
+    "liens": [
+     "tar/securite-pas-de-tir.html#transport",
+     "tar/securite-pas-de-tir.html#manipulations",
+     "tar/securite-pas-de-tir.html#incident",
+     "tar/securite-pas-de-tir.html#pas-de-tir",
+     "tar/securite-pas-de-tir.html#accident",
+     "pistol/arbitrage.html#arbitre-role"
+    ]
+   },
+   {
+    "titre": [
+     "Se protéger",
+     "Protecting yourself",
+     "Sich schützen",
+     "Protegerse",
+     "Proteggersi",
+     "Proteger-se"
+    ],
+    "sous": [
+     "L’audition, la vue, le plomb, l’air comprimé.",
+     "Hearing, eyesight, lead, compressed air.",
+     "Gehör, Augen, Blei, Druckluft.",
+     "El oído, la vista, el plomo, el aire comprimido.",
+     "L’udito, la vista, il piombo, l’aria compressa.",
+     "A audição, a visão, o chumbo, o ar comprimido."
+    ],
+    "liens": [
+     "pistol/infos-pratiques.html#bruit",
+     "prep/materiel-equipement.html#protections-auditives",
+     "prep/materiel-equipement.html#protections-oculaires",
+     "pistol/manuel-fftir.html#mf-plomb",
+     "pistol/manuel-fftir.html#mf-air",
+     "rifle/securite.html#s-sante"
+    ]
+   },
+   {
+    "titre": [
+     "Transport et législation",
+     "Transport and legislation",
+     "Transport und Recht",
+     "Transporte y legislación",
+     "Trasporto e normativa",
+     "Transporte e legislação"
+    ],
+    "sous": [
+     "Transporter son arme, la détenir, ce que le club affiche.",
+     "Transporting your gun, owning it, what the club must display.",
+     "Die Waffe transportieren, besitzen, was der Verein aushängen muss.",
+     "Transportar el arma, poseerla, lo que el club debe exponer.",
+     "Trasportare l’arma, detenerla, cosa deve esporre il club.",
+     "Transportar a arma, detê-la, o que o clube deve afixar."
+    ],
+    "liens": [
+     "pistol/manuel-fftir.html#mf-transport",
+     "rifle/securite.html#s-transport",
+     "club/armes.html#ar-detention",
+     "club/armes.html#ar-initiation",
+     "club/juridique.html#affichage"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ecole",
+  "titre": [
+   "L’école de tir",
+   "The shooting school",
+   "Die Schießschule",
+   "La escuela de tiro",
+   "La scuola di tiro",
+   "A escola de tiro"
+  ],
+  "intro": [
+   "Tous les liens des sites MonTirSportif sur l’école de tir : les jeunes, leurs parents et leurs encadrants.",
+   "Every MonTirSportif link about the shooting school: young shooters, their parents and their coaches.",
+   "Alle MonTirSportif-Links zur Schießschule: junge Schützen, ihre Eltern und Betreuer.",
+   "Todos los enlaces de MonTirSportif sobre la escuela de tiro: los jóvenes, sus padres y sus monitores.",
+   "Tutti i link di MonTirSportif sulla scuola di tiro: i giovani, i genitori e gli istruttori.",
+   "Todas as ligações MonTirSportif sobre a escola de tiro: os jovens, os pais e os monitores."
+  ],
+  "groupes": [
+   {
+    "titre": [
+     "Les pages de référence",
+     "Key pages",
+     "Die wichtigsten Seiten",
+     "Las páginas de referencia",
+     "Le pagine di riferimento",
+     "As páginas de referência"
+    ],
+    "sous": [
+     "Pour commencer : ce qu’est l’école de tir et ses épreuves.",
+     "To start: what the shooting school is and its events.",
+     "Zum Einstieg: was die Schießschule ist und ihre Wettbewerbe.",
+     "Para empezar: qué es la escuela de tiro y sus pruebas.",
+     "Per cominciare: cos’è la scuola di tiro e le sue gare.",
+     "Para começar: o que é a escola de tiro e as suas provas."
+    ],
+    "liens": [
+     "edt/index.html",
+     "edt/epreuves.html",
+     "pistol/ecole-de-tir.html"
+    ]
+   },
+   {
+    "titre": [
+     "Progresser avec les cibles couleur",
+     "Progressing with the colour targets",
+     "Mit den Farbscheiben vorankommen",
+     "Progresar con los blancos de color",
+     "Progredire con i bersagli colorati",
+     "Progredir com os alvos de cor"
+    ],
+    "sous": [
+     "La progression pédagogique et l’évaluation.",
+     "Teaching progression and assessment.",
+     "Lernfortschritt und Bewertung.",
+     "La progresión pedagógica y la evaluación.",
+     "La progressione didattica e la valutazione.",
+     "A progressão pedagógica e a avaliação."
+    ],
+    "liens": [
+     "edt/progression-pedagogique.html#pg-cibles",
+     "edt/progression-pedagogique.html#pg-valider",
+     "edt/exercices.html#ex-progression",
+     "pistol/ecole-de-tir.html#edt-evaluation",
+     "prep/fiche-evaluation.html"
+    ]
+   },
+   {
+    "titre": [
+     "Animer une séance",
+     "Running a session",
+     "Eine Einheit leiten",
+     "Animar una sesión",
+     "Condurre una sessione",
+     "Animar uma sessão"
+    ],
+    "sous": [
+     "Construire la séance, des exercices, des jeux, l’adapter à l’âge.",
+     "Building the session, exercises, games, adapting it to age.",
+     "Die Einheit aufbauen, Übungen, Spiele, ans Alter anpassen.",
+     "Construir la sesión, ejercicios, juegos, adaptarla a la edad.",
+     "Costruire la sessione, esercizi, giochi, adattarla all’età.",
+     "Construir a sessão, exercícios, jogos, adaptá-la à idade."
+    ],
+    "liens": [
+     "edt/animer-une-seance.html#as-seance",
+     "edt/animer-une-seance.html#as-jeux",
+     "edt/animer-une-seance.html#as-observer",
+     "edt/exercices.html#ex-seance",
+     "edt/exercices.html#ex-securite",
+     "edt/adapter-a-l-age.html#en-9-12",
+     "edt/adapter-a-l-age.html#en-13-16"
+    ]
+   },
+   {
+    "titre": [
+     "Pour les parents",
+     "For parents",
+     "Für Eltern",
+     "Para los padres",
+     "Per i genitori",
+     "Para os pais"
+    ],
+    "sous": [
+     "Démarrer, encourager, les compétitions.",
+     "Getting started, encouraging, competitions.",
+     "Anfangen, ermutigen, Wettkämpfe.",
+     "Empezar, animar, las competiciones.",
+     "Iniziare, incoraggiare, le gare.",
+     "Começar, encorajar, as competições."
+    ],
+    "liens": [
+     "edt/parents-demarrer.html#par-commencer",
+     "edt/parents-demarrer.html#par-materiel",
+     "edt/parents-accompagner.html#par-encourager",
+     "edt/parents-competitions.html#par-competitions"
+    ]
+   }
+  ]
  }
 ]
