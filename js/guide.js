@@ -184,10 +184,10 @@
 
   function rendreSites() {
     var n = {}; data.forEach(function (p) { n[p.s] = (n[p.s] || 0) + 1; });
-    var h = '<button type="button" class="st" data-site=""><b>' + esc(t.tous) + '</b><small>' + data.length + ' ' + esc(t.pages) + '</small></button>';
+    var h = '<button type="button" class="st" data-site="">' + (window.MTS_V ? MTS_V.p('sites', 'pic st-pic') : '') + '<b>' + esc(t.tous) + '</b><small>' + data.length + ' ' + esc(t.pages) + '</small></button>';
     SITES.forEach(function (s) {
       if (!n[s[0]]) return;
-      h += '<button type="button" class="st' + (siteActif === s[0] ? ' on' : '') + '" data-site="' + s[0] + '" style="--c:' + s[1] + '"><b>' + esc(s[2][li]) + '</b><small>' + esc(s[3][li]) + '</small><i>' + n[s[0]] + ' ' + esc(n[s[0]] > 1 ? t.pages : t.page) + '</i></button>';
+      h += '<button type="button" class="st' + (siteActif === s[0] ? ' on' : '') + '" data-site="' + s[0] + '" style="--c:' + s[1] + '">' + (window.MTS_V ? MTS_V.p(s[0], 'pic st-pic') : '') + '<b>' + esc(s[2][li]) + '</b><small>' + esc(s[3][li]) + '</small><i>' + n[s[0]] + ' ' + esc(n[s[0]] > 1 ? t.pages : t.page) + '</i></button>';
     });
     $('#sites-liste').innerHTML = h;
   }

@@ -8,6 +8,14 @@
     lacher: '<path d="M3 15h7.5a3.5 3.5 0 0 0 3.5-3.5V9"/><path d="M14 9c0 4 2 7.5 5 9"/><path d="M10.5 15c.5 2.5 2.2 4.4 4.5 5"/><path d="M3 19h6"/><path d="M17 6.5l2-2M19.5 9l2.5-.5"/>',
     visee: '<path d="M3 16h7v-6h4v6h7"/><rect x="10.9" y="8" width="2.2" height="8" rx=".4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="2.2"/><path d="M3 19.5h18"/>',
     position: '<circle cx="9" cy="4.5" r="2"/><path d="M9 7v7l-2.5 7M9 14l2.5 7"/><path d="M9 8.5h9.5"/><path d="M18.5 7.5v2"/><path d="M5 21h9"/>',
+    scatt: '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M5.5 13.5c2-3.5 3.5 1 5-2s2.5-3 4-1 2 .5 3.5-1"/><circle cx="17.8" cy="9.6" r="1.1" fill="currentColor"/><path d="M8.5 20.5h7M12 17v3.5"/>',
+    mental: '<path d="M9.5 20.5v-3a6.5 6.5 0 1 1 6-3.6l1.5 2.6-2 .7v2.3h-2.5"/><path d="M11 8.2a2.3 2.3 0 1 1 3 2.2c-.6.2-.9.7-.9 1.3"/><circle cx="13.1" cy="13.8" r=".4" fill="currentColor"/>',
+    /* sites */
+    pistol: '<path d="M3 7.5h16.5v4H11l-1.5 2H8l-1.5 6.5h-4L5 11.5H3z"/><path d="M10.2 11.5c0 1.6.6 2.4 1.8 2.4"/>',
+    edt: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3 2 8 2 11 0v-4.5M21.5 9.5v5"/>',
+    rifle: '<path d="M2.5 13.5h11l2.5-2h5.5v3h-4l-2 2.5h-3.5l-1-1.5H2.5z"/><path d="M8 13.5V11h4v2.5M21.5 11.5v-2"/>',
+    prep: '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M5 12.5h3.2l1.5-2.5 2.3 5 1.6-2.5H19"/>',
+    thot: '<path d="M4 5.5c3-1 5.5-.8 8 1 2.5-1.8 5-2 8-1V19c-3-1-5.5-.8-8 1-2.5-1.8-5-2-8-1z"/><path d="M12 6.5V20"/>',
     /* thèmes */
     decouvrir: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
     technique: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
@@ -65,6 +73,19 @@
       c: ['L’axe des pieds tourné vers la cible : l’arme y revient seule, yeux fermés', 'Foot line turned towards the target: the gun returns there on its own, eyes closed', 'Fußachse zur Scheibe gedreht: Die Waffe kehrt mit geschlossenen Augen von selbst dorthin zurück', 'El eje de los pies girado hacia el blanco: el arma vuelve sola, con los ojos cerrados', 'L’asse dei piedi rivolto al bersaglio: l’arma ci torna da sola, a occhi chiusi', 'O eixo dos pés virado para o alvo: a arma volta lá sozinha, de olhos fechados']
     }
   };
+  TXT.scatt = {
+    t: ['Les 4 couleurs du tracé SCATT', 'The 4 colours of the SCATT trace', 'Die 4 Farben der SCATT-Kurve', 'Los 4 colores del trazado SCATT', 'I 4 colori della traccia SCATT', 'As 4 cores do traçado SCATT'],
+    a: ['Vert : de l’entrée dans la cible à 1 s avant le coup, la stabilisation', 'Green: from entering the target to 1 s before the shot, settling', 'Grün: vom Eintritt in die Scheibe bis 1 s vor dem Schuss, das Einpendeln', 'Verde: de la entrada en el blanco a 1 s antes del disparo, la estabilización', 'Verde: dall’ingresso nel bersaglio a 1 s prima del colpo, la stabilizzazione', 'Verde: da entrada no alvo até 1 s antes do tiro, a estabilização'],
+    b: ['Jaune : de 1 s à 0,2 s avant le coup, la tenue qui juge la stabilité', 'Yellow: from 1 s to 0.2 s before the shot, the hold that shows stability', 'Gelb: von 1 s bis 0,2 s vor dem Schuss, das Halten, das die Stabilität zeigt', 'Amarillo: de 1 s a 0,2 s antes del disparo, el sostén que muestra la estabilidad', 'Giallo: da 1 s a 0,2 s prima del colpo, la tenuta che mostra la stabilità', 'Amarelo: de 1 s a 0,2 s antes do tiro, a sustentação que mostra a estabilidade'],
+    c: ['Bleu : les 0,2 dernières secondes, le lâcher', 'Blue: the last 0.2 seconds, the release', 'Blau: die letzten 0,2 Sekunden, die Schussabgabe', 'Azul: los últimos 0,2 segundos, el disparo', 'Blu: gli ultimi 0,2 secondi, lo sgancio', 'Azul: os últimos 0,2 segundos, o disparo'],
+    d: ['Rouge : après le coup, la continuation (ce que fait l’arme après le départ)', 'Red: after the shot, the continuation (what the gun does after the break)', 'Rot: nach dem Schuss, das Nachhalten (was die Waffe nach dem Schuss macht)', 'Rojo: después del disparo, la continuación (lo que hace el arma tras la salida)', 'Rosso: dopo il colpo, la continuazione (cosa fa l’arma dopo la partenza)', 'Vermelho: depois do tiro, a continuação (o que a arma faz após a saída)']
+  };
+  TXT.mental = {
+    t: ['Le mental, avant, pendant et après le match', 'The mind, before, during and after the match', 'Das Mentale, vor, während und nach dem Wettkampf', 'La mente, antes, durante y después de la competición', 'La mente, prima, durante e dopo la gara', 'A mente, antes, durante e depois da prova'],
+    a: ['Avant : un plan de match, une check-list, une routine connue par cœur', 'Before: a match plan, a checklist, a routine known by heart', 'Vorher: ein Wettkampfplan, eine Checkliste, eine auswendig gelernte Routine', 'Antes: un plan de competición, una lista de control, una rutina sabida de memoria', 'Prima: un piano di gara, una checklist, una routine conosciuta a memoria', 'Antes: um plano de prova, uma lista de verificação, uma rotina sabida de cor'],
+    b: ['Pendant : penser au geste, pas au score ; respirer, rester dans le présent', 'During: think of the technique, not the score; breathe, stay in the present', 'Währenddessen: an die Technik denken, nicht ans Ergebnis; atmen, im Moment bleiben', 'Durante: pensar en el gesto, no en la puntuación; respirar, quedarse en el presente', 'Durante: pensare al gesto, non al punteggio; respirare, restare nel presente', 'Durante: pensar no gesto, não na pontuação; respirar, ficar no presente'],
+    c: ['Après : analyser à froid ce qui a marché, pour le prochain match', 'After: calmly analyse what worked, for the next match', 'Danach: in Ruhe auswerten, was funktioniert hat, für den nächsten Wettkampf', 'Después: analizar en frío lo que ha funcionado, para la próxima competición', 'Dopo: analizzare a mente fredda ciò che ha funzionato, per la prossima gara', 'Depois: analisar a frio o que resultou, para a próxima prova']
+  };
   var A = '#e0601f', B = '#2c6fb7', N = '#1b2430', G = '#8a94a3';
   function puce(n, x, y, col) { return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + col + '"/><text x="' + x + '" y="' + (y + 4.5) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif">' + n + '</text>'; }
   var DESSIN = {
@@ -102,10 +123,29 @@
       return s + puce(1, 140, 180, A) + puce(2, 130, 52, A) + puce(3, 130, 214, B);
     }
   };
+  DESSIN.scatt = function () {
+    var s = '<rect x="20" y="10" width="200" height="200" rx="6" fill="#fff" stroke="#d3d9e1"/>';
+    [80, 60, 40].forEach(function (r, i) { s += '<circle cx="120" cy="110" r="' + r + '" fill="' + (i ? N : 'none') + '" stroke="' + (i ? '#fff' : N) + '" stroke-width="1.2"/>'; });
+    s += '<circle cx="120" cy="110" r="20" fill="none" stroke="#fff" stroke-width="1.2"/>';
+    s += '<path d="M40 196 C 60 170, 70 160, 85 150 S 110 150, 105 135" fill="none" stroke="#2e9e4f" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M105 135 C 100 122, 128 126, 122 116 S 112 104, 124 106" fill="none" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M124 106 C 128 107, 129 110, 126 112" fill="none" stroke="#2c6fb7" stroke-width="3.2" stroke-linecap="round"/>';
+    s += '<path d="M126 112 C 122 118, 116 112, 120 104 S 132 98, 128 92" fill="none" stroke="#c41e3a" stroke-width="2.6" stroke-linecap="round"/>';
+    s += '<circle cx="124" cy="109" r="5" fill="#fff" stroke="' + A + '" stroke-width="2"/>';
+    return s + puce(1, 50, 160, '#2e9e4f') + puce(2, 88, 118, '#d49a00') + puce(3, 150, 122, '#2c6fb7') + puce(4, 150, 86, '#c41e3a');
+  };
+  DESSIN.mental = function () {
+    var s = '<line x1="30" y1="118" x2="210" y2="118" stroke="#d3d9e1" stroke-width="3" stroke-linecap="round"/>';
+    [[50, A, 'M41 108 h18 M41 116 h18 M41 124 h12'], [120, B, 'M112 118 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 M120 112 v6 l4 3'], [190, G, 'M182 124 l5 -6 4 3 7 -9']].forEach(function (x, i) {
+      s += '<circle cx="' + x[0] + '" cy="118" r="26" fill="#fff" stroke="' + x[1] + '" stroke-width="3"/><path d="' + x[2] + '" fill="none" stroke="' + x[1] + '" stroke-width="2.4" stroke-linecap="round"/>';
+    });
+    s += '<path d="M78 118 h14 M148 118 h14" stroke="' + N + '" stroke-width="2"/><path d="M92 113 l6 5 -6 5 M162 113 l6 5 -6 5" fill="none" stroke="' + N + '" stroke-width="2"/>';
+    return s + puce(1, 50, 72, A) + puce(2, 120, 72, B) + puce(3, 190, 72, G);
+  };
   function schema(id, lang) {
     var T = TXT[id]; if (!T) return '';
     var li = Math.max(0, ['fr', 'en', 'de', 'es', 'it', 'pt'].indexOf(lang));
-    return '<figure class="schema"><svg viewBox="0 0 240 225" role="img" aria-label="' + T.t[li] + '">' + DESSIN[id]() + '</svg><figcaption><b>' + T.t[li] + '</b><ol><li>' + T.a[li] + '</li><li>' + T.b[li] + '</li><li>' + T.c[li] + '</li></ol></figcaption></figure>';
+    return '<figure class="schema"><svg viewBox="' + ({ mental: '10 50 220 100' }[id] || '0 0 240 225') + '" role="img" aria-label="' + T.t[li] + '">' + DESSIN[id]() + '</svg><figcaption><b>' + T.t[li] + '</b><ol>' + ['a', 'b', 'c', 'd'].filter(function (k) { return T[k]; }).map(function (k) { return '<li>' + T[k][li] + '</li>'; }).join('') + '</ol></figcaption></figure>';
   }
   void L;
   window.MTS_V = { p: p, schema: schema };

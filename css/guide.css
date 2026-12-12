@@ -129,3 +129,7 @@ body.cherche .accueil{display:none}
 @media (max-width:560px){#dossiers-liste{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}.st.dos{grid-template-columns:auto 1fr;padding:.55rem .6rem}.st.dos small{display:none}.st.dos .dos-pic{width:2rem;height:2rem;padding:.35rem}
  #sites-liste{grid-template-columns:repeat(3,minmax(0,1fr))}#sites-liste .st{padding:.4rem .5rem}#sites-liste .st b{font-size:.9rem}}
 .st b{overflow-wrap:anywhere;hyphens:auto}
+
+#sites-liste .st{display:grid;grid-template-columns:auto 1fr;column-gap:.5rem;align-items:center}
+#sites-liste .st-pic{grid-row:span 2;width:1.7rem;height:1.7rem;color:var(--c,var(--acc))}
+#dossiers-liste{grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
