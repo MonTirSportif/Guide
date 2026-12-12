@@ -14,9 +14,10 @@
     handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'], juge: ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem'],
     club: ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'], iau: ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta'],
     prov: ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov'], actu: ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias'], thot: ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot'],
+    www: ['MonTirSportif', 'MonTirSportif', 'MonTirSportif', 'MonTirSportif', 'MonTirSportif', 'MonTirSportif'],
     guide: ['Le guide', 'The guide', 'Wegweiser', 'La guía', 'La guida', 'O guia']
   };
-  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#a61e4d', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a', guide: '#e0601f' };
+  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#a61e4d', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a', www: '#c4302b', guide: '#e0601f' };
   var T = {
     fr: { add: 'Ajouter aux favoris', rem: 'Retirer des favoris', mine: 'Mes favoris' },
     en: { add: 'Add to favourites', rem: 'Remove from favourites', mine: 'My favourites' },
@@ -71,27 +72,51 @@
   };
   window.MTS_FAV = API;
 
-  /* ---------- étoiles sur les pages listées (li.pg) ---------- */
+  /* ---------- étoiles à côté de chaque page listée ----------
+     li.pg (accueil, dossiers, toutes les pages), parcours « Par où commencer ? », nouveautés de l'accueil,
+     sites de la famille (À propos). Le bouton est placé à côté du lien, jamais dedans. */
+  var CIBLES = [
+    ['li.pg > a.pg-l', 'li'],
+    ['.pc li > a', 'li'],
+    ['#nouv-liste > a.nv, #nouv-liste > .fav-w > a.nv', 'w'],
+    ['#ap-famille .links > a, #ap-famille .links > .fav-w > a', 'w']
+  ];
+  function titreDe(a) {
+    var b = a.querySelector('b'); if (b) return b.textContent.trim();
+    var c = a.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll('.pg-s,.fr,small,time'), function (x) { x.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function boite(a, mode) {
+    if (mode === 'li') return a.parentNode;
+    if (a.parentNode.classList.contains('fav-w')) return a.parentNode;
+    var w = document.createElement('div'); w.className = 'fav-w';
+    a.parentNode.insertBefore(w, a); w.appendChild(a); return w;
+  }
   function dessinerEtoiles() {
     var t = T[lang()] || T.fr;
-    Array.prototype.forEach.call(document.querySelectorAll('li.pg'), function (li) {
-      var a = li.querySelector('a.pg-l'); if (!a) return;
-      var b = li.querySelector(':scope > .fav');
-      if (!b) {
-        b = document.createElement('button'); b.type = 'button'; b.className = 'fav';
-        li.classList.add('pg-fav'); li.appendChild(b);
-      }
-      var on = API.has(a.href);
-      b.classList.toggle('on', on); b.textContent = on ? '★' : '☆';
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.title = on ? t.rem : t.add; b.setAttribute('aria-label', b.title);
+    CIBLES.forEach(function (c) {
+      Array.prototype.forEach.call(document.querySelectorAll(c[0]), function (a) {
+        if (!siteDe(a.href)) return;
+        var box = boite(a, c[1]), b = box.querySelector(':scope > .fav');
+        if (!b) {
+          b = document.createElement('button'); b.type = 'button'; b.className = 'fav';
+          box.classList.add('pg-fav'); box.appendChild(b);
+        }
+        var on = API.has(a.href);
+        if (b.classList.contains('on') !== on || !b.textContent || b.title !== (on ? t.rem : t.add)) {
+          b.classList.toggle('on', on); b.textContent = on ? '★' : '☆';
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.title = on ? t.rem : t.add; b.setAttribute('aria-label', b.title);
+        }
+      });
     });
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('li.pg > .fav'); if (!b) return;
-    e.preventDefault();
-    var li = b.parentNode, a = li.querySelector('a.pg-l'), titre = a.querySelector('b');
-    API.toggle({ u: a.href, t: (titre ? titre.textContent : a.textContent).trim(), s: siteDe(a.href) });
+    var b = e.target.closest && e.target.closest('.pg-fav > .fav'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var a = b.parentNode.querySelector('a[href]'); if (!a) return;
+    API.toggle({ u: a.href, t: titreDe(a), s: siteDe(a.href) });
   });
 
   /* ---------- lien « Mes favoris » dans l'en-tête ---------- */

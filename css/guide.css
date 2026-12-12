@@ -159,6 +159,9 @@ body.cherche .accueil{display:none}
 .ap-2 .pg p{margin:.4rem 0}
 /* Favoris (js/favoris.js) */
 .pg-fav{position:relative}.pg-fav>.pg-l{padding-right:2.2rem}
+.pc li.pg-fav{padding-right:1.9rem}.pc li.pg-fav>.fav{top:50%;right:-.3rem;transform:translateY(-50%);width:1.7rem;height:1.7rem;font-size:1.05rem}
+.fav-w{display:flex;position:relative}.nouv .fav-w>.fav{top:auto;bottom:.35rem}.fav-w>a{flex:1;min-width:0;padding-right:2.3rem!important}
+@media (max-width:560px){.nouv .fav-w:nth-child(n+3){display:none}}
 .fav{position:absolute;top:.45rem;right:.45rem;width:2rem;height:2rem;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:1.25rem;line-height:1;cursor:pointer}
 .fav:hover,.fav:focus-visible{background:var(--bg2);color:var(--acc)}.fav.on{color:#e8a200}
 .fav-haut{display:inline-flex;align-items:center;gap:.3rem;height:36px;padding:0 .7rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--txt);text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}
