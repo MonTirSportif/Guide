@@ -228,6 +228,7 @@
     $('#logo').src = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp';
     [['#t-dossiers', 'dossiers'], ['#t-dossiers-sous', 'dossiersSous'], ['#h-titre', 'titre'], ['#h-accroche', 'accroche'], ['#t-parcours', 'parcours'], ['#t-parcours-sous', 'parcoursSous'], ['#t-sites', 'sites'], ['#t-sites-sous', 'sitesSous']]
       .forEach(function (x) { $(x[0]).textContent = t[x[1]]; });
+    var lt = $('#lien-themes'); if (lt) { lt.textContent = { fr: 'Toutes les pages, par thème', en: 'All pages, by theme', de: 'Alle Seiten, nach Thema', es: 'Todas las páginas, por tema', it: 'Tutte le pagine, per tema', pt: 'Todas as páginas, por tema' }[lang] + ' →'; lt.href = 'toutes-les-pages.html?lang=' + lang; }
     inp.placeholder = t.chercher; inp.setAttribute('aria-label', t.chercher);
     $('#effacer').textContent = t.effacer;
     $('#langues').setAttribute('aria-label', t.langue);

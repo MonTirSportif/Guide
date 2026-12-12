@@ -45,7 +45,7 @@ def pages_du_site(site, langue):
     pages, ordre = {}, []
     for e in lire_index(f):
         u = e.get("u", "")
-        if not u or u.startswith("http"):
+        if not u or u.startswith("http") or "://" in u:  # lien absolu, même précédé d’un dossier de langue
             continue
         chemin, _, ancre = u.partition("#")
         # Index traduit qui renvoie vers la page française alors que la traduction existe

@@ -66,3 +66,12 @@ main{max-width:64rem;margin:0 auto;padding:0 1rem 2rem}
 body.cherche .accueil{display:none}
 .retour{font-weight:600;text-decoration:none}
 .dos{border-left-color:var(--acc)}
+
+/* Toutes les pages, par thème */
+.p-somm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;margin-top:1.2rem}
+.p-somm .somm-t{margin:0 0 .4rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;color:var(--mut)}
+.p-somm ol{margin:0;padding-left:1.3rem;columns:2 18rem;column-gap:2rem}.p-somm li{margin:.25rem 0;break-inside:avoid}
+.p-somm a{text-decoration:none;font-weight:600}.p-somm a:hover{text-decoration:underline}.p-somm span{color:var(--mut);font-size:.85rem}
+.theme{scroll-margin-top:1rem}.theme h2 span{font-size:.85rem;font-weight:500;color:var(--mut);margin-left:.3rem}
+.haut{text-align:right;margin:.5rem 0 0;font-size:.85rem}.haut a{text-decoration:none}
+.tout{margin:.8rem 0 0}.tout a{font-weight:600;text-decoration:none}
