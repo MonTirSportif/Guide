@@ -36,3 +36,11 @@ renommer, supprimer, ajouter par adresse, exporter/importer, tout supprimer).
 - `outils/favoris.sql` : à exécuter une fois dans Supabase (table + règles d'accès), puis ajouter
   `https://guide.montirsportif.com/**` aux « Redirect URLs » (Authentication → URL Configuration).
   Tant que ce n'est pas fait, les favoris restent simplement dans le navigateur.
+
+### Favoris communs à tous les sites
+
+`js/favoris-commun.js` est chargé sur toutes les pages de tous les sites par le pied de page commun
+(`pistol/js/footer-commun.js`). Il pose le bouton « ☆ Favori » en haut de chaque page et « ★ Mes favoris »
+dans l'en-tête. La liste est gardée dans le stockage du guide, lu par `fav-pont.html` (cadre invisible,
+`js/fav-pont.js`) : c'est la même liste sur tous les sites, dans le guide et dans Mon espace.
+Les anciens « Mes pages » de chaque site sont repris automatiquement la première fois.

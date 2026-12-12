@@ -34,7 +34,7 @@
   }
   function lire(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function ecrire(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function norm(u) { try { var x = new URL(u, location.href); x.hash = x.hash || ''; return x.href; } catch (e) { return String(u || ''); } }
+  function norm(u) { try { var x = new URL(u, location.href); x.pathname = x.pathname.replace(/\/index\.html$/, '/'); return x.href; } catch (e) { return String(u || ''); } }
   function siteDe(u) { try { var h = new URL(u).hostname; return /\.montirsportif\.com$/.test(h) ? h.split('.')[0] : ''; } catch (e) { return ''; } }
 
   var ecoutes = [];
@@ -47,14 +47,14 @@
 
   var API = {
     list: function () { return lire(KEY); },
-    has: function (u) { u = norm(u); return lire(KEY).some(function (f) { return f.u === u; }); },
+    has: function (u) { u = norm(u); return lire(KEY).some(function (f) { return norm(f.u) === u; }); },
     add: function (f) {
       var u = norm(f.u); if (!u || API.has(u)) return false;
       var l = lire(KEY); l.unshift({ u: u, t: String(f.t || u).slice(0, 300), s: f.s || siteDe(u), a: f.a || new Date().toISOString() });
       ecrire(DEL, lire(DEL).filter(function (x) { return x !== u; }));
       changer(l); return true;
     },
-    remove: function (u) { u = norm(u); changer(lire(KEY).filter(function (f) { return f.u !== u; }), [u]); },
+    remove: function (u) { u = norm(u); var l = lire(KEY), out = l.filter(function (f) { return norm(f.u) === u; }).map(function (f) { return f.u; }); changer(l.filter(function (f) { return norm(f.u) !== u; }), out.length ? out : [u]); },
     toggle: function (f) { if (API.has(f.u)) { API.remove(f.u); return false; } API.add(f); return true; },
     move: function (u, d) {
       var l = lire(KEY), i = l.map(function (f) { return f.u; }).indexOf(u), j = i + d;
@@ -68,6 +68,7 @@
     onChange: function (f) { ecoutes.push(f); },
     site: function (s, li) { return { nom: (N[s] || [s || '?'])[li || 0], c: C[s] || '#44546a' }; },
     siteOf: siteDe,
+    norm: norm,
     lang: lang
   };
   window.MTS_FAV = API;
