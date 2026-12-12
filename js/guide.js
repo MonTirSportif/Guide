@@ -184,7 +184,7 @@
 
   function rendreSites() {
     var n = {}; data.forEach(function (p) { n[p.s] = (n[p.s] || 0) + 1; });
-    var h = '<button type="button" class="st' + (siteActif ? '' : ' on') + '" data-site=""><b>' + esc(t.tous) + '</b><small>' + data.length + ' ' + esc(t.pages) + '</small></button>';
+    var h = '<button type="button" class="st" data-site=""><b>' + esc(t.tous) + '</b><small>' + data.length + ' ' + esc(t.pages) + '</small></button>';
     SITES.forEach(function (s) {
       if (!n[s[0]]) return;
       h += '<button type="button" class="st' + (siteActif === s[0] ? ' on' : '') + '" data-site="' + s[0] + '" style="--c:' + s[1] + '"><b>' + esc(s[2][li]) + '</b><small>' + esc(s[3][li]) + '</small><i>' + n[s[0]] + ' ' + esc(n[s[0]] > 1 ? t.pages : t.page) + '</i></button>';
@@ -198,6 +198,7 @@
     document.body.classList.toggle('cherche', mots.length > 0);
     var liste = data.filter(function (p) { return !siteActif || p.s === siteActif; });
     var titre, h = '';
+    if (!mots.length && !siteActif) { res.innerHTML = ''; return; }  /* la liste complète est sur toutes-les-pages.html */
     if (!mots.length) {
       titre = siteActif ? nomSite(siteActif) : t.toutes;
       var lien = siteActif ? ' <a class="ouvrir" href="https://' + siteActif + '.montirsportif.com/' + (lang !== 'fr' && liste.some(function (p) { return !p.fr; }) ? lang + '/' : '') + '">' + esc(t.ouvrir) + ' ↗</a>' : '';
@@ -268,9 +269,10 @@
   $('#effacer').addEventListener('click', function () { inp.value = ''; chercher(); inp.focus(); });
   $('#sites-liste').addEventListener('click', function (e) {
     var b = e.target.closest('button.st'); if (!b) return;
+    if (!b.dataset.site) { location.href = 'toutes-les-pages.html?lang=' + lang; return; }  /* « Tous les sites » : la page de toutes les pages */
     siteActif = b.dataset.site; rendreSites(); chercher();
     var u = new URL(location.href); if (siteActif) u.searchParams.set('site', siteActif); else u.searchParams.delete('site'); history.replaceState(null, '', u);
-    $('#res-titre').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var rt = $('#res-titre'); if (rt) rt.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('#langues').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-l]'); if (!a) return; e.preventDefault();
