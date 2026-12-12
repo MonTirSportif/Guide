@@ -2,12 +2,12 @@
    Suit la langue de la page (choisie par le guide) et le titre de la page, qui est traduit après chargement. */
 (function () {
   var T = {
-    fr: { guide: 'Le guide', dossiers: 'Les dossiers', aria: 'Fil d’Ariane' },
-    en: { guide: 'The guide', dossiers: 'Topic files', aria: 'Breadcrumb' },
-    de: { guide: 'Wegweiser', dossiers: 'Themenmappen', aria: 'Brotkrumennavigation' },
-    es: { guide: 'La guía', dossiers: 'Los dosieres', aria: 'Ruta de navegación' },
-    it: { guide: 'La guida', dossiers: 'I dossier', aria: 'Percorso di navigazione' },
-    pt: { guide: 'O guia', dossiers: 'Os dossiês', aria: 'Trilho de navegação' }
+    fr: { guide: 'Le guide', accueil: 'Accueil', dossiers: 'Les dossiers', aria: 'Fil d’Ariane' },
+    en: { guide: 'The guide', accueil: 'Home', dossiers: 'Topic files', aria: 'Breadcrumb' },
+    de: { guide: 'Wegweiser', accueil: 'Start', dossiers: 'Themenmappen', aria: 'Brotkrumennavigation' },
+    es: { guide: 'La guía', accueil: 'Inicio', dossiers: 'Los dosieres', aria: 'Ruta de navegación' },
+    it: { guide: 'La guida', accueil: 'Home', dossiers: 'I dossier', aria: 'Percorso di navigazione' },
+    pt: { guide: 'O guia', accueil: 'Início', dossiers: 'Os dossiês', aria: 'Trilho de navegação' }
   };
   var hero = document.querySelector('main .hero');
   var h1 = document.querySelector('main h1');
@@ -27,10 +27,11 @@
   function construire() {
     var l = langue(), t = T[l], q = '?lang=' + l, base = 'https://guide.montirsportif.com/';
     var titre = (h1.textContent || '').trim();
-    var items = [['MonTirSportif', 'https://www.montirsportif.com/']];
-    if (accueil) items.push([t.guide, '']);
+    /* comme sur les autres sites : [sélecteur de site] › Accueil › … */
+    var items = [];
+    if (accueil) items.push([t.accueil, '']);
     else {
-      items.push([t.guide, './' + q]);
+      items.push([t.accueil, './' + q]);
       if (dossier) items.push([t.dossiers, './' + q + '#t-dossiers']);
       items.push([titre, '']);
     }
@@ -42,9 +43,10 @@
       var last = i === items.length - 1;
       return '<li>' + (last || !it[1] ? '<span aria-current="page">' + esc(it[0]) + '</span>' : '<a href="' + esc(it[1]) + '">' + esc(it[0]) + '</a>') + '</li>';
     }).join('') + '</ol>';
+    if (window.MTS_SITE_DD) { var sw = document.createElement('li'); sw.className = 'fil-site'; sw.appendChild(window.MTS_SITE_DD); nav.firstChild.insertBefore(sw, nav.firstChild.firstChild); }
     ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(function (it, i) {
       var u = it[1] ? (it[1].indexOf('http') === 0 ? it[1] : base + it[1].replace(/^\.\//, '')) : location.href.split('#')[0];
-      return { '@type': 'ListItem', position: i + 1, name: it[0], item: u };
+      return { '@type': 'ListItem', position: i + 1, name: i ? it[0] : t.guide, item: u };
     }) });
   }
   construire();
