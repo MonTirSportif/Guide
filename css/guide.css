@@ -157,3 +157,42 @@ body.cherche .accueil{display:none}
 .ap .links a:hover b{color:var(--acc)}.ap .links small{color:var(--mut);font-size:.8rem}
 .ap-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
 .ap-2 .pg p{margin:.4rem 0}
+/* Favoris (js/favoris.js) */
+.pg-fav{position:relative}.pg-fav>.pg-l{padding-right:2.2rem}
+.fav{position:absolute;top:.45rem;right:.45rem;width:2rem;height:2rem;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:1.25rem;line-height:1;cursor:pointer}
+.fav:hover,.fav:focus-visible{background:var(--bg2);color:var(--acc)}.fav.on{color:#e8a200}
+.fav-haut{display:inline-flex;align-items:center;gap:.3rem;height:36px;padding:0 .7rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--txt);text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}
+.fav-haut>span:first-child{color:#e8a200}.fav-haut i{font-style:normal;font-size:.72rem;background:var(--acc);color:#fff;border-radius:99px;padding:0 .4rem}
+.fav-haut:hover,.fav-haut[aria-current]{border-color:var(--acc)}
+@media (max-width:560px){.fav-haut{height:32px;padding:0 .5rem}.fav-haut-t{display:none}}
+/* Page Mon espace */
+.me .kicker{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:.2rem}
+.me-haut{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.8rem}
+.me-carte{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.me-links{display:grid;gap:.6rem;margin-top:.6rem}
+.me-links a{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:.75rem 1rem;color:var(--txt)}
+.me-links a:hover{border-color:var(--acc)}.me-links b{display:block}.me-links small{color:var(--mut);font-size:.82rem}
+.me-form{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+.me-form input,.me-outils input,.me-outils select{font:inherit;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);min-width:0}
+.me-form input{flex:1 1 14rem}.me-form input:focus,.me-outils input:focus{outline:none;border-color:var(--acc)}
+.me button,.me-imp{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:.5rem .9rem}
+.me-form button{background:var(--acc);border-color:var(--acc);color:#fff}
+.me button:hover,.me-imp:hover{border-color:var(--acc)}.me button:disabled{opacity:.4;cursor:default}
+.me-msg{font-size:.88rem;color:var(--mut);margin:.3rem 0;min-height:1.2em}.me-msg.ok{color:#2c7a2c}.me-msg.ko{color:#b3261e}
+.me-note{font-size:.82rem;color:var(--mut);margin:.2rem 0 0}
+.me-qui{margin:.5rem 0}.me .me-lien{border:0;background:none;color:var(--acc);text-decoration:underline;padding:0 .3rem;font-weight:400}
+.me-n{font-family:Inter,sans-serif;font-size:.9rem;font-weight:400;color:var(--mut)}
+.me-outils{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.7rem}.me-outils input{flex:1 1 14rem}
+.me-tri{font-size:.88rem;color:var(--mut);display:flex;align-items:center;gap:.4rem}
+.me-fl{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.me-f{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem .6rem .95rem}
+.me-fi{flex:1;min-width:0}.me-fi a{text-decoration:none;color:var(--txt)}.me-fi a:hover b{color:var(--acc)}
+.me-fi small{display:block;color:var(--mut);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.15rem}
+.me-ren{font:inherit;font-weight:600;width:100%;padding:.3rem .5rem;border:1px solid var(--acc);border-radius:8px}
+.me-act{display:flex;gap:.25rem;flex:none}.me .me-act button{width:2.1rem;height:2.1rem;padding:0;border-radius:8px;font-size:1rem}
+.me .me-act .me-x:hover{color:#b3261e;border-color:#b3261e}
+.me-vide{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:1rem;color:var(--mut)}
+.me-ajout{margin-top:1.6rem}.me-ajout h3{margin:0;font-size:1.05rem}
+.me-bas{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.me .me-danger{color:#b3261e}.me .me-danger.arme{background:#b3261e;border-color:#b3261e;color:#fff}
+@media (max-width:560px){.me-f{flex-wrap:wrap}.me-act{margin-left:auto}}

@@ -38,6 +38,13 @@ FIXES = {
         'it': ('Informazioni sulla guida – MonTirSportif', 'Informazioni sulla guida MonTirSportif: cosa fa, i siti della famiglia MonTirSportif, contatti, avvertenza, cookie e attività dei siti. In 6 lingue.'),
         'pt': ('Sobre o guia – MonTirSportif', 'Sobre o guia MonTirSportif: o que faz, os sites da família MonTirSportif, contacto, aviso, cookies e atividade dos sites. Em 6 línguas.'),
     },
+    'mon-espace': {
+        'en': ('My space – The MonTirSportif guide', 'Join MonTirSportif and keep your favourite pages from every site in one place: view, sort, rename and delete them, on all your devices.'),
+        'de': ('Mein Bereich – Der MonTirSportif-Wegweiser', 'Treten Sie MonTirSportif bei und behalten Sie Ihre Lieblingsseiten aller Websites an einem Ort: ansehen, sortieren, umbenennen, löschen.'),
+        'es': ('Mi espacio – La guía MonTirSportif', 'Únase a MonTirSportif y guarde sus páginas favoritas de todos los sitios en un solo lugar: verlas, ordenarlas, renombrarlas y eliminarlas.'),
+        'it': ('Il mio spazio – La guida MonTirSportif', 'Unisciti a MonTirSportif e tieni le pagine preferite di tutti i siti in un unico posto: vederle, ordinarle, rinominarle ed eliminarle.'),
+        'pt': ('O meu espaço – O guia MonTirSportif', 'Junte-se ao MonTirSportif e guarde as páginas favoritas de todos os sites num só lugar: ver, ordenar, mudar o nome e eliminar.'),
+    },
 }
 SUITE = {'fr': ' Le guide MonTirSportif, en 6 langues.', 'en': ' The MonTirSportif guide, in 6 languages.',
          'de': ' Der MonTirSportif-Wegweiser, in 6 Sprachen.', 'es': ' La guía MonTirSportif, en 6 idiomas.',
