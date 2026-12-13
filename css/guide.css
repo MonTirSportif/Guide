@@ -64,6 +64,7 @@ main{max-width:64rem;margin:0 auto;padding:0 1rem 2rem}
 .pied{border-top:1px solid var(--line);margin-top:2rem;padding:1.5rem 1rem 2.5rem;text-align:center;font-size:.86rem;color:var(--mut)}
 .pied .foot-links{margin:.4rem 0}
 .pied a{color:var(--mut)}
+.pied .lien-discret{opacity:.75;font-size:.8rem}.pied .lien-discret:hover,.pied .lien-discret:focus-visible{opacity:1}
 .pied .foot-partner img{max-width:180px;height:auto;margin-top:.4rem}
 .pied .yt-sub svg{width:18px;height:18px;vertical-align:-4px;margin-right:.3rem}
 @media (max-width:560px){.logo img{height:34px}.top{padding:.45rem .7rem}.hero{padding-top:1.4rem}.lang-sw .lc{display:none}}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chartes des sites – MonTirSportif</title>
+<meta name="description" content="Les chartes communes des sites MonTirSportif : profils lecteurs, carte des sites, hiérarchie, navigation, charte graphique, ergonomie, accessibilité, rédaction, technique.">
+<link rel="canonical" href="https://guide.montirsportif.com/chartes.html">
+<meta name="theme-color" content="#e9ecf0">
+<link rel="icon" type="image/png" href="img/coeur.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/guide.css?v=27">
+<link rel="stylesheet" href="css/chartes.css?v=1">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="./"><img id="logo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
+</header>
+<main id="contenu">
+  <section class="hero">
+    <h1>Chartes des sites</h1>
+    <p class="lead">Les règles communes à tous les sites MonTirSportif : ce qui est partagé, ce qui change d’un site à l’autre.</p>
+  </section>
+  <nav class="p-somm" aria-labelledby="ch-somm"><p class="somm-t" id="ch-somm">Sommaire</p><ol><li><a href="#objet-et-principes-directeurs">Objet et principes directeurs</a></li><li><a href="#profils-lecteurs">Profils lecteurs</a></li><li><a href="#carte-de-l-ecosysteme">Carte de l'écosystème</a></li><li><a href="#hierarchie-de-l-information">Hiérarchie de l'information</a></li><li><a href="#charte-de-navigation">Charte de navigation</a></li><li><a href="#charte-graphique">Charte graphique</a></li><li><a href="#charte-ergonomique-et-ihm">Charte ergonomique et IHM</a></li><li><a href="#accessibilite">Accessibilité</a></li><li><a href="#charte-editoriale">Charte éditoriale</a></li><li><a href="#charte-technique-et-gouvernance">Charte technique et gouvernance</a></li></ol></nav>
+  <div class="ch-corps">
+<section class="ch-sec" id="objet-et-principes-directeurs">
+<h2>Objet et principes directeurs</h2>
+<p>Ces chartes fixent les règles communes à tous les sites MonTirSportif, pour qu'un lecteur passe de l'un à l'autre sans réapprendre à s'en servir. Chaque site garde une couleur et un contenu propres ; tout le reste (structure, navigation, composants, ton) est partagé.</p>
+<p>Périmètre : guide.montirsportif.com (portail), handi, prov, juge, iau et pistol (site modèle). Tout nouveau site part du même socle.</p>
+<p>Cinq principes, dans l'ordre de priorité en cas de conflit :</p>
+<ol><li><strong>Accessible d'abord</strong> : ce qui marche pour un tireur handisport marche pour tous.</li><li><strong>Mobile d'abord</strong> : on consulte au stand, téléphone en main, souvent d'une main.</li><li><strong>Une page = une question</strong> : chaque page répond à un besoin précis du lecteur.</li><li><strong>Un socle, des déclinaisons</strong> : mêmes gabarits, seule la couleur d'accent change par site.</li><li><strong>Léger et durable</strong> : pages statiques, peu de dépendances, publication simple depuis GitHub.</li></ol>
+<p>Les propositions marquées <strong>[À valider]</strong> sont des choix à arbitrer ; le reste est une recommandation directement applicable.</p>
+</section>
+<section class="ch-sec" id="profils-lecteurs">
+<h2>Profils lecteurs</h2>
+<p>Six profils couvrent l'essentiel du public. Chaque page doit pouvoir dire pour quel profil elle est écrite ; une page qui ne sert personne est à supprimer ou fusionner.</p>
+<div class="ch-table"><table><thead><tr><th scope="col">Profil</th><th scope="col">Qui</th><th scope="col">Ce qu'il cherche</th><th scope="col">Contexte d'usage</th><th scope="col">Sites principaux</th></tr></thead><tbody><tr><td>Le curieux / débutant</td><td>Adulte ou parent qui découvre le tir sportif</td><td>Comprendre la discipline, trouver un club, savoir quoi faire en premier</td><td>Ordinateur ou mobile, chez soi, lecture posée</td><td>guide</td></tr><tr><td>Le tireur licencié</td><td>Pratiquant régulier, en club</td><td>Règlements, calendrier, résultats, outils</td><td>Mobile, au stand ou en déplacement, lecture rapide</td><td>guide, pistol, prov</td></tr><tr><td>Le tireur handisport</td><td>Tireur en situation de handicap, et son entourage</td><td>Classifications, adaptations du matériel, compétitions accessibles</td><td>Aides techniques possibles (lecteur d'écran, zoom, commande vocale)</td><td>handi</td></tr><tr><td>Le juge / arbitre</td><td>Juge en formation ou en activité</td><td>Règles exactes, procédures, fiches à consulter en match</td><td>Mobile sur le pas de tir, besoin d'une réponse en moins de 30 secondes</td><td>juge</td></tr><tr><td>L'organisateur / dirigeant de club</td><td>Président, secrétaire, responsable de match</td><td>Calendrier, inscriptions, documents à diffuser</td><td>Ordinateur, préparation de saison</td><td>prov, guide</td></tr><tr><td>L'arbalétrier</td><td>Pratiquant de l'arbalète IAU</td><td>Règles spécifiques, matériel, compétitions</td><td>Mixte</td><td>iau</td></tr></tbody></table></div>
+<p><strong>Conséquences pour la conception :</strong></p>
+<ul><li>Le débutant impose un vocabulaire expliqué (glossaire, pas de sigle non développé à sa première apparition).</li><li>Le licencié et le juge imposent l'accès en 2 clics maximum à l'information fréquente depuis l'accueil du site.</li><li>Le tireur handisport impose le niveau d'accessibilité décrit plus bas, sur <strong>tous</strong> les sites et pas seulement sur handi.</li><li><strong>[À valider]</strong> Ajouter un profil « éducateur / entraîneur » si des contenus pédagogiques sont prévus.</li></ul>
+</section>
+<section class="ch-sec" id="carte-de-l-ecosysteme">
+<h2>Carte de l'écosystème</h2>
+<p>guide est la porte d'entrée : il oriente vers les sites spécialisés, qui reposent tous sur le même socle technique et graphique.</p>
+<figure class="ch-carte" aria-label="Carte de l’écosystème : le portail guide mène à chaque site, tous partagent le même socle">
+  <div class="ch-portail"><b>guide · portail</b><small>Découvrir le tir, trouver le bon site · favoris, compte, recherche</small></div>
+  <ul class="ch-sites">
+    <li style="--c:#B3261E"><b>pistol</b><small>Site modèle, pistolet</small></li>
+    <li style="--c:#00707A"><b>handi</b><small>Tir handisport</small></li>
+    <li style="--c:#6B3FA0"><b>prov</b><small>Matchs en Provence</small></li>
+    <li style="--c:#8C5300"><b>juge</b><small>Juges et arbitrage</small></li>
+    <li style="--c:#4F6B2A"><b>iau</b><small>Arbalète IAU</small></li>
+  </ul>
+  <div class="ch-socle">Socle commun : styles et composants, barre réseau, compte et favoris</div>
+</figure>
+
+<p>La pastille distingue chaque site ; ses couleurs définitives sont celles retenues dans la charte graphique. Chaque site renvoie aussi vers le portail et vers les autres sites via la barre réseau.</p>
+<div class="ch-table"><table><thead><tr><th scope="col">Site</th><th scope="col">Rôle</th><th scope="col">Profil principal</th></tr></thead><tbody><tr><td>guide</td><td>Portail : découverte, orientation, outils, compte et favoris</td><td>Débutant, licencié</td></tr><tr><td>pistol</td><td>Discipline pistolet ; gabarit de référence des autres sites</td><td>Licencié</td></tr><tr><td>handi</td><td>Tir handisport</td><td>Tireur handisport</td></tr><tr><td>prov</td><td>Calendrier des matchs en Provence</td><td>Licencié, organisateur</td></tr><tr><td>juge</td><td>Ressources pour juges et arbitres</td><td>Juge</td></tr><tr><td>iau</td><td>Arbalète IAU</td><td>Arbalétrier</td></tr></tbody></table></div>
+</section>
+<section class="ch-sec" id="hierarchie-de-l-information">
+<h2>Hiérarchie de l'information</h2>
+<p>Chaque site suit la même arborescence à trois niveaux au plus : Accueil → Rubrique → Page. Une page plus profonde que le niveau 3 signale une rubrique à découper.</p>
+<p><strong>Arborescence type d'un site thématique :</strong></p>
+<ol><li>Accueil — l'essentiel en un écran : à quoi sert le site, 3 à 6 accès directs, la prochaine date importante.</li><li>Découvrir — présentation de la discipline, premiers pas, glossaire.</li><li>Règles — règlement, catégories, fiches pratiques.</li><li>Calendrier — matchs et événements, du plus proche au plus lointain.</li><li>Outils — calculateurs, fiches téléchargeables, check-lists.</li><li>Ressources — documents, liens utiles, FAQ.</li><li>À propos — qui fait le site, contact, mentions légales, accessibilité.</li></ol>
+<p>Un site n'ouvre que les rubriques dont il a besoin : prov peut se limiter à Accueil, Calendrier, À propos ; juge mettra Règles et Outils en tête.</p>
+<p><strong>Hiérarchie dans une page :</strong></p>
+<div class="ch-table"><table><thead><tr><th scope="col">Niveau</th><th scope="col">Élément</th><th scope="col">Règle</th></tr></thead><tbody><tr><td>1</td><td>Titre H1</td><td>Un seul par page ; il dit ce que le lecteur va trouver (« Calendrier des matchs en Provence 2027 »).</td></tr><tr><td>2</td><td>Chapeau</td><td>1 à 2 phrases qui donnent la réponse principale.</td></tr><tr><td>3</td><td>Intertitres H2 / H3</td><td>Jamais de saut de niveau (pas de H4 sous un H2).</td></tr><tr><td>4</td><td>Corps</td><td>Paragraphes de 3 phrases maximum, listes pour les éléments parallèles.</td></tr><tr><td>5</td><td>Encadrés</td><td>« À retenir », « Attention », « Bon à savoir » : 3 types, pas plus.</td></tr><tr><td>6</td><td>Pied de page de contenu</td><td>Date de mise à jour, pages liées.</td></tr></tbody></table></div>
+<p><strong>Règle de priorité sur l'accueil :</strong> ce qui est le plus demandé est en haut, ce qui est daté passe avant ce qui est permanent, ce qui est institutionnel va en bas.</p>
+</section>
+<section class="ch-sec" id="charte-de-navigation">
+<h2>Charte de navigation</h2>
+<p>Le lecteur doit toujours savoir sur quel site il est, où il est dans ce site, et comment revenir au portail.</p>
+<p><strong>Structure d'écran commune (de haut en bas) :</strong></p>
+<ol><li><strong>Barre réseau</strong> (fine, 32 px) : logo MonTirSportif → guide, sélecteur « Nos sites », accès compte et favoris.</li><li><strong>En-tête du site</strong> : nom du site + sa couleur d'accent, menu principal (5 entrées maximum).</li><li><strong>Fil d'Ariane</strong> : dès le niveau 2 (Accueil › Règles › Catégories).</li><li><strong>Contenu</strong>.</li><li><strong>Pied de page</strong> : liens vers tous les sites, contact, mentions légales, déclaration d'accessibilité.</li></ol>
+<p><strong>Menus</strong></p>
+<ul><li>Bureau : menu horizontal, libellés en un ou deux mots, rubrique active soulignée.</li><li>Mobile : bouton « Menu » avec texte (pas une icône seule), menu plein écran.</li><li><strong>[À valider]</strong> Mobile : barre d'onglets en bas d'écran (Accueil, Calendrier, Outils, Favoris) pour les sites consultés au stand (juge, pistol).</li><li>Libellés identiques d'un site à l'autre pour la même fonction (toujours « Calendrier », jamais « Agenda » ici et « Dates » là).</li></ul>
+<p><strong>Liens entre sites</strong></p>
+<ul><li>Le sélecteur « Nos sites » liste chaque site avec sa pastille de couleur et une ligne de description.</li><li>Un lien vers un autre site MonTirSportif s'ouvre dans le même onglet ; un lien externe est signalé (icône + texte masqué « site externe »).</li><li>Pas d'ouverture forcée dans un nouvel onglet, sauf pour un PDF, et c'est alors annoncé.</li></ul>
+<p><strong>Favoris et compte</strong></p>
+<ul><li>Bouton « ☆ Ajouter aux favoris » au même endroit sur chaque page de contenu (sous le titre).</li><li>Les favoris fonctionnent sans compte (stockés dans le navigateur) et se synchronisent quand le lecteur se connecte.</li><li>Page « Mes favoris » sur guide, regroupée par site.</li></ul>
+<p><strong>Recherche</strong></p>
+<ul><li>Recherche commune à tous les sites depuis guide, avec filtre par site.</li><li>Résultats : titre, site d'origine (pastille), extrait.</li></ul>
+<p><strong>Pages d'erreur</strong> : la 404 propose la recherche, l'accueil du site et le portail.</p>
+</section>
+<section class="ch-sec" id="charte-graphique">
+<h2>Charte graphique</h2>
+<p>Un socle neutre commun (fond, texte, gris, typographie) et <strong>une seule couleur d'accent par site</strong>, qui sert à l'en-tête, aux liens et aux boutons principaux. Le lecteur reconnaît le site à sa couleur, et la famille à tout le reste.</p>
+<p><strong>Proposition A — « Une couleur, un univers »</strong> (retenue) : couleurs franches, rattachées au sens de chaque site. Toutes passent le contraste AA (≥ 4,5:1) en texte sur fond blanc.</p>
+<div class="ch-table"><table><thead><tr><th scope="col">Site</th><th scope="col">Couleur d'accent</th><th scope="col">Hex</th><th scope="col">Idée</th></tr></thead><tbody><tr><td>guide (portail)</td><td>Bleu marine</td><td><span class="ch-sw" style="background:#1F3A5F" aria-hidden="true"></span>#1F3A5F</td><td>Neutre, institutionnel, fédère les autres</td></tr><tr><td>pistol</td><td>Rouge cible</td><td><span class="ch-sw" style="background:#B3261E" aria-hidden="true"></span>#B3261E</td><td>Le centre de la cible, l'énergie de la compétition</td></tr><tr><td>handi</td><td>Sarcelle</td><td><span class="ch-sw" style="background:#00707A" aria-hidden="true"></span>#00707A</td><td>Calme, lisible, distinct du rouge et du vert pour les daltoniens</td></tr><tr><td>prov</td><td>Lavande foncée</td><td><span class="ch-sw" style="background:#6B3FA0" aria-hidden="true"></span>#6B3FA0</td><td>La Provence</td></tr><tr><td>juge</td><td>Ambre foncé</td><td><span class="ch-sw" style="background:#8C5300" aria-hidden="true"></span>#8C5300</td><td>Le carton, l'autorité du juge</td></tr><tr><td>iau</td><td>Vert olive</td><td><span class="ch-sw" style="background:#4F6B2A" aria-hidden="true"></span>#4F6B2A</td><td>Le bois, la tradition de l'arbalète</td></tr></tbody></table></div>
+<p>La proposition B (tous les sites en bleu marine, distingués par une simple pastille) n'est pas retenue.</p>
+<p><strong>Socle neutre commun</strong></p>
+<div class="ch-table"><table><thead><tr><th scope="col">Rôle</th><th scope="col">Hex</th></tr></thead><tbody><tr><td>Fond de page</td><td><span class="ch-sw" style="background:#FFFFFF" aria-hidden="true"></span>#FFFFFF</td></tr><tr><td>Fond secondaire (encadrés, pied de page)</td><td><span class="ch-sw" style="background:#F4F5F7" aria-hidden="true"></span>#F4F5F7</td></tr><tr><td>Texte principal</td><td><span class="ch-sw" style="background:#1A1A1A" aria-hidden="true"></span>#1A1A1A</td></tr><tr><td>Texte secondaire</td><td><span class="ch-sw" style="background:#555B66" aria-hidden="true"></span>#555B66</td></tr><tr><td>Bordures</td><td><span class="ch-sw" style="background:#D0D4DA" aria-hidden="true"></span>#D0D4DA</td></tr><tr><td>Succès / Attention / Erreur</td><td><span class="ch-sw" style="background:#1E7B34" aria-hidden="true"></span>#1E7B34 / <span class="ch-sw" style="background:#8C5300" aria-hidden="true"></span>#8C5300 / <span class="ch-sw" style="background:#B3261E" aria-hidden="true"></span>#B3261E</td></tr></tbody></table></div>
+<p><strong>[À valider]</strong> Un mode sombre : chaque accent reçoit une variante claire (même teinte, plus lumineuse) pour garder le contraste.</p>
+<p><strong>Typographie</strong></p>
+<ul><li><strong>Police retenue : Luciole</strong>, police française libre conçue pour les personnes malvoyantes, utilisée sur tous les sites. Repli : polices système si Luciole ne se charge pas.</li><li>Corps de texte 18 px (16 px minimum), interligne 1,5, lignes de 70 caractères maximum.</li><li>Échelle : H1 32 px, H2 24 px, H3 20 px, petit texte 14 px (jamais en dessous).</li><li>Graisses : normal et gras uniquement. Pas d'italique pour les textes longs, pas de texte tout en majuscules.</li></ul>
+<p><strong>Logo et identité</strong></p>
+<ul><li>Un logo MonTirSportif commun (pictogramme cible stylisé + nom).</li><li>Chaque site : le logo commun + le nom du site dans sa couleur (« MonTirSportif · Juge »). Pas de logo propre par site.</li><li>Favicon : le pictogramme sur fond de la couleur d'accent du site.</li></ul>
+<p><strong>Icônes et images</strong></p>
+<ul><li>Un seul jeu d'icônes au trait (par exemple Lucide ou Tabler, libres), taille 24 px, toujours accompagnées d'un texte.</li><li>Photos : pratiquants réels en action, cadrage serré sur le geste ; une image informative a un texte alternatif qui la décrit, une image purement décorative a un alt vide (<code>alt=""</code>).</li><li>Pas d'arme pointée vers le lecteur, pas d'imagerie militaire : on montre un sport.</li></ul>
+<p><strong>Grille et espacements</strong></p>
+<ul><li>Largeur de contenu 720 px pour le texte, 1120 px pour les pages larges (calendrier, tableaux).</li><li>Espacements sur une échelle de 8 px (8, 16, 24, 32, 48, 64).</li><li>Coins arrondis 8 px pour les cartes et boutons.</li></ul>
+</section>
+<section class="ch-sec" id="charte-ergonomique-et-ihm">
+<h2>Charte ergonomique et IHM</h2>
+<p>Les mêmes composants, avec le même comportement, sur tous les sites. Un bouton qui fait la même chose a le même aspect et le même libellé partout.</p>
+<p><strong>Règles d'ergonomie</strong></p>
+<ul><li>Zone cliquable de 44 × 44 px minimum (doigt, gant, tremblement).</li><li>Les actions principales sont à portée de pouce sur mobile (moitié basse de l'écran).</li><li>Pas d'action au survol seul : tout ce qui s'affiche au survol s'affiche aussi au clic et au clavier.</li><li>Pas de carrousel automatique, pas de son ni de vidéo en lecture automatique.</li><li>Une page charge en moins de 2 secondes en 4G ; images compressées (WebP), pas plus de 2 graisses de police.</li><li>L'information ne repose jamais sur la couleur seule (icône ou texte en plus).</li></ul>
+<p><strong>Bibliothèque de composants commune</strong></p>
+<div class="ch-table"><table><thead><tr><th scope="col">Composant</th><th scope="col">Usage</th><th scope="col">Règle</th></tr></thead><tbody><tr><td>Bouton principal</td><td>Une action principale par écran</td><td>Fond couleur d'accent, texte blanc, verbe d'action (« S'inscrire »)</td></tr><tr><td>Bouton secondaire</td><td>Actions annexes</td><td>Contour couleur d'accent, fond transparent</td></tr><tr><td>Lien</td><td>Navigation dans le texte</td><td>Souligné, couleur d'accent ; libellé explicite, jamais « cliquez ici »</td></tr><tr><td>Carte</td><td>Accès à une page ou un match</td><td>Titre, une ligne de résumé, toute la carte cliquable</td></tr><tr><td>Encadré</td><td>À retenir / Attention / Bon à savoir</td><td>Icône + titre + fond léger, 3 variantes seulement</td></tr><tr><td>Ligne de calendrier</td><td>Un match ou un événement</td><td>Date en tête (jour en toutes lettres), lieu, discipline, lien d'inscription</td></tr><tr><td>Tableau</td><td>Résultats, barèmes</td><td>En-têtes figés, défilement horizontal sur mobile, jamais de tableau pour la mise en page</td></tr><tr><td>Accordéon</td><td>FAQ, règles détaillées</td><td>État ouvert/fermé annoncé au lecteur d'écran</td></tr><tr><td>Bouton favori</td><td>Toutes les pages de contenu</td><td>Étoile + texte, état « Ajouté » visible</td></tr><tr><td>Formulaire</td><td>Contact, inscription, compte</td><td>Libellé au-dessus du champ, erreur expliquée sous le champ</td></tr></tbody></table></div>
+<p><strong>États à prévoir pour chaque élément interactif</strong> : normal, survol, focus clavier (contour visible de 3 px), actif, désactivé, chargement.</p>
+<p><strong>Formulaires</strong></p>
+<ul><li>Le moins de champs possible ; champs obligatoires signalés par le mot « obligatoire », pas seulement par un astérisque.</li><li>Le bon clavier mobile (type email, tel, date).</li><li>Message d'erreur qui dit quoi corriger (« L'adresse doit contenir un @ »), et message de confirmation après envoi.</li></ul>
+<p><strong>Retours au lecteur</strong> : toute action reçoit une réponse visible en moins d'une seconde (message, changement d'état, indicateur de chargement).</p>
+</section>
+<section class="ch-sec" id="accessibilite">
+<h2>Accessibilité</h2>
+<p>Objectif : conformité au RGAA (référentiel français, aligné sur WCAG 2.1 niveau AA) sur tous les sites, pas seulement handi. C'est la règle qui l'emporte sur toutes les autres en cas de conflit.</p>
+<p><strong>Exigences minimales</strong></p>
+<ul class="ch-check"><li>Contraste du texte ≥ 4,5:1 (3:1 pour le grand texte et les icônes utiles).</li><li>Navigation complète au clavier, ordre logique, focus toujours visible.</li><li>Lien « Aller au contenu » en premier élément de chaque page.</li><li>Structure HTML sémantique : header, nav, main, footer, titres hiérarchisés.</li><li>Langue déclarée (<code>lang="fr"</code>), titre de page unique (« Page – Site – MonTirSportif »).</li><li>Textes alternatifs pertinents ; sous-titres pour les vidéos.</li><li>Zoom à 200 % sans perte de contenu ; affichage correct jusqu'à 320 px de large.</li><li>Respect du réglage « réduire les animations » du système.</li><li>Formulaires : chaque champ a un libellé lié, les erreurs sont annoncées.</li><li>Documents PDF accessibles, ou contenu repris en page HTML.</li></ul>
+<p><strong>Propositions pour aller plus loin</strong> <strong>[À valider]</strong></p>
+<ul><li>Un bouton « Confort de lecture » : taille du texte, espacement, contraste renforcé, mémorisé dans le navigateur.</li><li>Une version « Facile à lire et à comprendre » (FALC) des pages de découverte du site handi.</li><li>Des tests réguliers avec un lecteur d'écran (NVDA sur PC, VoiceOver sur iPhone) et si possible avec des tireurs handisport.</li></ul>
+<p><strong>Obligation</strong> : une page « Accessibilité » sur chaque site, qui indique le niveau de conformité et un moyen de signaler un problème.</p>
+</section>
+<section class="ch-sec" id="charte-editoriale">
+<h2>Charte éditoriale</h2>
+<p>On écrit comme un moniteur de club bienveillant : clair, précis, sans jargon inutile, et sans jamais transiger sur la sécurité.</p>
+<p><strong>Ton</strong></p>
+<ul><li>Vouvoiement sur tous les sites. <strong>[À valider]</strong> Tutoiement possible sur guide pour un ton plus communautaire.</li><li>Phrases courtes (moins de 25 mots), voix active, verbes d'action.</li><li>La réponse d'abord, l'explication ensuite.</li><li>Termes techniques expliqués à leur première apparition et regroupés dans le glossaire.</li></ul>
+<p><strong>Règles de forme</strong></p>
+<ul><li>Français uniquement pour l'instant ; structure prête pour d'autres langues plus tard.</li><li>Dates en toutes lettres (« samedi 16 janvier 2027 »), heures au format 14 h 30.</li><li>Sigles développés une fois par page (« Union internationale des arbalétriers (IAU) »).</li><li>Titres de pages sans point final, sans majuscule à chaque mot.</li><li>Écriture inclusive : <strong>[À valider]</strong> formulations neutres (« les personnes inscrites ») plutôt que le point médian, plus lisible avec un lecteur d'écran.</li></ul>
+<p><strong>Sources et contenus intégrés</strong></p>
+<ul><li>Aucun site ne cite de source : ni auteurs, ni supports de formation, ni formules du type « d'après… ».</li><li>Les textes officiels (règlements fédéraux) sont résumés dans nos propres mots, sans mention de source.</li></ul>
+<p><strong>Sécurité</strong></p>
+<ul><li>Toute page qui touche au maniement d'une arme rappelle les règles de sécurité dans un encadré « Attention ».</li><li>Aucune information sur la modification d'armes hors du cadre réglementaire.</li></ul>
+<p><strong>Fraîcheur</strong> : chaque page affiche sa date de mise à jour ; une page de calendrier ou de règlement non revue depuis 12 mois est vérifiée ou retirée.</p>
+</section>
+<section class="ch-sec" id="charte-technique-et-gouvernance">
+<h2>Charte technique et gouvernance</h2>
+<p>Un dépôt GitHub par site dans l'organisation MonTirSportif, un socle commun partagé, et une check-list à passer avant chaque mise en ligne.</p>
+<p><strong>Socle technique</strong></p>
+<ul><li>Sites statiques légers, publiés depuis la branche main, un sous-domaine par site (xxx.montirsportif.com).</li><li>Un fichier de style commun (variables de couleurs, typographie, composants) hébergé une seule fois et appelé par tous les sites ; chaque site ne définit que sa couleur d'accent.</li><li>Le site pistol reste le gabarit de référence pour créer un nouveau site.</li><li>Compte et favoris : un seul service partagé (Supabase), commun à tous les sites.</li><li>Pas de traceur publicitaire ; mesure d'audience respectueuse de la vie privée, sans bandeau cookies si possible.</li></ul>
+<p><strong>Check-list avant mise en ligne d'une page</strong></p>
+<ul class="ch-check"><li>La page répond à un besoin d'un profil lecteur identifié.</li><li>Un seul H1, intertitres sans saut de niveau.</li><li>Composants de la bibliothèque commune uniquement.</li><li>Contrastes, navigation clavier et textes alternatifs vérifiés.</li><li>Affichage vérifié sur mobile.</li><li>Date de mise à jour renseignée.</li><li>Aucune source citée (auteurs, supports de formation, « d'après… »).</li><li>Liens testés.</li></ul>
+<p><strong>Gouvernance</strong></p>
+<ul><li>Ces chartes sont la référence : toute exception est notée ici avec sa raison.</li><li>Revue des chartes une fois par an, ou à la création d'un nouveau site.</li></ul>
+<p><strong>Décisions </strong><strong>prises</strong></p>
+<ul><li>Palette : proposition A, une couleur d'accent par site.</li><li>Police : Luciole.</li><li>Recherche commune à tous les sites, depuis guide.</li><li>Aucune source citée, sur tous les sites.</li><li>Feuille de style commune hébergée une seule fois.</li></ul>
+<p><strong>Décisions restantes</strong></p>
+<ul class="ch-check"><li>Barre d'onglets en bas d'écran sur mobile pour juge et pistol.</li><li>Mode sombre.</li><li>Vouvoiement partout ou tutoiement sur guide.</li></ul>
+</section>
+  </div>
+  <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+</main>
+<footer class="pied">
+  <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
+  <p class="foot-links ap-lien"><a href="a-propos.html">À propos du guide</a></p>
+</footer>
+<script src="js/favoris.js?v=4"></script>
+<script src="js/sites-menu.js?v=3"></script>
+<script defer src="js/fil.js?v=2"></script>
+<script defer src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
+</body>
+</html>

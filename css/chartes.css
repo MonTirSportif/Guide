@@ -1,0 +1,27 @@
+/* Page « Chartes des sites » (chartes.html) */
+.ch-corps{max-width:48rem;margin:0 auto}
+.ch-sec{scroll-margin-top:5rem;margin-top:2.4rem}
+.ch-sec h2{margin-bottom:.7rem}
+.ch-sec p,.ch-sec li{line-height:1.6}
+.ch-sec ul,.ch-sec ol{padding-left:1.4rem}
+.ch-sec li{margin:.3rem 0}
+.ch-check{list-style:none;padding-left:0}
+.ch-check li{position:relative;padding-left:1.7rem}
+.ch-check li::before{content:"";position:absolute;left:0;top:.3em;width:1em;height:1em;border:2px solid var(--mut);border-radius:4px}
+.ch-table{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ch-table table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ch-table th,.ch-table td{text-align:left;vertical-align:top;padding:.55rem .75rem;border-bottom:1px solid var(--line)}
+.ch-table th{background:var(--bg2);font-weight:600;white-space:nowrap}
+.ch-table tr:last-child td{border-bottom:0}
+.ch-sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;margin-right:.35rem;vertical-align:-.1em;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.ch-sec code{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:0 .25rem;font-size:.88em}
+.ch-carte{margin:1.2rem 0;display:grid;gap:.8rem}
+.ch-portail{justify-self:center;text-align:center;background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:.7rem 1.2rem;position:relative}
+.ch-portail b,.ch-sites b{display:block;font-size:1.05rem}
+.ch-carte small{color:var(--mut);font-size:.85rem}
+.ch-sites{list-style:none;margin:0;padding:.8rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;border-top:2px solid var(--line)}
+.ch-sites li{margin:0;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:.55rem .7rem}
+.ch-socle{text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;font-size:.92rem}
+.lien-discret{opacity:.75;font-size:.8rem}
+.lien-discret:hover,.lien-discret:focus-visible{opacity:1}
+.ch-table td:has(.ch-sw){white-space:nowrap}
