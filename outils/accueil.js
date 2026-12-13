@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-/* Guide MonTirSportif : écrit d'avance dans les pages d'accueil (index.html et en/ de/ es/ it/ pt/)
-   ce que le navigateur construisait après le chargement : textes de la langue, chiffres, date de mise à jour,
-   dossiers, bloc « Rejoindre MonTirSportif », parcours, sites, nouveautés et sommaire.
-   La page s'affiche ainsi complète et ne bouge plus à l'ouverture ; js/guide.js ne réécrit une liste que si son contenu a changé.
+/* Guide MonTirSportif : écrit d'avance dans les pages, dans les 6 langues (racine et en/ de/ es/ it/ pt/),
+   ce que le navigateur construisait après le chargement :
+   - l'accueil : textes de la langue, chiffres, date de mise à jour, dossiers, bloc « Rejoindre MonTirSportif »,
+     parcours, sites, nouveautés et sommaire ;
+   - chaque dossier (annonce.html, lacher.html…) : titre, présentation, schéma et listes de liens ;
+   - « Toutes les pages, par thème » : sommaire et pages rangées par thème.
+   La page s'affiche ainsi complète et ne bouge plus à l'ouverture ; les scripts ne réécrivent un bloc que si son contenu a changé.
 
-   Fait tourner les vrais scripts de la page (js/visuels.js, js/guide.js, js/favoris.js, js/sommaire.js) dans jsdom,
+   Fait tourner les vrais scripts de la page (js/visuels.js, js/guide.js ou js/dossier.js ou js/themes.js, js/favoris.js…) dans jsdom,
    sur les données du jour (data/*.json), puis recopie dans le fichier les seuls blocs listés ci-dessous.
    Lancé chaque nuit par .github/workflows/guide.yml, après outils/construire.py et outils/langues.py.
    Usage : node outils/accueil.js        (besoin du paquet jsdom : npm install jsdom@24) */
@@ -15,17 +18,35 @@ const { JSDOM } = require('jsdom');
 
 const RACINE = path.dirname(__dirname);
 const LANGS = ['fr', 'en', 'de', 'es', 'it', 'pt'];
-const SCRIPTS = ['js/visuels.js', 'js/guide.js', 'js/favoris.js', 'js/sommaire.js'];
-
-/* blocs recopiés avec leur contenu (entre <!--pre--> et <!--/pre-->) */
-const BLOCS = ['chiffres', 'dossiers-liste', 'compte-bloc', 'parcours-liste', 'sites-liste', 'nouv-liste', 'somm-auto'];
-/* éléments dont seule la balise d'ouverture change (attribut hidden…) */
-const BALISES = ['nouveautes'];
-/* textes simples traduits */
-const TEXTES = ['h-titre', 'h-accroche', 'etat', 'lien-themes', 't-dossiers', 't-dossiers-sous', 't-parcours', 't-parcours-sous',
-  't-sites', 't-sites-sous', 't-nouv', 't-nouv-sous', 'effacer'];
-/* éléments vides (attributs seulement) */
-const VIDES = ['q', 'logo'];
+/* Pour chaque sorte de page : scripts à faire tourner ; blocs recopiés avec leur contenu (entre <!--pre--> et <!--/pre-->) ;
+   éléments dont seule la balise d'ouverture change (attribut hidden…) ; textes simples traduits ; éléments vides (attributs seulement).
+   AVANT : bloc créé par le script s'il manque dans le fichier, placé avant l'élément indiqué. */
+const SORTES = {
+  accueil: {
+    scripts: ['js/visuels.js', 'js/guide.js', 'js/favoris.js', 'js/sommaire.js'],
+    blocs: ['chiffres', 'dossiers-liste', 'compte-bloc', 'parcours-liste', 'sites-liste', 'nouv-liste', 'somm-auto'],
+    balises: ['nouveautes'],
+    textes: ['h-titre', 'h-accroche', 'etat', 'lien-themes', 't-dossiers', 't-dossiers-sous', 't-parcours', 't-parcours-sous',
+      't-sites', 't-sites-sous', 't-nouv', 't-nouv-sous', 'effacer'],
+    vides: ['q', 'logo'], avant: {}, verif: '#sites-liste'
+  },
+  dossier: {
+    scripts: ['js/visuels.js', 'js/dossier.js', 'js/favoris.js'],
+    blocs: ['d-titre', 'd-schema', 'd-groupes'], balises: [],
+    textes: ['retour', 'd-intro', 'etat'], vides: ['logo'], avant: { 'd-schema': 'd-groupes' }, verif: '#d-groupes'
+  },
+  themes: {
+    scripts: ['js/visuels.js', 'js/themes.js', 'js/favoris.js'],
+    blocs: ['p-somm', 'p-themes'], balises: [],
+    textes: ['retour', 'p-titre', 'p-intro', 'etat'], vides: ['logo', 'filtre'], avant: {}, verif: '#p-themes'
+  }
+};
+function sorte(page, src) {
+  if (page === 'index') return 'accueil';
+  if (page === 'toutes-les-pages') return 'themes';
+  if (/<body[^>]*\sdata-dossier="/.test(src)) return 'dossier';
+  return null;
+}
 
 function lireDonnee(u) {
   const p = new URL(u).pathname.replace(/^\/(en|de|es|it|pt)\//, '/');
@@ -46,10 +67,12 @@ function trouverOuverture(src, id) {
   return m;
 }
 
-async function rendre(lang) {
-  const fichier = path.join(RACINE, lang === 'fr' ? 'index.html' : lang + '/index.html');
+async function rendre(page, lang) {
+  const fichier = path.join(RACINE, (lang === 'fr' ? '' : lang + '/') + page + '.html');
   let src = fs.readFileSync(fichier, 'utf8');
-  const url = 'https://guide.montirsportif.com/' + (lang === 'fr' ? '' : lang + '/');
+  const S = SORTES[sorte(page, src)];
+  const BLOCS = S.blocs, BALISES = S.balises, TEXTES = S.textes, VIDES = S.vides, SCRIPTS = S.scripts;
+  const url = 'https://guide.montirsportif.com/' + (lang === 'fr' ? '' : lang + '/') + (page === 'index' ? '' : page + '.html');
   const dom = new JSDOM(src, { url, runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window;
   w.MTS_GL = lang;
@@ -64,10 +87,15 @@ async function rendre(lang) {
   w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
   await new Promise((r) => setTimeout(r, 600));
   const d = w.document;
-  if (!d.querySelector('#sites-liste').children.length) throw new Error(lang + ' : la liste des sites est vide, pages non écrites');
+  if (!d.querySelector(S.verif).children.length) throw new Error(page + ' ' + lang + ' : page vide, pages non écrites');
 
   for (const id of BLOCS.concat(BALISES)) {
     const el = d.getElementById(id);
+    if (!el) continue;
+    if (S.avant[id] && !new RegExp('\\sid="' + id + '"').test(src)) {  /* bloc créé par le script : on lui fait sa place */
+      const a = trouverOuverture(src, S.avant[id]);
+      src = src.slice(0, a.index) + '<' + el.tagName.toLowerCase() + ' id="' + id + '"></' + el.tagName.toLowerCase() + '>\n  ' + src.slice(a.index);
+    }
     const m = trouverOuverture(src, id);
     const tag = m[1];
     let debut = m.index, fin = m.index + m[0].length;
@@ -76,7 +104,7 @@ async function rendre(lang) {
       const reste = src.slice(fin);
       let finBloc;
       if (reste.startsWith('<!--pre-->')) finBloc = fin + reste.indexOf('<!--/pre-->') + '<!--/pre-->'.length;
-      else if (reste.startsWith('</' + tag + '>')) finBloc = fin;
+      else if (reste.indexOf('</' + tag + '>') >= 0 && reste.slice(0, reste.indexOf('</' + tag + '>')).indexOf('<' + tag) < 0) finBloc = fin + reste.indexOf('</' + tag + '>');
       else throw new Error('#' + id + ' : contenu inattendu, pages non écrites');
       neuf += '<!--pre-->' + el.innerHTML.replace(/<!--\/?pre-->/g, '') + '<!--/pre-->';
       fin = finBloc;
@@ -97,9 +125,16 @@ async function rendre(lang) {
   }
   fs.writeFileSync(fichier, src);
   w.close();
-  console.log(lang, 'accueil écrit');
 }
 
 (async () => {
-  for (const l of LANGS) await rendre(l);
+  const pages = fs.readdirSync(RACINE).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5))
+    .filter((p) => sorte(p, fs.readFileSync(path.join(RACINE, p + '.html'), 'utf8')));
+  for (const p of pages) {
+    for (const l of LANGS) {
+      if (l !== 'fr' && !fs.existsSync(path.join(RACINE, l, p + '.html'))) continue;
+      await rendre(p, l);
+    }
+    console.log(p, ': écrit d’avance dans les 6 langues');
+  }
 })().catch((e) => { console.error(e.message || e); process.exit(1); });

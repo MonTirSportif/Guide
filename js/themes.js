@@ -68,6 +68,11 @@
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  /* Contenu déjà écrit dans la page par la mise à jour de chaque nuit (outils/accueil.js) : poser() ne le réécrit que s'il a changé */
+  function empreinte(h) { var x = 5381; for (var i = 0; i < h.length; i++) x = ((x << 5) + x + h.charCodeAt(i)) | 0; return (x >>> 0).toString(36); }
+  function poser(el, h) { if (!el) return; var k = empreinte(h); if (el.getAttribute('data-h') === k) return; el.innerHTML = h; el.setAttribute('data-h', k); }
+  function texte(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+  var ici = document.querySelector('base[href]') ? location.pathname : '';  /* pages /en/… : <base href="/"> */
   function choisir() {
     if (LANGS.indexOf(window.MTS_GL) >= 0) return window.MTS_GL;  /* la langue de l’adresse (/en/, /de/…) */
     var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if (LANGS.indexOf(q) >= 0) return q;
@@ -87,34 +92,34 @@
     var li = LANGS.indexOf(lang), t = T[lang];
     document.documentElement.lang = lang;
     document.title = t[5] + ' – Le guide MonTirSportif';
-    $('#logo').src = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp';
-    $('#retour').textContent = '← ' + t[0]; $('#retour').href = './?lang=' + lang;
-    $('#langues').setAttribute('aria-label', t[4]); $('#p-titre').textContent = t[5];
+    var lg = $('#logo'), ls = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp'; if (lg.getAttribute('src') !== ls) lg.src = ls;
+    texte($('#retour'), '← ' + t[0]); $('#retour').href = './?lang=' + lang;
+    $('#langues').setAttribute('aria-label', t[4]); texte($('#p-titre'), t[5]);
     $('#filtre').placeholder = t[11]; $('#filtre').setAttribute('aria-label', t[11]);
     Array.prototype.forEach.call(document.querySelectorAll('#langues a'), function (a) { a.classList.toggle('on', a.dataset.l === lang); });
     if (!pages.length) return;
-    $('#p-intro').textContent = t[6].replace('{0}', pages.length);
+    texte($('#p-intro'), t[6].replace('{0}', pages.length));
     var mots = norm(filtre).split(/\s+/).filter(function (w) { return w.length > 1; });
     var groupes = {}; pages.forEach(function (p) {
       if (mots.length) { var h = norm(p.t + ' ' + p.d + ' ' + N[p.s][li] + ' ' + (p.sec || []).map(function (s) { return s[1]; }).join(' ')); if (!mots.every(function (w) { return h.indexOf(w) >= 0; })) return; }
       (groupes[p.th] = groupes[p.th] || []).push(p); });
     var liste = TH.map(function (x) { return [x[0], x[1][li], x[2][li]]; }).concat([['autres', AUTRES[li], '']]).filter(function (x) { return groupes[x[0]]; });
     var nb = function (n) { return n + ' ' + (n > 1 ? t[8] : t[9]); };
-    $('#p-somm').innerHTML = liste.length ? '<p class="somm-t">' + esc(t[7]) + '</p><ol>' + liste.map(function (x) { return '<li><a href="#th-' + x[0] + '">' + (window.MTS_V ? MTS_V.p(x[0], 'pic s-pic') : '') + esc(x[1]) + '</a> <span>' + groupes[x[0]].length + '</span></li>'; }).join('') + '</ol>' : '';
-    $('#p-themes').innerHTML = liste.length ? liste.map(function (x) {
+    poser($('#p-somm'), liste.length ? '<p class="somm-t">' + esc(t[7]) + '</p><ol>' + liste.map(function (x) { return '<li><a href="' + ici + '#th-' + x[0] + '">' + (window.MTS_V ? MTS_V.p(x[0], 'pic s-pic') : '') + esc(x[1]) + '</a> <span>' + groupes[x[0]].length + '</span></li>'; }).join('') + '</ol>' : '');
+    poser($('#p-themes'), liste.length ? liste.map(function (x) {
       var g = groupes[x[0]].slice().sort(function (a, b) { return ORDRE.indexOf(a.s) - ORDRE.indexOf(b.s) || a.i - b.i; });
       return '<section class="bloc theme" id="th-' + x[0] + '"><h2>' + (window.MTS_V ? MTS_V.p(x[0], 'pic h2-pic') : '') + esc(x[1]) + ' <span>' + nb(g.length) + '</span></h2>' + (x[2] ? '<p class="sous">' + esc(x[2]) + '</p>' : '') +
         '<ul class="pgs">' + g.map(function (p) {
           return '<li class="pg"><a class="pg-l" href="' + esc(p.u) + '"><span class="pg-s" style="--c:' + (C[p.s] || '#44546a') + '">' + esc((N[p.s] || [p.s])[li]) + '</span><b>' + esc(p.t) + '</b>' +
             (p.fr ? ' <span class="fr" title="' + esc(t[1]) + '">FR</span>' : '') + (p.d ? '<small>' + esc(propre(p.d)) + '</small>' : '') + '</a></li>';
-        }).join('') + '</ul><p class="haut"><a href="#p-somm">' + esc(t[10]) + '</a></p></section>';
-    }).join('') : '<p class="etat">' + esc(t[12]) + '</p>';
+        }).join('') + '</ul><p class="haut"><a href="' + ici + '#p-somm">' + esc(t[10]) + '</a></p></section>';
+    }).join('') : '<p class="etat">' + esc(t[12]) + '</p>');
   }
   function charger() {
-    $('#etat').textContent = T[lang][3]; pages = [];
+    if (!$('#p-themes').getAttribute('data-h')) texte($('#etat'), T[lang][3]); pages = [];
     fetch('data/pages-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
       pages = (d.pages || []).filter(function (p) { return p.u.indexOf('://', 8) < 0; }).map(function (p, i) { p.i = i; p.th = theme(p); return p; });
-      $('#etat').textContent = ''; rendre();
+      texte($('#etat'), ''); rendre();
       if (location.hash) { var e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); }
     }).catch(function () { $('#etat').textContent = T[lang][2]; });
   }

@@ -23,6 +23,11 @@
   function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  /* Contenu déjà écrit dans la page par la mise à jour de chaque nuit (outils/accueil.js) : poser() ne le réécrit que s'il a changé */
+  function empreinte(h) { var x = 5381; for (var i = 0; i < h.length; i++) x = ((x << 5) + x + h.charCodeAt(i)) | 0; return (x >>> 0).toString(36); }
+  function poser(el, h) { if (!el) return; var k = empreinte(h); if (el.getAttribute('data-h') === k) return; el.innerHTML = h; el.setAttribute('data-h', k); }
+  function texte(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+  var ici = document.querySelector('base[href]') ? location.pathname : '';  /* pages /en/… : <base href="/"> */
   function choisir() {
     if (LANGS.indexOf(window.MTS_GL) >= 0) return window.MTS_GL;  /* la langue de l’adresse (/en/, /de/…) */
     var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if (LANGS.indexOf(q) >= 0) return q;
@@ -36,24 +41,24 @@
   function rendre() {
     var li = LANGS.indexOf(lang), t = T[lang];
     document.documentElement.lang = lang;
-    $('#logo').src = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp';
-    $('#retour').textContent = '← ' + t[0]; $('#retour').href = './?lang=' + lang;
+    var lg = $('#logo'), ls = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp'; if (lg.getAttribute('src') !== ls) lg.src = ls;
+    texte($('#retour'), '← ' + t[0]); $('#retour').href = './?lang=' + lang;
     $('#langues').setAttribute('aria-label', t[4]);
     Array.prototype.forEach.call(document.querySelectorAll('#langues a'), function (a) { a.classList.toggle('on', a.dataset.l === lang); });
-    $('#etat').textContent = t[3];
+    if (!$('#d-groupes').getAttribute('data-h')) texte($('#etat'), t[3]);
     fetch('data/dossiers-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
       var ds = (d.dossiers || []).filter(function (x) { return x.id === id; })[0]; if (!ds) throw 0;
       document.title = ds.titre + ' – Le guide MonTirSportif';
-      $('#d-titre').textContent = ds.titre; $('#d-intro').textContent = ds.intro; $('#etat').textContent = '';
+      texte($('#d-intro'), ds.intro); texte($('#etat'), '');
       var sc = $('#d-schema'); if (!sc) { sc = document.createElement('div'); sc.id = 'd-schema'; $('#d-groupes').parentNode.insertBefore(sc, $('#d-groupes')); }
-      sc.innerHTML = window.MTS_V ? MTS_V.schema(id, lang) : '';
-      if (window.MTS_V) $('#d-titre').innerHTML = MTS_V.p(id, 'pic h1-pic') + esc(ds.titre);
-      $('#d-groupes').innerHTML = ds.groupes.map(function (g) {
+      poser(sc, window.MTS_V ? MTS_V.schema(id, lang) : '');
+      poser($('#d-titre'), (window.MTS_V ? MTS_V.p(id, 'pic h1-pic') : '') + esc(ds.titre));
+      poser($('#d-groupes'), ds.groupes.map(function (g) {
         return '<section class="bloc"><h2>' + esc(g.titre) + '</h2><p class="sous">' + esc(g.sous) + '</p><ul class="pgs">' + g.liens.map(function (l) {
           return '<li class="pg"><a class="pg-l" href="' + esc(l.u) + '"><span class="pg-s" style="--c:' + (C[l.s] || '#44546a') + '">' + esc((N[l.s] || [l.s])[li]) + '</span><b>' + esc(l.t) + '</b>' +
             (l.fr ? ' <span class="fr" title="' + esc(t[1]) + '">FR</span>' : '') + (l.p ? '<small>' + esc(l.p) + '</small>' : '') + '</a></li>';
         }).join('') + '</ul></section>';
-      }).join('');
+      }).join(''));
     }).catch(function () { $('#etat').textContent = t[2]; });
   }
   $('#langues').addEventListener('click', function (e) {
