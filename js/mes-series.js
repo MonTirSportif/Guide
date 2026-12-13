@@ -9,7 +9,7 @@
   var box = document.getElementById('series'); if (!box) return;
   var LANGS = ['fr', 'en', 'de', 'es', 'it', 'pt'];
   var KEY = 'mts-donnees', TABLE = 'donnees_membre', CLE = 'actu:pdt-cdf10-2027';
-  var PAGE = 'https://actu.montirsportif.com/49e-cdf-10-18m-chalons.html';
+  var PAGE = 'https://actu.montirsportif.com/49e-cdf-plan-de-tir.html';
   var DATA = 'https://actu.montirsportif.com/js/pdt-cdf10-2027.js';
   var T = {
     fr: { t: 'Mes séries', s: 'Les séries et les tireurs suivis que vous gardez avec ☆ dans le plan de tir du 49e Championnat de France 10/18 m (Châlons-en-Champagne, février 2027).', vide: 'Aucune série pour l’instant. Touchez ☆ dans le plan de tir pour garder vos séries ici.', ouvrir: 'Ouvrir le plan de tir →', tir: 'Tireurs suivis', ser: 'Séries', suppr: 'Retirer', tout: 'Tout retirer', tout_c: 'Confirmer : tout retirer ?', n1: ' série', n: ' séries', s_ok: 'Enregistrées dans votre compte : vous les retrouvez sur tous vos appareils.', s_loc: 'Enregistrées dans ce navigateur. Connectez-vous ci-dessus pour les retrouver sur tous vos appareils.', s_off: 'Enregistrées dans ce navigateur : l’enregistrement dans le compte n’est pas disponible pour le moment.', inconnue: 'Série du plan de tir', poste: 'poste ' },
