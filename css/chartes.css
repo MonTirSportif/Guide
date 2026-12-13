@@ -17,11 +17,16 @@
 .ch-sec code{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:0 .25rem;font-size:.88em}
 .ch-carte{margin:1.2rem 0;display:grid;gap:.8rem}
 .ch-portail{justify-self:center;text-align:center;background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:.7rem 1.2rem;position:relative}
-.ch-portail b,.ch-sites b{display:block;font-size:1.05rem}
+.ch-portail b{display:block;font-size:1.05rem}
 .ch-carte small{color:var(--mut);font-size:.85rem}
-.ch-sites{list-style:none;margin:0;padding:.8rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;border-top:2px solid var(--line)}
-.ch-sites li{margin:0;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:.55rem .7rem}
+.ch-familles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.6rem;padding-top:.8rem;border-top:2px solid var(--line)}
+.ch-fam{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.6rem}
+.ch-fam>b{display:block;text-align:center;margin-bottom:.45rem}
+.ch-fam ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.ch-fam li{margin:0;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:.4rem .6rem;font-size:.92rem}
+.ch-ref{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:.75rem 1rem}
 .ch-socle{text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;font-size:.92rem}
 .lien-discret{opacity:.75;font-size:.8rem}
 .lien-discret:hover,.lien-discret:focus-visible{opacity:1}
 .ch-table td:has(.ch-sw){white-space:nowrap}
+main>.p-somm{max-width:48rem;margin-left:auto;margin-right:auto}

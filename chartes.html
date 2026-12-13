@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css?v=27">
-<link rel="stylesheet" href="css/chartes.css?v=1">
+<link rel="stylesheet" href="css/chartes.css?v=2">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -21,42 +21,49 @@
 <main id="contenu">
   <section class="hero">
     <h1>Chartes des sites</h1>
-    <p class="lead">Les règles communes à tous les sites MonTirSportif : ce qui est partagé, ce qui change d’un site à l’autre.</p>
+    <p class="lead">Les règles communes aux 13 sites MonTirSportif et au guide. Cette page est la référence pour toute nouvelle création et toute modification.</p>
   </section>
-  <nav class="p-somm" aria-labelledby="ch-somm"><p class="somm-t" id="ch-somm">Sommaire</p><ol><li><a href="#objet-et-principes-directeurs">Objet et principes directeurs</a></li><li><a href="#profils-lecteurs">Profils lecteurs</a></li><li><a href="#carte-de-l-ecosysteme">Carte de l'écosystème</a></li><li><a href="#hierarchie-de-l-information">Hiérarchie de l'information</a></li><li><a href="#charte-de-navigation">Charte de navigation</a></li><li><a href="#charte-graphique">Charte graphique</a></li><li><a href="#charte-ergonomique-et-ihm">Charte ergonomique et IHM</a></li><li><a href="#accessibilite">Accessibilité</a></li><li><a href="#charte-editoriale">Charte éditoriale</a></li><li><a href="#charte-technique-et-gouvernance">Charte technique et gouvernance</a></li></ol></nav>
+  <nav class="p-somm" aria-labelledby="ch-somm"><p class="somm-t" id="ch-somm">Sommaire</p><ol><li><a href="#objet-et-principes-directeurs">Objet et principes directeurs</a></li><li><a href="#profils-lecteurs">Profils lecteurs</a></li><li><a href="#carte-de-l-ecosysteme">Carte de l'écosystème</a></li><li><a href="#hierarchie-de-l-information">Hiérarchie de l'information</a></li><li><a href="#charte-de-navigation">Charte de navigation</a></li><li><a href="#sommaires">Sommaires</a></li><li><a href="#charte-graphique">Charte graphique</a></li><li><a href="#charte-ergonomique-et-ihm">Charte ergonomique et IHM</a></li><li><a href="#accessibilite">Accessibilité</a></li><li><a href="#charte-editoriale">Charte éditoriale</a></li><li><a href="#charte-technique-et-gouvernance">Charte technique et gouvernance</a></li></ol></nav>
   <div class="ch-corps">
 <section class="ch-sec" id="objet-et-principes-directeurs">
 <h2>Objet et principes directeurs</h2>
 <p>Ces chartes fixent les règles communes à tous les sites MonTirSportif, pour qu'un lecteur passe de l'un à l'autre sans réapprendre à s'en servir. Chaque site garde une couleur et un contenu propres ; tout le reste (structure, navigation, composants, ton) est partagé.</p>
-<p>Périmètre : guide.montirsportif.com (portail), handi, prov, juge, iau et pistol (site modèle). Tout nouveau site part du même socle.</p>
+<p class="ch-ref"><strong>Référence :</strong> la page <a href="https://guide.montirsportif.com/chartes.html">guide.montirsportif.com/chartes.html</a> est la version publiée de ces chartes. Elle s'applique à toute nouvelle création et à toute modification : page, site, composant ou contenu.</p>
+<p>Périmètre : le portail guide et les 13 sites de la famille MonTirSportif (pistol, prep, rifle, edt, sq, tar, handi, juge, club, iau, prov, actu, thot). Tout nouveau site part du même socle, avec pistol comme gabarit.</p>
 <p>Cinq principes, dans l'ordre de priorité en cas de conflit :</p>
 <ol><li><strong>Accessible d'abord</strong> : ce qui marche pour un tireur handisport marche pour tous.</li><li><strong>Mobile d'abord</strong> : on consulte au stand, téléphone en main, souvent d'une main.</li><li><strong>Une page = une question</strong> : chaque page répond à un besoin précis du lecteur.</li><li><strong>Un socle, des déclinaisons</strong> : mêmes gabarits, seule la couleur d'accent change par site.</li><li><strong>Léger et durable</strong> : pages statiques, peu de dépendances, publication simple depuis GitHub.</li></ol>
 <p>Les propositions marquées <strong>[À valider]</strong> sont des choix à arbitrer ; le reste est une recommandation directement applicable.</p>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="profils-lecteurs">
 <h2>Profils lecteurs</h2>
-<p>Six profils couvrent l'essentiel du public. Chaque page doit pouvoir dire pour quel profil elle est écrite ; une page qui ne sert personne est à supprimer ou fusionner.</p>
-<div class="ch-table"><table><thead><tr><th scope="col">Profil</th><th scope="col">Qui</th><th scope="col">Ce qu'il cherche</th><th scope="col">Contexte d'usage</th><th scope="col">Sites principaux</th></tr></thead><tbody><tr><td>Le curieux / débutant</td><td>Adulte ou parent qui découvre le tir sportif</td><td>Comprendre la discipline, trouver un club, savoir quoi faire en premier</td><td>Ordinateur ou mobile, chez soi, lecture posée</td><td>guide</td></tr><tr><td>Le tireur licencié</td><td>Pratiquant régulier, en club</td><td>Règlements, calendrier, résultats, outils</td><td>Mobile, au stand ou en déplacement, lecture rapide</td><td>guide, pistol, prov</td></tr><tr><td>Le tireur handisport</td><td>Tireur en situation de handicap, et son entourage</td><td>Classifications, adaptations du matériel, compétitions accessibles</td><td>Aides techniques possibles (lecteur d'écran, zoom, commande vocale)</td><td>handi</td></tr><tr><td>Le juge / arbitre</td><td>Juge en formation ou en activité</td><td>Règles exactes, procédures, fiches à consulter en match</td><td>Mobile sur le pas de tir, besoin d'une réponse en moins de 30 secondes</td><td>juge</td></tr><tr><td>L'organisateur / dirigeant de club</td><td>Président, secrétaire, responsable de match</td><td>Calendrier, inscriptions, documents à diffuser</td><td>Ordinateur, préparation de saison</td><td>prov, guide</td></tr><tr><td>L'arbalétrier</td><td>Pratiquant de l'arbalète IAU</td><td>Règles spécifiques, matériel, compétitions</td><td>Mixte</td><td>iau</td></tr></tbody></table></div>
+<p>Sept profils couvrent l'essentiel du public. Chaque page doit pouvoir dire pour quel profil elle est écrite ; une page qui ne sert personne est à supprimer ou fusionner.</p>
+<div class="ch-table"><table><thead><tr><th scope="col">Profil</th><th scope="col">Qui</th><th scope="col">Ce qu'il cherche</th><th scope="col">Contexte d'usage</th><th scope="col">Sites principaux</th></tr></thead><tbody><tr><td>Le curieux / débutant</td><td>Adulte qui découvre le tir sportif</td><td>Comprendre la discipline, trouver un club, savoir quoi faire en premier</td><td>Ordinateur ou mobile, chez soi, lecture posée</td><td>guide, actu</td></tr><tr><td>Le jeune tireur et ses parents</td><td>Enfant ou ado en école de tir, sa famille, ses encadrants</td><td>Progresser, comprendre les étapes, savoir quoi préparer</td><td>Mobile, en famille ou au club</td><td>edt</td></tr><tr><td>Le tireur licencié</td><td>Pratiquant régulier, en club</td><td>Technique, préparation, règlements, calendrier, résultats, outils</td><td>Mobile, au stand ou en déplacement, lecture rapide</td><td>pistol, rifle, prep, sq, tar, prov, actu</td></tr><tr><td>Le tireur handisport</td><td>Tireur en situation de handicap, son entourage et ses encadrants</td><td>Accueil, adaptations, encadrement, compétitions accessibles</td><td>Aides techniques possibles (lecteur d'écran, zoom, commande vocale)</td><td>handi</td></tr><tr><td>Le juge / arbitre</td><td>Juge en formation ou en activité</td><td>Règles exactes, procédures, révision</td><td>Mobile sur le pas de tir, réponse en moins de 30 secondes</td><td>juge</td></tr><tr><td>L'organisateur / dirigeant de club</td><td>Président, secrétaire, responsable de match</td><td>Gestion, stand, législation, calendrier, inscriptions</td><td>Ordinateur, préparation de saison</td><td>club, prov</td></tr><tr><td>L'arbalétrier</td><td>Pratiquant de l'arbalète IAU</td><td>Épreuves match et field, sécurité, règlements</td><td>Mixte</td><td>iau</td></tr></tbody></table></div>
 <p><strong>Conséquences pour la conception :</strong></p>
 <ul><li>Le débutant impose un vocabulaire expliqué (glossaire, pas de sigle non développé à sa première apparition).</li><li>Le licencié et le juge imposent l'accès en 2 clics maximum à l'information fréquente depuis l'accueil du site.</li><li>Le tireur handisport impose le niveau d'accessibilité décrit plus bas, sur <strong>tous</strong> les sites et pas seulement sur handi.</li><li><strong>[À valider]</strong> Ajouter un profil « éducateur / entraîneur » si des contenus pédagogiques sont prévus.</li></ul>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="carte-de-l-ecosysteme">
 <h2>Carte de l'écosystème</h2>
 <p>guide est la porte d'entrée : il oriente vers les sites spécialisés, qui reposent tous sur le même socle technique et graphique.</p>
-<figure class="ch-carte" aria-label="Carte de l’écosystème : le portail guide mène à chaque site, tous partagent le même socle">
-  <div class="ch-portail"><b>guide · portail</b><small>Découvrir le tir, trouver le bon site · favoris, compte, recherche</small></div>
-  <ul class="ch-sites">
-    <li style="--c:#B3261E"><b>pistol</b><small>Site modèle, pistolet</small></li>
-    <li style="--c:#00707A"><b>handi</b><small>Tir handisport</small></li>
-    <li style="--c:#6B3FA0"><b>prov</b><small>Matchs en Provence</small></li>
-    <li style="--c:#8C5300"><b>juge</b><small>Juges et arbitrage</small></li>
-    <li style="--c:#4F6B2A"><b>iau</b><small>Arbalète IAU</small></li>
-  </ul>
-  <div class="ch-socle">Socle commun : styles et composants, barre réseau, compte et favoris</div>
+<figure class="ch-carte" aria-label="Carte de l’écosystème : le portail guide mène aux 13 sites, tous partagent le même socle">
+  <div class="ch-portail"><b>guide · portail</b><small>Toutes les pages, recherche, compte, favoris</small></div>
+  <div class="ch-familles">
+    <div class="ch-fam"><b>Disciplines</b><ul>
+      <li style="--c:#E0601F">pistol · Pistolet</li><li style="--c:#12938A">rifle · Carabine</li><li style="--c:#1D3F8F">tar · TAR</li><li style="--c:#8A4B16">iau · Arbalète</li></ul></div>
+    <div class="ch-fam"><b>Progresser</b><ul>
+      <li style="--c:#7656D6">prep · Préparation</li><li style="--c:#0E7C86">sq · SQ Air</li><li style="--c:#44546A">thot · Thot</li></ul></div>
+    <div class="ch-fam"><b>Encadrer, organiser</b><ul>
+      <li style="--c:#E5473D">edt · École de tir</li><li style="--c:#3D8F2A">handi · Handi</li><li style="--c:#A61E4D">juge · Juge</li><li style="--c:#C4302B">club · Club</li></ul></div>
+    <div class="ch-fam"><b>Matchs et actualité</b><ul>
+      <li style="--c:#7A4FA8">prov · Provence</li><li style="--c:#8A5F00">actu · Actu</li></ul></div>
+  </div>
+  <div class="ch-socle">Socle commun : chartes, feuille de style, barre réseau, compte et favoris</div>
 </figure>
 
-<p>La pastille distingue chaque site ; ses couleurs définitives sont celles retenues dans la charte graphique. Chaque site renvoie aussi vers le portail et vers les autres sites via la barre réseau.</p>
-<div class="ch-table"><table><thead><tr><th scope="col">Site</th><th scope="col">Rôle</th><th scope="col">Profil principal</th></tr></thead><tbody><tr><td>guide</td><td>Portail : découverte, orientation, outils, compte et favoris</td><td>Débutant, licencié</td></tr><tr><td>pistol</td><td>Discipline pistolet ; gabarit de référence des autres sites</td><td>Licencié</td></tr><tr><td>handi</td><td>Tir handisport</td><td>Tireur handisport</td></tr><tr><td>prov</td><td>Calendrier des matchs en Provence</td><td>Licencié, organisateur</td></tr><tr><td>juge</td><td>Ressources pour juges et arbitres</td><td>Juge</td></tr><tr><td>iau</td><td>Arbalète IAU</td><td>Arbalétrier</td></tr></tbody></table></div>
+<p>Les sites sont regroupés en quatre familles d'usage ; la couleur de chacun est donnée dans la charte graphique. Chaque site renvoie aussi vers le portail et vers les autres sites via la barre réseau.</p>
+<div class="ch-table"><table><thead><tr><th scope="col">Site</th><th scope="col">Rôle</th><th scope="col">Profil principal</th></tr></thead><tbody><tr><td>guide</td><td>Portail : toutes les pages au même endroit, recherche commune, compte et favoris</td><td>Tous</td></tr><tr><td>pistol</td><td>Tir au pistolet ISSF : épreuves, outils, vidéothèque ; gabarit de référence des autres sites</td><td>Licencié</td></tr><tr><td>rifle</td><td>Tir à la carabine : positions, lâcher, réglages</td><td>Licencié</td></tr><tr><td>tar</td><td>Tir aux armes réglementaires : épreuves, sécurité, moniteur</td><td>Licencié</td></tr><tr><td>iau</td><td>Arbalète IAU : épreuves match et field, sécurité, règlements</td><td>Arbalétrier</td></tr><tr><td>prep</td><td>Préparation : technique, mental, physique, matériel, tactique</td><td>Licencié</td></tr><tr><td>sq</td><td>Cible électronique SQ Air : visuels, jeux, analyse</td><td>Licencié</td></tr><tr><td>thot</td><td>Site Thot</td><td>À préciser</td></tr><tr><td>edt</td><td>École de tir : jeunes tireurs, parents, encadrants</td><td>Jeune tireur et parents</td></tr><tr><td>handi</td><td>Le tir pour tous : accueillir et encadrer</td><td>Tireur handisport</td></tr><tr><td>juge</td><td>Juge-arbitre : rôle, formation, révision</td><td>Juge</td></tr><tr><td>club</td><td>Faire vivre son club : gestion, stand, législation</td><td>Dirigeant de club</td></tr><tr><td>prov</td><td>Matchs en Provence : calendrier, inscriptions, le jour du match</td><td>Licencié, organisateur</td></tr><tr><td>actu</td><td>Actualité du tir sportif : championnats, calendrier</td><td>Tous</td></tr></tbody></table></div>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="hierarchie-de-l-information">
 <h2>Hiérarchie de l'information</h2>
@@ -67,6 +74,7 @@
 <p><strong>Hiérarchie dans une page :</strong></p>
 <div class="ch-table"><table><thead><tr><th scope="col">Niveau</th><th scope="col">Élément</th><th scope="col">Règle</th></tr></thead><tbody><tr><td>1</td><td>Titre H1</td><td>Un seul par page ; il dit ce que le lecteur va trouver (« Calendrier des matchs en Provence 2027 »).</td></tr><tr><td>2</td><td>Chapeau</td><td>1 à 2 phrases qui donnent la réponse principale.</td></tr><tr><td>3</td><td>Intertitres H2 / H3</td><td>Jamais de saut de niveau (pas de H4 sous un H2).</td></tr><tr><td>4</td><td>Corps</td><td>Paragraphes de 3 phrases maximum, listes pour les éléments parallèles.</td></tr><tr><td>5</td><td>Encadrés</td><td>« À retenir », « Attention », « Bon à savoir » : 3 types, pas plus.</td></tr><tr><td>6</td><td>Pied de page de contenu</td><td>Date de mise à jour, pages liées.</td></tr></tbody></table></div>
 <p><strong>Règle de priorité sur l'accueil :</strong> ce qui est le plus demandé est en haut, ce qui est daté passe avant ce qui est permanent, ce qui est institutionnel va en bas.</p>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="charte-de-navigation">
 <h2>Charte de navigation</h2>
@@ -82,12 +90,22 @@
 <p><strong>Recherche</strong></p>
 <ul><li>Recherche commune à tous les sites depuis guide, avec filtre par site.</li><li>Résultats : titre, site d'origine (pastille), extrait.</li></ul>
 <p><strong>Pages d'erreur</strong> : la 404 propose la recherche, l'accueil du site et le portail.</p>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+</section>
+<section class="ch-sec" id="sommaires">
+<h2>Sommaires</h2>
+<p>Une page longue s'ouvre sur un sommaire ; une page courte n'en a pas. Le sommaire dit ce que contient la page et permet d'aller directement à la partie cherchée.</p>
+<div class="ch-table"><table><thead><tr><th scope="col">Règle</th><th scope="col">Application</th></tr></thead><tbody><tr><td>Quand</td><td>Dès 4 intertitres H2, ou plus de 3 écrans de défilement sur mobile. En dessous, pas de sommaire.</td></tr><tr><td>Où</td><td>Juste après le chapeau, avant le premier H2, sous le titre « Sommaire ».</td></tr><tr><td>Contenu</td><td>Les H2 seulement, dans l'ordre de la page, avec exactement le libellé de l'intertitre. Les H3 uniquement pour les pages de référence très longues (règlements), en sous-liste.</td></tr><tr><td>Forme</td><td>Liste numérotée cliquable dans un encadré discret ; 2 colonnes sur ordinateur au-delà de 8 entrées, 1 colonne sur mobile.</td></tr><tr><td>Ancres</td><td>Chaque H2 a un identifiant stable et lisible, en minuscules sans accents (#charte-graphique). Il ne change pas si l'on reformule le titre : liens partagés et favoris en dépendent.</td></tr><tr><td>Retour</td><td>Lien « ↑ Haut de page » en fin de page ; à chaque fin de section au-delà de 6 sections. L'arrivée sur une ancre laisse la place de l'en-tête fixe.</td></tr><tr><td>Accessibilité</td><td>Le sommaire est une zone de navigation nommée « Sommaire » ; la section en cours peut être mise en évidence au défilement, jamais par la couleur seule.</td></tr></tbody></table></div>
+<p><strong>Sommaires de site</strong> (pages « Toutes les pages », dossiers thématiques) : regroupés par rubrique, dans le même ordre que le menu, avec le nombre de pages de chaque rubrique.</p>
+<p><strong>[À valider]</strong> Sur mobile, au-delà de 6 entrées, sommaire replié par défaut (« Sommaire ▾ »).</p>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="charte-graphique">
 <h2>Charte graphique</h2>
 <p>Un socle neutre commun (fond, texte, gris, typographie) et <strong>une seule couleur d'accent par site</strong>, qui sert à l'en-tête, aux liens et aux boutons principaux. Le lecteur reconnaît le site à sa couleur, et la famille à tout le reste.</p>
-<p><strong>Proposition A — « Une couleur, un univers »</strong> (retenue) : couleurs franches, rattachées au sens de chaque site. Toutes passent le contraste AA (≥ 4,5:1) en texte sur fond blanc.</p>
-<div class="ch-table"><table><thead><tr><th scope="col">Site</th><th scope="col">Couleur d'accent</th><th scope="col">Hex</th><th scope="col">Idée</th></tr></thead><tbody><tr><td>guide (portail)</td><td>Bleu marine</td><td><span class="ch-sw" style="background:#1F3A5F" aria-hidden="true"></span>#1F3A5F</td><td>Neutre, institutionnel, fédère les autres</td></tr><tr><td>pistol</td><td>Rouge cible</td><td><span class="ch-sw" style="background:#B3261E" aria-hidden="true"></span>#B3261E</td><td>Le centre de la cible, l'énergie de la compétition</td></tr><tr><td>handi</td><td>Sarcelle</td><td><span class="ch-sw" style="background:#00707A" aria-hidden="true"></span>#00707A</td><td>Calme, lisible, distinct du rouge et du vert pour les daltoniens</td></tr><tr><td>prov</td><td>Lavande foncée</td><td><span class="ch-sw" style="background:#6B3FA0" aria-hidden="true"></span>#6B3FA0</td><td>La Provence</td></tr><tr><td>juge</td><td>Ambre foncé</td><td><span class="ch-sw" style="background:#8C5300" aria-hidden="true"></span>#8C5300</td><td>Le carton, l'autorité du juge</td></tr><tr><td>iau</td><td>Vert olive</td><td><span class="ch-sw" style="background:#4F6B2A" aria-hidden="true"></span>#4F6B2A</td><td>Le bois, la tradition de l'arbalète</td></tr></tbody></table></div>
+<p><strong>Proposition A — « Une couleur, un univers »</strong> (retenue) : chaque site garde la couleur qu'il utilise déjà, pour ne pas changer une identité connue des lecteurs. Les quatre couleurs trop claires pour du texte sur fond blanc reçoivent une variante foncée (contraste ≥ 4,5:1), réservée aux liens et aux textes ; la couleur d'identité reste pour les pastilles, bordures et pictogrammes.</p>
+<div class="ch-table"><table><thead><tr><th scope="col">Site</th><th scope="col">Couleur</th><th scope="col">Identité</th><th scope="col">Texte et liens</th></tr></thead><tbody><tr><td>guide</td><td>Encre</td><td><span class="ch-sw" style="background:#2B2F36" aria-hidden="true"></span>#2B2F36</td><td><span class="ch-sw" style="background:#2B2F36" aria-hidden="true"></span>#2B2F36</td></tr><tr><td>pistol</td><td>Orange</td><td><span class="ch-sw" style="background:#E0601F" aria-hidden="true"></span>#E0601F</td><td><span class="ch-sw" style="background:#C1531B" aria-hidden="true"></span>#C1531B</td></tr><tr><td>prep</td><td>Violet</td><td><span class="ch-sw" style="background:#7656D6" aria-hidden="true"></span>#7656D6</td><td><span class="ch-sw" style="background:#7656D6" aria-hidden="true"></span>#7656D6</td></tr><tr><td>rifle</td><td>Turquoise</td><td><span class="ch-sw" style="background:#12938A" aria-hidden="true"></span>#12938A</td><td><span class="ch-sw" style="background:#10837B" aria-hidden="true"></span>#10837B</td></tr><tr><td>edt</td><td>Rouge vif</td><td><span class="ch-sw" style="background:#E5473D" aria-hidden="true"></span>#E5473D</td><td><span class="ch-sw" style="background:#E02A1E" aria-hidden="true"></span>#E02A1E</td></tr><tr><td>sq</td><td>Sarcelle</td><td><span class="ch-sw" style="background:#0E7C86" aria-hidden="true"></span>#0E7C86</td><td><span class="ch-sw" style="background:#0E7C86" aria-hidden="true"></span>#0E7C86</td></tr><tr><td>tar</td><td>Bleu roi</td><td><span class="ch-sw" style="background:#1D3F8F" aria-hidden="true"></span>#1D3F8F</td><td><span class="ch-sw" style="background:#1D3F8F" aria-hidden="true"></span>#1D3F8F</td></tr><tr><td>handi</td><td>Vert</td><td><span class="ch-sw" style="background:#3D8F2A" aria-hidden="true"></span>#3D8F2A</td><td><span class="ch-sw" style="background:#398527" aria-hidden="true"></span>#398527</td></tr><tr><td>juge</td><td>Framboise</td><td><span class="ch-sw" style="background:#A61E4D" aria-hidden="true"></span>#A61E4D</td><td><span class="ch-sw" style="background:#A61E4D" aria-hidden="true"></span>#A61E4D</td></tr><tr><td>club</td><td>Rouge brique</td><td><span class="ch-sw" style="background:#C4302B" aria-hidden="true"></span>#C4302B</td><td><span class="ch-sw" style="background:#C4302B" aria-hidden="true"></span>#C4302B</td></tr><tr><td>iau</td><td>Brun bois</td><td><span class="ch-sw" style="background:#8A4B16" aria-hidden="true"></span>#8A4B16</td><td><span class="ch-sw" style="background:#8A4B16" aria-hidden="true"></span>#8A4B16</td></tr><tr><td>prov</td><td>Lavande</td><td><span class="ch-sw" style="background:#7A4FA8" aria-hidden="true"></span>#7A4FA8</td><td><span class="ch-sw" style="background:#7A4FA8" aria-hidden="true"></span>#7A4FA8</td></tr><tr><td>actu</td><td>Ocre</td><td><span class="ch-sw" style="background:#8A5F00" aria-hidden="true"></span>#8A5F00</td><td><span class="ch-sw" style="background:#8A5F00" aria-hidden="true"></span>#8A5F00</td></tr><tr><td>thot</td><td>Ardoise</td><td><span class="ch-sw" style="background:#44546A" aria-hidden="true"></span>#44546A</td><td><span class="ch-sw" style="background:#44546A" aria-hidden="true"></span>#44546A</td></tr></tbody></table></div>
+<p>Le guide utilise aujourd'hui l'orange de pistol ; il passe à l'encre, couleur neutre du portail qui fédère tous les sites. <strong>[À valider]</strong> Des couleurs proches (edt et club, sq et rifle) sont distinguées en plus par leur pictogramme et leur nom, jamais par la couleur seule.</p>
 <p>La proposition B (tous les sites en bleu marine, distingués par une simple pastille) n'est pas retenue.</p>
 <p><strong>Socle neutre commun</strong></p>
 <div class="ch-table"><table><thead><tr><th scope="col">Rôle</th><th scope="col">Hex</th></tr></thead><tbody><tr><td>Fond de page</td><td><span class="ch-sw" style="background:#FFFFFF" aria-hidden="true"></span>#FFFFFF</td></tr><tr><td>Fond secondaire (encadrés, pied de page)</td><td><span class="ch-sw" style="background:#F4F5F7" aria-hidden="true"></span>#F4F5F7</td></tr><tr><td>Texte principal</td><td><span class="ch-sw" style="background:#1A1A1A" aria-hidden="true"></span>#1A1A1A</td></tr><tr><td>Texte secondaire</td><td><span class="ch-sw" style="background:#555B66" aria-hidden="true"></span>#555B66</td></tr><tr><td>Bordures</td><td><span class="ch-sw" style="background:#D0D4DA" aria-hidden="true"></span>#D0D4DA</td></tr><tr><td>Succès / Attention / Erreur</td><td><span class="ch-sw" style="background:#1E7B34" aria-hidden="true"></span>#1E7B34 / <span class="ch-sw" style="background:#8C5300" aria-hidden="true"></span>#8C5300 / <span class="ch-sw" style="background:#B3261E" aria-hidden="true"></span>#B3261E</td></tr></tbody></table></div>
@@ -100,6 +118,7 @@
 <ul><li>Un seul jeu d'icônes au trait (par exemple Lucide ou Tabler, libres), taille 24 px, toujours accompagnées d'un texte.</li><li>Photos : pratiquants réels en action, cadrage serré sur le geste ; une image informative a un texte alternatif qui la décrit, une image purement décorative a un alt vide (<code>alt=""</code>).</li><li>Pas d'arme pointée vers le lecteur, pas d'imagerie militaire : on montre un sport.</li></ul>
 <p><strong>Grille et espacements</strong></p>
 <ul><li>Largeur de contenu 720 px pour le texte, 1120 px pour les pages larges (calendrier, tableaux).</li><li>Espacements sur une échelle de 8 px (8, 16, 24, 32, 48, 64).</li><li>Coins arrondis 8 px pour les cartes et boutons.</li></ul>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="charte-ergonomique-et-ihm">
 <h2>Charte ergonomique et IHM</h2>
@@ -112,6 +131,7 @@
 <p><strong>Formulaires</strong></p>
 <ul><li>Le moins de champs possible ; champs obligatoires signalés par le mot « obligatoire », pas seulement par un astérisque.</li><li>Le bon clavier mobile (type email, tel, date).</li><li>Message d'erreur qui dit quoi corriger (« L'adresse doit contenir un @ »), et message de confirmation après envoi.</li></ul>
 <p><strong>Retours au lecteur</strong> : toute action reçoit une réponse visible en moins d'une seconde (message, changement d'état, indicateur de chargement).</p>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="accessibilite">
 <h2>Accessibilité</h2>
@@ -121,6 +141,7 @@
 <p><strong>Propositions pour aller plus loin</strong> <strong>[À valider]</strong></p>
 <ul><li>Un bouton « Confort de lecture » : taille du texte, espacement, contraste renforcé, mémorisé dans le navigateur.</li><li>Une version « Facile à lire et à comprendre » (FALC) des pages de découverte du site handi.</li><li>Des tests réguliers avec un lecteur d'écran (NVDA sur PC, VoiceOver sur iPhone) et si possible avec des tireurs handisport.</li></ul>
 <p><strong>Obligation</strong> : une page « Accessibilité » sur chaque site, qui indique le niveau de conformité et un moyen de signaler un problème.</p>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="charte-editoriale">
 <h2>Charte éditoriale</h2>
@@ -134,6 +155,7 @@
 <p><strong>Sécurité</strong></p>
 <ul><li>Toute page qui touche au maniement d'une arme rappelle les règles de sécurité dans un encadré « Attention ».</li><li>Aucune information sur la modification d'armes hors du cadre réglementaire.</li></ul>
 <p><strong>Fraîcheur</strong> : chaque page affiche sa date de mise à jour ; une page de calendrier ou de règlement non revue depuis 12 mois est vérifiée ou retirée.</p>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
 <section class="ch-sec" id="charte-technique-et-gouvernance">
 <h2>Charte technique et gouvernance</h2>
@@ -141,16 +163,16 @@
 <p><strong>Socle technique</strong></p>
 <ul><li>Sites statiques légers, publiés depuis la branche main, un sous-domaine par site (xxx.montirsportif.com).</li><li>Un fichier de style commun (variables de couleurs, typographie, composants) hébergé une seule fois et appelé par tous les sites ; chaque site ne définit que sa couleur d'accent.</li><li>Le site pistol reste le gabarit de référence pour créer un nouveau site.</li><li>Compte et favoris : un seul service partagé (Supabase), commun à tous les sites.</li><li>Pas de traceur publicitaire ; mesure d'audience respectueuse de la vie privée, sans bandeau cookies si possible.</li></ul>
 <p><strong>Check-list avant mise en ligne d'une page</strong></p>
-<ul class="ch-check"><li>La page répond à un besoin d'un profil lecteur identifié.</li><li>Un seul H1, intertitres sans saut de niveau.</li><li>Composants de la bibliothèque commune uniquement.</li><li>Contrastes, navigation clavier et textes alternatifs vérifiés.</li><li>Affichage vérifié sur mobile.</li><li>Date de mise à jour renseignée.</li><li>Aucune source citée (auteurs, supports de formation, « d'après… »).</li><li>Liens testés.</li></ul>
+<ul class="ch-check"><li>La page respecte la page Chartes de référence.</li><li>La page répond à un besoin d'un profil lecteur identifié.</li><li>Un seul H1, intertitres sans saut de niveau.</li><li>Sommaire présent et conforme si la page est longue.</li><li>Composants de la bibliothèque commune uniquement.</li><li>Contrastes, navigation clavier et textes alternatifs vérifiés.</li><li>Affichage vérifié sur mobile.</li><li>Date de mise à jour renseignée.</li><li>Aucune source citée (auteurs, supports de formation, « d'après… »).</li><li>Liens testés.</li></ul>
 <p><strong>Gouvernance</strong></p>
-<ul><li>Ces chartes sont la référence : toute exception est notée ici avec sa raison.</li><li>Revue des chartes une fois par an, ou à la création d'un nouveau site.</li></ul>
+<ul><li>La page <a href="https://guide.montirsportif.com/chartes.html">Chartes</a> du guide est la référence : toute nouvelle création et toute modification l'appliquent, sur tous les sites.</li><li>Toute exception y est notée avec sa raison.</li><li>Ce document et la page restent identiques : une décision prise ici est reportée sur la page.</li><li>Revue des chartes une fois par an, ou à la création d'un nouveau site.</li></ul>
 <p><strong>Décisions </strong><strong>prises</strong></p>
-<ul><li>Palette : proposition A, une couleur d'accent par site.</li><li>Police : Luciole.</li><li>Recherche commune à tous les sites, depuis guide.</li><li>Aucune source citée, sur tous les sites.</li><li>Feuille de style commune hébergée une seule fois.</li></ul>
+<ul><li>Palette : proposition A, une couleur d'accent par site, celle que chaque site utilise déjà.</li><li>Police : Luciole.</li><li>Recherche commune à tous les sites, depuis guide.</li><li>Aucune source citée, sur tous les sites.</li><li>Feuille de style commune hébergée une seule fois.</li><li>La page Chartes du guide est la référence pour toute création ou modification.</li></ul>
 <p><strong>Décisions restantes</strong></p>
 <ul class="ch-check"><li>Barre d'onglets en bas d'écran sur mobile pour juge et pistol.</li><li>Mode sombre.</li><li>Vouvoiement partout ou tutoiement sur guide.</li></ul>
+<p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </section>
   </div>
-  <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </main>
 <footer class="pied">
   <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
