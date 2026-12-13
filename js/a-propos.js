@@ -105,7 +105,7 @@
       sec(t, 5, '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div>');
     $('#ap-corps').innerHTML = h;
     if (window.mtsActivite) window.mtsActivite();
-    else if (!document.getElementById('mts-act-js')) { var sc = document.createElement('script'); sc.id = 'mts-act-js'; sc.src = 'https://prep.montirsportif.com/js/activite.js?v=7'; document.head.appendChild(sc); }
+    else if (!document.getElementById('mts-act-js')) { var sc = document.createElement('script'); sc.id = 'mts-act-js'; sc.src = 'https://prep.montirsportif.com/js/activite.js?v=8'; document.head.appendChild(sc); }
   }
   $('#langues').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-l]'); if (!a) return; e.preventDefault();
