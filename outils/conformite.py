@@ -167,7 +167,8 @@ def main():
         with open(f, 'rb') as h:
             route.fulfill(status=200, body=h.read(), content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream')
 
-    resultat = {'date': datetime.date.today().isoformat(), 'reference': 'https://guide.montirsportif.com/chartes.html',
+    resultat = {'date': datetime.date.today().isoformat(),
+                'genere': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'reference': 'https://guide.montirsportif.com/chartes.html',
                 'regles': [{'id': i, 'famille': fa, 'libelle': l, 'portee': po} for i, fa, l, po in REGLES], 'sites': []}
     with sync_playwright() as pw:
         nav = pw.chromium.launch()
@@ -277,7 +278,7 @@ def main():
     try:  # résultats inchangés : on garde l'ancienne date, pour ne pas enregistrer une modification chaque nuit
         with open(sortie, encoding='utf-8') as f:
             ancien = json.load(f)
-        if {k: v for k, v in ancien.items() if k != 'date'} == {k: v for k, v in resultat.items() if k != 'date'}:
+        if {k: v for k, v in ancien.items() if k not in ('date', 'genere')} == {k: v for k, v in resultat.items() if k not in ('date', 'genere')}:
             resultat['date'] = ancien['date']
     except (OSError, ValueError, KeyError):
         pass

@@ -51,4 +51,13 @@ Les anciens « Mes pages » de chaque site sont repris automatiquement la premi�
 les règles mesurables de la page [Chartes](https://guide.montirsportif.com/chartes.html) : hiérarchie des titres,
 sommaires, navigation, accessibilité (axe-core, WCAG A/AA), mobile, éditorial (sources, vouvoiement, date),
 charte graphique. Résultat : `data/conformite.json` (score par site et par règle, liste des défauts), relancé
-chaque nuit par `.github/workflows/guide.yml`. Les pages traduites et les pages de redirection ne sont pas contrôlées.
+chaque nuit et à la demande par `.github/workflows/conformite.yml`, affiché par `chartes-conformite.html`. Les pages traduites et les pages de redirection ne sont pas contrôlées.
+
+## Performance (Lighthouse)
+
+`outils/lighthouse.py` mesure les pages d'accueil des 14 sites en ligne avec Lighthouse (mobile, 3 passages,
+mesure médiane) : performance, accessibilité, bonnes pratiques, référencement. Résultat : `data/lighthouse.json`,
+relancé chaque nuit et à la demande par `.github/workflows/lighthouse.yml`, affiché par `chartes-performance.html`.
+
+Les boutons « Relancer » des pages `chartes-conformite.html` et `chartes-performance.html` ouvrent la tâche
+GitHub correspondante : « Run workflow » la lance (compte GitHub membre de MonTirSportif nécessaire).

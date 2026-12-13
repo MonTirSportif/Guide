@@ -1,0 +1,28 @@
+name: Performance Lighthouse (chaque nuit et à la demande)
+on:
+  schedule:
+    - cron: "23 4 * * *"   # 4 h 23 UTC, soit 5 h 23 à Paris en hiver
+  workflow_dispatch: {}    # bouton « Relancer » de la page chartes-performance.html
+permissions:
+  contents: write
+concurrency: lighthouse
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm install -g lighthouse
+      - run: python outils/lighthouse.py
+      - name: Enregistrer les mesures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/lighthouse.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Performance : mesures Lighthouse du $(date +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1

@@ -22,13 +22,6 @@ jobs:
           python-version: "3.12"
       - run: python outils/construire.py "$RUNNER_TEMP/sites"
       - run: python outils/langues.py   # pages /en/ /de/ /es/ /it/ /pt/ et sitemap.xml
-      - name: Contrôle de conformité aux chartes (data/conformite.json)
-        continue-on-error: true   # un souci du contrôle ne bloque pas la mise à jour du guide
-        run: |
-          pip install -q playwright
-          python -m playwright install --with-deps chromium
-          npm install -q --prefix "$RUNNER_TEMP/axe" axe-core@4
-          python outils/conformite.py "$RUNNER_TEMP/sites" "$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js"
       - name: Enregistrer si la liste a changé
         run: |
           git config user.name "github-actions[bot]"

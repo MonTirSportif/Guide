@@ -1,0 +1,38 @@
+name: Conformité aux chartes (chaque nuit et à la demande)
+on:
+  schedule:
+    - cron: "11 4 * * *"   # 4 h 11 UTC, après la mise à jour du guide
+  workflow_dispatch: {}    # bouton « Relancer » de la page chartes-conformite.html
+permissions:
+  contents: write
+concurrency: conformite
+jobs:
+  conformite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Récupérer les sites (lecture seule, dépôts publics)
+        run: |
+          mkdir -p "$RUNNER_TEMP/sites"
+          for s in pistol prep rifle edt sq tar THOT handi juge club iau prov actu; do
+            git clone -q --depth 1 "https://github.com/MonTirSportif/$s" "$RUNNER_TEMP/sites/$(echo $s | tr A-Z a-z)" || echo "::warning::$s non récupéré"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contrôle (outils/conformite.py)
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          npm install -q --prefix "$RUNNER_TEMP/axe" axe-core@4
+          python outils/conformite.py "$RUNNER_TEMP/sites" "$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js"
+      - name: Enregistrer les résultats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/conformite.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Conformité aux chartes : résultats du $(date +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1
