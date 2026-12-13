@@ -44,3 +44,11 @@ renommer, supprimer, ajouter par adresse, exporter/importer, tout supprimer).
 dans l'en-tête. La liste est gardée dans le stockage du guide, lu par `fav-pont.html` (cadre invisible,
 `js/fav-pont.js`) : c'est la même liste sur tous les sites, dans le guide et dans Mon espace.
 Les anciens « Mes pages » de chaque site sont repris automatiquement la première fois.
+
+## Contrôle de conformité aux chartes
+
+`outils/conformite.py` ouvre chaque page des 14 sites dans un vrai navigateur (écran mobile 320 px) et vérifie
+les règles mesurables de la page [Chartes](https://guide.montirsportif.com/chartes.html) : hiérarchie des titres,
+sommaires, navigation, accessibilité (axe-core, WCAG A/AA), mobile, éditorial (sources, vouvoiement, date),
+charte graphique. Résultat : `data/conformite.json` (score par site et par règle, liste des défauts), relancé
+chaque nuit par `.github/workflows/guide.yml`. Les pages traduites et les pages de redirection ne sont pas contrôlées.
