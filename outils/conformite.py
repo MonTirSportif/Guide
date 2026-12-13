@@ -125,6 +125,20 @@ def pages_du_site(dossier):
     return sorted(out)
 
 
+COMMUNE = 'https://pistol.montirsportif.com/css/mts-commun.css'  # feuille de style commune, hébergée une seule fois
+
+
+def branchement(dossier, pages, sid):
+    """Pages qui chargent la feuille commune et se déclarent sur <html data-mts-site>."""
+    lien = decl = 0
+    for page in pages:
+        with open(os.path.join(dossier, page), encoding='utf-8', errors='ignore') as h:
+            s = h.read()
+        lien += COMMUNE in s
+        decl += bool(re.search(r'<html\b[^>]*data-mts-site="%s"' % sid, s))
+    return lien, decl
+
+
 def css_du_site(dossier):
     t = ''
     for base, dirs, fichiers in os.walk(dossier):
@@ -181,6 +195,13 @@ def main():
                 continue
             pages = pages_du_site(dossier)
             css = css_du_site(dossier).lower()
+            lien, decl = branchement(dossier, pages, sid)
+            commune = bool(pages) and lien == len(pages)
+            if commune:  # les règles de la feuille commune comptent pour le site qui la charge
+                fc = os.path.join(dossiers['pistol'], 'css', 'mts-commun.css')
+                if os.path.isfile(fc):
+                    with open(fc, encoding='utf-8') as h:
+                        css += '\n' + h.read().lower()
             site = {'id': sid, 'nom': nom, 'couleur': couleur, 'pages': len(pages), 'regles': {}, 'defauts': []}
             compte = {r[0]: [0, 0] for r in REGLES if r[3] == 'page'}  # [conformes, concernées]
             decl_vue = False
@@ -253,16 +274,16 @@ def main():
             for r, (ok, n) in compte.items():
                 site['regles'][r] = {'conformes': ok, 'concernees': n, 'score': round(100 * ok / n) if n else None}
             site_ok = {
-                'accent': couleur.lower() in css,
+                'accent': couleur.lower() in css and decl == len(pages),
                 'luciole': 'luciole' in css,
-                'commune': 'chartes-commun' in css or 'mts-commun.css' in css,
+                'commune': commune,
                 'sombre': 'prefers-color-scheme: dark' in css or 'prefers-color-scheme:dark' in css,
                 'mouvement': 'prefers-reduced-motion' in css,
                 'focus': ':focus-visible' in css or ':focus{' in css or ':focus {' in css,
                 'decl': decl_vue,
             }
             details = {'accent': 'La couleur %s n’apparaît pas dans les styles' % couleur, 'luciole': 'Police Luciole absente',
-                       'commune': 'La feuille de style commune n’existe pas encore', 'sombre': 'Aucun style pour le mode sombre',
+                       'commune': 'La feuille de style commune n’est pas chargée par toutes les pages (%d sur %d)' % (lien, len(pages)), 'sombre': 'Aucun style pour le mode sombre',
                        'mouvement': 'Aucun style « prefers-reduced-motion »', 'focus': 'Aucun style de focus clavier',
                        'decl': 'Pas de lien « Accessibilité » dans le pied de page'}
             for r, ok in site_ok.items():

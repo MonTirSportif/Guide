@@ -132,7 +132,7 @@ def main():
         for lang in LANGS[1:]:
             t = textes(page, lang, fr, dos)
             s = poser_bloc(fr, page, lang)
-            s = s.replace('<html lang="fr">', '<html lang="%s">' % lang, 1)
+            s = s.replace('<html lang="fr"', '<html lang="%s"' % lang, 1)
             if t:
                 titre, desc = t
                 s = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(titre, quote=False) + '</title>', s, count=1)
