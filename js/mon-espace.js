@@ -247,6 +247,9 @@
   /* ---------- compte MonTirSportif (Supabase) ---------- */
   var sb = null, user = null, synchro = false, attente = 0, etatSync = '';
   function rendreCompte(info) {
+    /* pour « Mes séries » (js/mes-series.js) : le compte connecté ou non */
+    window.MTS_COMPTE = sb && user ? { sb: sb, user: user } : null;
+    try { window.dispatchEvent(new CustomEvent('mts-compte', { detail: window.MTS_COMPTE })); } catch (e) {}
     var box = $('#me-compte'), h = '<div class="kicker">' + esc(t.j_k) + '</div><h2>' + esc(t.j_t) + '</h2>';
     if (!sb) {
       h += '<p class="sous">' + esc(t.j_p) + '</p><p class="me-msg">' + esc(t.horsligne) + '</p>';
