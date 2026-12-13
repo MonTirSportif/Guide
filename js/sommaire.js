@@ -9,6 +9,8 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function cible(h) { var s = h.closest('section'); return (s && s.id) || h.id || ''; }
   var dernier = '';
+  /* pages de langue (/en/…) : elles ont <base href="/">, un lien « #ancre » seul repartirait vers la page française */
+  var ici = document.querySelector('base[href]') ? location.pathname : '';
   function dessiner() {
     var l = (document.documentElement.lang || 'fr').slice(0, 2), titre = T[l] || T.fr;
     var hs = Array.prototype.filter.call(document.querySelectorAll('main h2'), function (h) {
@@ -18,10 +20,14 @@
     var items = hs.map(function (h) { var c = h.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('small'), function (x) { x.remove(); }); return [cible(h), c.textContent.replace(/\s+/g, ' ').trim()]; });
     var cle = titre + '|' + JSON.stringify(items);
     if (cle === dernier) return; dernier = cle;
+    /* sommaire déjà écrit dans la page (accueil, outils/accueil.js) : on n'y touche pas s'il est le même */
+    var k = String(cle.length) + '-' + cle.split('').reduce(function (x, c) { return ((x << 5) + x + c.charCodeAt(0)) | 0; }, 5381);
+    if (nav.getAttribute('data-k') === k && !nav.hidden === (items.length >= 4)) return;
+    nav.setAttribute('data-k', k);
     nav.hidden = items.length < 4;
     nav.setAttribute('aria-label', titre);
     nav.classList.toggle('p-somm-1', items.length <= 8);
-    nav.innerHTML = '<p class="somm-t">' + esc(titre) + '</p><ol>' + items.map(function (x) { return '<li><a href="#' + esc(x[0]) + '">' + esc(x[1]) + '</a></li>'; }).join('') + '</ol>';
+    nav.innerHTML = '<p class="somm-t">' + esc(titre) + '</p><ol>' + items.map(function (x) { return '<li><a href="' + esc(ici) + '#' + esc(x[0]) + '">' + esc(x[1]) + '</a></li>'; }).join('') + '</ol>';
   }
   var attente = 0;
   function bientot() { clearTimeout(attente); attente = setTimeout(dessiner, 80); }

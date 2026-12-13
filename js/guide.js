@@ -135,6 +135,10 @@
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'`-]/g, ' '); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  /* Les listes de l'accueil sont déjà écrites dans la page par la mise à jour de chaque nuit (outils/accueil.js).
+     poser() ne les réécrit que si leur contenu a changé : la page ne bouge pas à l'ouverture. */
+  function empreinte(h) { var x = 5381; for (var i = 0; i < h.length; i++) x = ((x << 5) + x + h.charCodeAt(i)) | 0; return (x >>> 0).toString(36); }
+  function poser(el, h) { if (!el) return; var k = empreinte(h); if (el.getAttribute('data-h') === k) return; el.innerHTML = h; el.setAttribute('data-h', k); }
 
   function choisirLangue() {
     if (LANGS.indexOf(window.MTS_GL) >= 0) return window.MTS_GL;  /* la langue de l’adresse (/en/, /de/…) */
@@ -186,7 +190,7 @@
         pages.map(function (p) { return '<li><a href="' + esc(p.u) + '"><span class="pg-s" style="--c:' + couleur(p.s) + '">' + esc(nomSite(p.s)) + '</span>' + esc(p.t) + badgeFr(p) + '</a></li>'; }).join('') +
         '</ol></details>';
     });
-    $('#parcours-liste').innerHTML = h;
+    poser($('#parcours-liste'), h);
   }
 
   function rendreSites() {
@@ -196,7 +200,7 @@
       if (!n[s[0]]) return;
       h += '<button type="button" class="st' + (siteActif === s[0] ? ' on' : '') + '" data-site="' + s[0] + '" style="--c:' + s[1] + '">' + (window.MTS_V ? MTS_V.p(s[0], 'pic st-pic') : '') + '<b>' + esc(s[2][li]) + '</b><small>' + esc(s[3][li]) + '</small><i>' + n[s[0]] + ' ' + esc(n[s[0]] > 1 ? t.pages : t.page) + '</i></button>';
     });
-    $('#sites-liste').innerHTML = h;
+    poser($('#sites-liste'), h);
   }
 
   function chercher() {
@@ -233,9 +237,9 @@
   function textes() {
     document.documentElement.lang = lang;
     document.title = t.titre + ' – MonTirSportif';
-    $('#logo').src = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp';
+    var lg = $('#logo'), ls = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp'; if (lg.getAttribute('src') !== ls) lg.src = ls;
     [['#t-dossiers', 'dossiers'], ['#t-dossiers-sous', 'dossiersSous'], ['#h-titre', 'titre'], ['#h-accroche', 'accroche'], ['#t-parcours', 'parcours'], ['#t-parcours-sous', 'parcoursSous'], ['#t-sites', 'sites'], ['#t-sites-sous', 'sitesSous']]
-      .forEach(function (x) { $(x[0]).textContent = t[x[1]]; });
+      .forEach(function (x) { var e = $(x[0]); if (e.textContent !== t[x[1]]) e.textContent = t[x[1]]; });  /* déjà juste si la page est pré-remplie : ne pas redessiner */
     var lt = $('#lien-themes'); if (lt) { lt.textContent = { fr: 'Toutes les pages, par thème', en: 'All pages, by theme', de: 'Alle Seiten, nach Thema', es: 'Todas las páginas, por tema', it: 'Tutte le pagine, per tema', pt: 'Todas as páginas, por tema' }[lang] + ' →'; lt.href = 'toutes-les-pages.html?lang=' + lang; }
     inp.placeholder = t.chercher; inp.setAttribute('aria-label', t.chercher);
     $('#effacer').textContent = t.effacer;
@@ -257,28 +261,28 @@
   function rendreChiffres() {
     var c = CH[lang], ns = {}; data.forEach(function (p) { ns[p.s] = 1; });
     var z = $('#chiffres'); if (!z) return;
-    z.innerHTML = [[Object.keys(ns).length, c[0]], [data.length, c[1]], [6, c[2]], [nbDossiers || 4, c[3]]].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+    poser(z, [[Object.keys(ns).length, c[0]], [data.length, c[1]], [6, c[2]], [nbDossiers || 4, c[3]]].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>'; }).join(''));
   }
   function rendreNouveautes() {
     var c = CH[lang]; $('#t-nouv').textContent = c[4]; $('#t-nouv-sous').textContent = c[5];
     fetch('data/nouveautes-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
-      $('#nouv-liste').innerHTML = (d.items || []).slice(0, 3).map(function (x) {
+      poser($('#nouv-liste'), (d.items || []).slice(0, 3).map(function (x) {
         var j = x.j ? new Date(x.j + 'T12:00:00').toLocaleDateString(LOC[lang], { day: 'numeric', month: 'short' }) : '';
         return '<a class="nv" href="' + esc(x.u) + '" style="--c:' + couleur(x.s) + '"><span class="nv-h"><span class="pg-s" style="--c:' + couleur(x.s) + '">' + esc(nomSite(x.s)) + '</span><time>' + esc(j) + '</time></span><b>' + esc(x.t) + '</b>' + badgeFr(x) + '<small>' + esc(x.d) + '</small></a>';
-      }).join('');
+      }).join(''));
       $('#nouveautes').hidden = !(d.items || []).length;
     }).catch(function () { $('#nouveautes').hidden = true; });
   }
 
   function demarrer() {
     textes(); rendreNouveautes();
-    etat.textContent = t.chargement;
+    if (!etat.textContent.trim()) etat.textContent = t.chargement;  /* déjà la date de mise à jour si la page est pré-remplie */
     fetch('data/dossiers-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       nbDossiers = (d.dossiers || []).length; if (data.length) rendreChiffres();
-      $('#dossiers-liste').innerHTML = (d.dossiers || []).map(function (x) {
+      poser($('#dossiers-liste'), (d.dossiers || []).map(function (x) {
         var n = x.groupes.reduce(function (a, g) { return a + g.liens.length; }, 0);
         return '<a class="st dos" href="' + esc(x.id) + '.html?lang=' + lang + '" style="text-decoration:none">' + (window.MTS_V ? MTS_V.p(x.id, 'pic dos-pic') : '') + '<b>' + esc(x.titre) + '</b><small>' + esc(x.intro) + '</small><i>' + n + ' ' + esc(t.liens) + '</i></a>';
-      }).join('');
+      }).join(''));
     }).catch(function () {});
     var attentes = [charger(lang)]; if (lang !== 'fr') attentes.push(charger('fr'));
     Promise.all(attentes).then(function (r) {
@@ -288,7 +292,7 @@
       var s = new URLSearchParams(location.search).get('site'); if (s && data.some(function (p) { return p.s === s; })) siteActif = s;
       var q = new URLSearchParams(location.search).get('q'); if (q) inp.value = q;
       etat.textContent = t.maj + ' ' + new Date(maj + 'T12:00:00').toLocaleDateString(LOC[lang], { day: 'numeric', month: 'long', year: 'numeric' });
-      rendreParcours(); rendreSites(); chercher(); rendreChiffres();
+      rendreParcours(); rendreSites(); chercher(); if (nbDossiers) rendreChiffres();  /* sinon : dès que les dossiers sont chargés */
     }).catch(function () { etat.textContent = t.erreur; });
   }
 

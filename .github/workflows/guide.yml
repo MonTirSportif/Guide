@@ -21,7 +21,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python outils/construire.py "$RUNNER_TEMP/sites"
-      - run: python outils/langues.py   # pages /en/ /de/ /es/ /it/ /pt/ et sitemap.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-save --prefix "$RUNNER_TEMP/js" jsdom@24
+      - run: python outils/langues.py   # pages /en/ /de/ /es/ /it/ /pt/ et sitemap.xml, puis l'accueil écrit d'avance (outils/accueil.js)
+        env:
+          NODE_PATH: ${{ runner.temp }}/js/node_modules
       - name: Enregistrer si la liste a changé
         run: |
           git config user.name "github-actions[bot]"

@@ -161,5 +161,16 @@ def main():
     print(len(plan), 'pages ×', len(LANGS), 'langues')
 
 
+def accueil():
+    """Réécrit les listes des pages d'accueil dans chaque langue (outils/accueil.js), sinon les copies
+    garderaient celles de la page française jusqu'à la prochaine mise à jour de nuit."""
+    import subprocess
+    try:
+        subprocess.run(['node', os.path.join(RACINE, 'outils', 'accueil.js')], check=True, cwd=RACINE)
+    except Exception as e:  # node ou jsdom absents : la mise à jour de nuit s'en chargera
+        print('accueil non réécrit :', e)
+
+
 if __name__ == '__main__':
     main()
+    accueil()
