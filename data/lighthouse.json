@@ -1,6 +1,6 @@
 {
 "date": "2026-12-13",
-"genere": "2026-12-13T19:11:23Z",
+"genere": "2026-12-13T20:41:11Z",
 "appareil": "mobile (Moto G Power simulé, réseau 4G lent)",
 "passages": 3,
 "sites": [
@@ -9,150 +9,47 @@
 "nom": "Le guide",
 "url": "https://guide.montirsportif.com/",
 "notes": {
-"performance": 98,
-"accessibility": 96,
+"performance": 100,
+"accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1563,
-"lcp": 1563,
-"tbt": 125,
-"cls": 0.006,
-"si": 1563,
-"poids": 524
+"fcp": 1513,
+"lcp": 1513,
+"tbt": 51,
+"cls": 0.002,
+"si": 1513,
+"poids": 526
 },
 "pistes": [],
-"echecs": [
-{
-"id": "color-contrast",
-"categorie": "accessibility",
-"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
-}
-]
+"echecs": []
 },
 {
 "id": "pistol",
 "nom": "Pistolet",
 "url": "https://pistol.montirsportif.com/",
 "notes": {
-"performance": 95,
-"accessibility": 96,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 1015,
-"lcp": 1182,
-"tbt": 270,
-"cls": 0.004,
-"si": 1611,
-"poids": 827
-},
-"pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-},
-{
-"id": "color-contrast",
-"categorie": "accessibility",
-"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
-}
-]
-},
-{
-"id": "prep",
-"nom": "Préparation",
-"url": "https://prep.montirsportif.com/",
-"notes": {
-"performance": 94,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1633,
-"lcp": 1633,
-"tbt": 232,
-"cls": 0,
-"si": 3522,
-"poids": 826
+"fcp": 951,
+"lcp": 1283,
+"tbt": 102,
+"cls": 0.004,
+"si": 1553,
+"poids": 830
 },
 "pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
+"echecs": []
 },
 {
-"id": "speed-index",
-"categorie": "performance",
-"titre": "Speed Index"
-}
-]
-},
-{
-"id": "rifle",
-"nom": "Carabine",
-"url": "https://rifle.montirsportif.com/",
-"notes": {
-"performance": 97,
-"accessibility": 96,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 1542,
-"lcp": 1866,
-"tbt": 162,
-"cls": 0.001,
-"si": 1542,
-"poids": 809
-},
-"pistes": [],
-"echecs": [
-{
-"id": "color-contrast",
-"categorie": "accessibility",
-"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
-}
-]
-},
-{
-"id": "edt",
-"nom": "École de tir",
-"url": "https://edt.montirsportif.com/",
-"notes": {
-"performance": 96,
-"accessibility": 96,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 1713,
-"lcp": 1713,
-"tbt": 170,
-"cls": 0.073,
-"si": 1713,
-"poids": 821
-},
-"pistes": [],
-"echecs": [
-{
-"id": "color-contrast",
-"categorie": "accessibility",
-"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
-}
-]
-},
-{
-"id": "sq",
-"nom": "SQ Air",
-"url": "https://sq.montirsportif.com/",
+"id": "prep",
+"nom": "Préparation",
+"url": "https://prep.montirsportif.com/",
 "notes": {
 "performance": 98,
 "accessibility": 100,
@@ -160,12 +57,75 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1590,
-"lcp": 1590,
-"tbt": 148,
-"cls": 0.02,
-"si": 1744,
-"poids": 804
+"fcp": 1735,
+"lcp": 1735,
+"tbt": 67,
+"cls": 0.004,
+"si": 2184,
+"poids": 829
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "rifle",
+"nom": "Carabine",
+"url": "https://rifle.montirsportif.com/",
+"notes": {
+"performance": 99,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1522,
+"lcp": 1522,
+"tbt": 92,
+"cls": 0.001,
+"si": 1522,
+"poids": 813
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "edt",
+"nom": "École de tir",
+"url": "https://edt.montirsportif.com/",
+"notes": {
+"performance": 97,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1671,
+"lcp": 1671,
+"tbt": 101,
+"cls": 0.075,
+"si": 1671,
+"poids": 824
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "sq",
+"nom": "SQ Air",
+"url": "https://sq.montirsportif.com/",
+"notes": {
+"performance": 100,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1515,
+"lcp": 1515,
+"tbt": 62,
+"cls": 0.008,
+"si": 1515,
+"poids": 807
 },
 "pistes": [],
 "echecs": []
@@ -175,72 +135,60 @@
 "nom": "TAR",
 "url": "https://tar.montirsportif.com/",
 "notes": {
-"performance": 97,
-"accessibility": 96,
+"performance": 100,
+"accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1538,
-"lcp": 1538,
-"tbt": 166,
-"cls": 0.0,
-"si": 1759,
-"poids": 795
+"fcp": 1515,
+"lcp": 1515,
+"tbt": 58,
+"cls": 0.009,
+"si": 1515,
+"poids": 798
 },
 "pistes": [],
-"echecs": [
-{
-"id": "color-contrast",
-"categorie": "accessibility",
-"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
-}
-]
+"echecs": []
 },
 {
 "id": "handi",
 "nom": "Handi",
 "url": "https://handi.montirsportif.com/",
 "notes": {
-"performance": 97,
-"accessibility": 96,
+"performance": 99,
+"accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1544,
-"lcp": 1544,
-"tbt": 182,
+"fcp": 1694,
+"lcp": 1694,
+"tbt": 80,
 "cls": 0.001,
-"si": 1544,
-"poids": 809
+"si": 1694,
+"poids": 812
 },
 "pistes": [],
-"echecs": [
-{
-"id": "color-contrast",
-"categorie": "accessibility",
-"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
-}
-]
+"echecs": []
 },
 {
 "id": "juge",
 "nom": "Juge",
 "url": "https://juge.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 100,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1531,
-"lcp": 1531,
-"tbt": 142,
+"fcp": 1518,
+"lcp": 1518,
+"tbt": 52,
 "cls": 0.001,
-"si": 1531,
-"poids": 790
+"si": 1518,
+"poids": 792
 },
 "pistes": [],
 "echecs": []
@@ -250,27 +198,21 @@
 "nom": "Club",
 "url": "https://club.montirsportif.com/",
 "notes": {
-"performance": 96,
-"accessibility": 96,
+"performance": 97,
+"accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1537,
-"lcp": 1873,
-"tbt": 149,
+"fcp": 1724,
+"lcp": 1964,
+"tbt": 54,
 "cls": 0.075,
-"si": 1637,
-"poids": 861
+"si": 1724,
+"poids": 830
 },
 "pistes": [],
-"echecs": [
-{
-"id": "color-contrast",
-"categorie": "accessibility",
-"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
-}
-]
+"echecs": []
 },
 {
 "id": "iau",
@@ -283,12 +225,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1533,
+"fcp": 1514,
 "lcp": 1533,
-"tbt": 99,
-"cls": 0.001,
-"si": 1600,
-"poids": 441
+"tbt": 76,
+"cls": 0,
+"si": 2776,
+"poids": 777
 },
 "pistes": [],
 "echecs": []
@@ -298,45 +240,39 @@
 "nom": "Prov",
 "url": "https://prov.montirsportif.com/",
 "notes": {
-"performance": 95,
-"accessibility": 96,
+"performance": 97,
+"accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1540,
-"lcp": 1544,
-"tbt": 183,
-"cls": 0.092,
-"si": 2255,
-"poids": 806
+"fcp": 1676,
+"lcp": 1676,
+"tbt": 64,
+"cls": 0.094,
+"si": 1676,
+"poids": 791
 },
 "pistes": [],
-"echecs": [
-{
-"id": "color-contrast",
-"categorie": "accessibility",
-"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
-}
-]
+"echecs": []
 },
 {
 "id": "actu",
 "nom": "Actu",
 "url": "https://actu.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 100,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1570,
-"lcp": 1570,
-"tbt": 118,
+"fcp": 1520,
+"lcp": 1520,
+"tbt": 44,
 "cls": 0.001,
-"si": 1570,
-"poids": 783
+"si": 1520,
+"poids": 730
 },
 "pistes": [],
 "echecs": []
@@ -346,18 +282,18 @@
 "nom": "Thot",
 "url": "https://thot.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 100,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1538,
-"lcp": 1538,
-"tbt": 135,
+"fcp": 1513,
+"lcp": 1513,
+"tbt": 56,
 "cls": 0.011,
-"si": 1538,
-"poids": 835
+"si": 1513,
+"poids": 789
 },
 "pistes": [],
 "echecs": []
