@@ -259,6 +259,7 @@
         '<div class="me-links"><a href="https://sq.montirsportif.com/' + (lang === 'fr' ? '' : lang + '/') + 'gerer-compte.html"><b>' + esc(t.gerer) + '</b><small>' + esc(t.gerer_s) + '</small></a></div>';
     }
     box.innerHTML = h;
+    if (F.refresh) F.refresh();  /* bouton « Mon espace » de l'en-tête : connecté ou non */
     var f = $('#me-login');
     if (f) f.addEventListener('submit', function (e) {
       e.preventDefault(); var b = f.querySelector('button'); b.disabled = true;

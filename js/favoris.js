@@ -19,13 +19,36 @@
   };
   var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#a61e4d', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a', www: '#c4302b', guide: '#e0601f' };
   var T = {
-    fr: { add: 'Ajouter aux favoris', rem: 'Retirer des favoris', mine: 'Mes favoris' },
-    en: { add: 'Add to favourites', rem: 'Remove from favourites', mine: 'My favourites' },
-    de: { add: 'Zu den Favoriten hinzufügen', rem: 'Aus den Favoriten entfernen', mine: 'Meine Favoriten' },
-    es: { add: 'Añadir a favoritos', rem: 'Quitar de favoritos', mine: 'Mis favoritos' },
-    it: { add: 'Aggiungi ai preferiti', rem: 'Rimuovi dai preferiti', mine: 'I miei preferiti' },
-    pt: { add: 'Adicionar aos favoritos', rem: 'Retirar dos favoritos', mine: 'Os meus favoritos' }
+    fr: { add: 'Ajouter aux favoris', rem: 'Retirer des favoris', mine: 'Mes favoris', espace: 'Mon espace', co: 'Connecté : ',
+      j_k: 'Un compte pour tous les sites', j_t: 'Rejoindre MonTirSportif', j_p: 'Gardez vos pages favorites de tous les sites et retrouvez-les sur tous vos appareils. Connexion par un lien reçu par mail, sans mot de passe.',
+      j_b: 'Rejoindre ou se connecter', c_t: 'Mon compte', c_p: 'Connecté avec ', gerer: 'Gérer votre compte', gerer_s: 'Profil, suppression du compte', fav_s: 'Voir, trier, renommer, supprimer', aucun: 'aucun pour l’instant' },
+    en: { add: 'Add to favourites', rem: 'Remove from favourites', mine: 'My favourites', espace: 'My space', co: 'Signed in: ',
+      j_k: 'One account for every site', j_t: 'Join MonTirSportif', j_p: 'Keep your favourite pages from every site and find them on all your devices. Sign in with a link sent by email, no password.',
+      j_b: 'Join or sign in', c_t: 'My account', c_p: 'Signed in as ', gerer: 'Manage your account', gerer_s: 'Profile, account deletion', fav_s: 'View, sort, rename, delete', aucun: 'none yet' },
+    de: { add: 'Zu den Favoriten hinzufügen', rem: 'Aus den Favoriten entfernen', mine: 'Meine Favoriten', espace: 'Mein Bereich', co: 'Angemeldet: ',
+      j_k: 'Ein Konto für alle Websites', j_t: 'MonTirSportif beitreten', j_p: 'Behalten Sie Ihre Lieblingsseiten aller Websites und finden Sie sie auf allen Geräten wieder. Anmeldung per Link aus einer E-Mail, ohne Passwort.',
+      j_b: 'Beitreten oder anmelden', c_t: 'Mein Konto', c_p: 'Angemeldet als ', gerer: 'Konto verwalten', gerer_s: 'Profil, Konto löschen', fav_s: 'Ansehen, sortieren, umbenennen, löschen', aucun: 'noch keine' },
+    es: { add: 'Añadir a favoritos', rem: 'Quitar de favoritos', mine: 'Mis favoritos', espace: 'Mi espacio', co: 'Conectado: ',
+      j_k: 'Una cuenta para todos los sitios', j_t: 'Unirse a MonTirSportif', j_p: 'Guarde sus páginas favoritas de todos los sitios y encuéntrelas en todos sus dispositivos. Conexión con un enlace recibido por correo, sin contraseña.',
+      j_b: 'Unirse o conectarse', c_t: 'Mi cuenta', c_p: 'Conectado con ', gerer: 'Gestionar su cuenta', gerer_s: 'Perfil, eliminación de la cuenta', fav_s: 'Ver, ordenar, renombrar, eliminar', aucun: 'ninguno por ahora' },
+    it: { add: 'Aggiungi ai preferiti', rem: 'Rimuovi dai preferiti', mine: 'I miei preferiti', espace: 'Il mio spazio', co: 'Connesso: ',
+      j_k: 'Un account per tutti i siti', j_t: 'Unisciti a MonTirSportif', j_p: 'Tieni le pagine preferite di tutti i siti e ritrovale su tutti i tuoi dispositivi. Accesso con un link ricevuto via email, senza password.',
+      j_b: 'Unisciti o accedi', c_t: 'Il mio account', c_p: 'Connesso come ', gerer: 'Gestisci il tuo account', gerer_s: 'Profilo, eliminazione dell’account', fav_s: 'Vedere, ordinare, rinominare, eliminare', aucun: 'ancora nessuno' },
+    pt: { add: 'Adicionar aos favoritos', rem: 'Retirar dos favoritos', mine: 'Os meus favoritos', espace: 'O meu espaço', co: 'Ligado: ',
+      j_k: 'Uma conta para todos os sites', j_t: 'Juntar-se ao MonTirSportif', j_p: 'Guarde as páginas favoritas de todos os sites e encontre-as em todos os dispositivos. Acesso com uma ligação recebida por e-mail, sem palavra-passe.',
+      j_b: 'Juntar-se ou entrar', c_t: 'A minha conta', c_p: 'Ligado como ', gerer: 'Gerir a sua conta', gerer_s: 'Perfil, eliminação da conta', fav_s: 'Ver, ordenar, mudar o nome, eliminar', aucun: 'nenhum por agora' }
   };
+  var SESSION = 'sb-usubspvspiuqirugdurj-auth-token';
+  /* connecté ? (session du compte MonTirSportif ouverte dans Mon espace, sur ce navigateur) */
+  function compte() {
+    try {
+      var v = JSON.parse(localStorage.getItem(SESSION) || sessionStorage.getItem(SESSION) || 'null'); v = v && (v.currentSession || v);
+      return v && v.user && (v.refresh_token || (v.expires_at && v.expires_at * 1000 > Date.now())) ? { email: v.user.email || '' } : null;
+    } catch (e) { return null; }
+  }
+  function escH(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var ICO_P = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+
 
   function lang() {
     var d = (document.documentElement.lang || '').slice(0, 2);  /* les scripts de page la mettent à jour */
@@ -66,6 +89,7 @@
     deleted: function () { return lire(DEL); },
     clearDeleted: function () { ecrire(DEL, []); },
     onChange: function (f) { ecoutes.push(f); },
+    refresh: function () { lienHaut(); },
     site: function (s, li) { return { nom: (N[s] || [s || '?'])[li || 0], c: C[s] || '#44546a' }; },
     siteOf: siteDe,
     norm: norm,
@@ -120,16 +144,33 @@
     API.toggle({ u: a.href, t: titreDe(a), s: siteDe(a.href) });
   });
 
-  /* ---------- lien « Mes favoris » dans l'en-tête ---------- */
+  /* ---------- bouton « Mon espace » dans l'en-tête (compte + favoris) ---------- */
   function lienHaut() {
     var top = document.querySelector('.top-d'); if (!top) return;
     var a = document.getElementById('fav-haut');
     if (!a) { a = document.createElement('a'); a.id = 'fav-haut'; a.className = 'fav-haut'; top.insertBefore(a, top.firstChild); }
-    var l = lang(), t = T[l] || T.fr, n = lire(KEY).length;
+    var l = lang(), t = T[l] || T.fr, n = lire(KEY).length, c = compte();
     a.href = '/' + (l === 'fr' ? '' : l + '/') + 'mon-espace.html';
-    a.title = t.mine; a.setAttribute('aria-label', t.mine + (n ? ' (' + n + ')' : ''));
-    a.innerHTML = '<span aria-hidden="true">★</span> <span class="fav-haut-t">' + t.mine + '</span>' + (n ? ' <i>' + n + '</i>' : '');
+    a.classList.toggle('co', !!c);
+    a.title = c ? t.co + c.email : t.espace;
+    a.setAttribute('aria-label', t.espace + (c ? ' – ' + t.co + c.email : '') + (n ? ' – ' + t.mine + ' : ' + n : ''));
+    a.innerHTML = '<span class="fh-p">' + ICO_P + (c ? '<em aria-hidden="true"></em>' : '') + '</span><span class="fav-haut-t">' + t.espace + '</span>' + (n ? ' <i aria-hidden="true">★ ' + n + '</i>' : '');
     if (/mon-espace\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page');
+    blocAccueil();
+  }
+
+  /* ---------- bloc « Rejoindre MonTirSportif / Mon compte » de l'accueil ---------- */
+  function blocAccueil() {
+    var box = document.getElementById('compte-bloc'); if (!box) return;
+    var l = lang(), t = T[l] || T.fr, n = lire(KEY).length, c = compte(), p = '/' + (l === 'fr' ? '' : l + '/');
+    var fav = '<a href="' + p + 'mon-espace.html#favoris"><b>★ ' + t.mine + (n ? ' (' + n + ')' : '') + '</b><small>' + (n ? t.fav_s : t.aucun) + '</small></a>';
+    var h = c
+      ? '<div class="cb-t"><div class="kicker">' + t.espace + '</div><h2>' + t.c_t + '</h2><p class="sous">' + t.c_p + '<b>' + escH(c.email) + '</b></p></div>' +
+        '<div class="cb-l">' + fav + '<a href="' + p + 'mon-espace.html"><b>' + ICO_P + ' ' + t.espace + '</b><small>' + t.co + escH(c.email) + '</small></a>' +
+        '<a href="https://sq.montirsportif.com/' + (l === 'fr' ? '' : l + '/') + 'gerer-compte.html"><b>' + t.gerer + '</b><small>' + t.gerer_s + '</small></a></div>'
+      : '<div class="cb-t"><div class="kicker">' + t.j_k + '</div><h2>' + t.j_t + '</h2><p class="sous">' + t.j_p + '</p>' +
+        '<p><a class="cb-b" href="' + p + 'mon-espace.html#me-compte">' + ICO_P + ' ' + t.j_b + '</a></p></div><div class="cb-l">' + fav + '</div>';
+    if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
   }
 
   var attente = 0;
@@ -142,6 +183,6 @@
     /* les scripts de page fixent la langue après coup : suivre l'attribut lang */
     if (window.MutationObserver) new MutationObserver(signaler).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
-  window.addEventListener('storage', function (e) { if (!e.key || e.key === KEY) signaler(); });
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === KEY || e.key === SESSION) signaler(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
 })();

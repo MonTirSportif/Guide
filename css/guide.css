@@ -164,8 +164,10 @@ body.cherche .accueil{display:none}
 @media (max-width:560px){.nouv .fav-w:nth-child(n+3){display:none}}
 .fav{position:absolute;top:.45rem;right:.45rem;width:2rem;height:2rem;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:1.25rem;line-height:1;cursor:pointer}
 .fav:hover,.fav:focus-visible{background:var(--bg2);color:var(--acc)}.fav.on{color:#e8a200}
-.fav-haut{display:inline-flex;align-items:center;gap:.3rem;height:36px;padding:0 .7rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--txt);text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}
-.fav-haut>span:first-child{color:#e8a200}.fav-haut i{font-style:normal;font-size:.72rem;background:var(--acc);color:#fff;border-radius:99px;padding:0 .4rem}
+.fav-haut{display:inline-flex;align-items:center;gap:.35rem;height:36px;padding:0 .7rem 0 .5rem;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--txt);text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}
+.fav-haut .fh-p{position:relative;display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--bg2);align-items:center;justify-content:center;color:var(--mut)}
+.fav-haut.co .fh-p{background:var(--txt);color:#fff}.fav-haut .fh-p em{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#2f9e44;border:2px solid var(--card)}
+.fav-haut i{font-style:normal;font-size:.72rem;color:#9a6b00;background:#fff4d6;border-radius:99px;padding:0 .4rem}
 .fav-haut:hover,.fav-haut[aria-current]{border-color:var(--acc)}
 @media (max-width:560px){.fav-haut{height:32px;padding:0 .5rem}.fav-haut-t{display:none}}
 /* Page Mon espace */
@@ -216,3 +218,13 @@ body.cherche .accueil{display:none}
 .site-dd li .ok{margin-left:auto;color:var(--acc)}
 .fil .fil-site{margin-right:.1rem}
 @media print{.site-dd ul{display:none!important}}
+/* Accueil : bloc « Rejoindre MonTirSportif / Mon compte » */
+.compte-bloc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem 1.4rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem}
+.compte-bloc:empty{display:none}
+.compte-bloc .kicker{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:.2rem}
+.compte-bloc .sous{margin:.35rem 0 .5rem}
+.cb-b{display:inline-flex;align-items:center;gap:.45rem;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:.6rem 1rem}.cb-b:hover{filter:brightness(.93)}
+.cb-l{display:grid;gap:.5rem}
+.cb-l a{display:block;text-decoration:none;color:var(--txt);background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:.65rem .9rem}
+.cb-l a:hover{border-color:var(--acc)}.cb-l b{display:flex;align-items:center;gap:.35rem}.cb-l small{display:block;color:var(--mut);font-size:.82rem}
+@media (max-width:700px){.compte-bloc{grid-template-columns:1fr}}
