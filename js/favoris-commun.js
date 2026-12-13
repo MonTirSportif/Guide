@@ -48,7 +48,12 @@
     if (e.origin !== GUIDE.slice(0, -1) || !e.data || e.data.mts !== 'fav') return;
     var d = e.data;
     if (d.op === 'pret') { envoyer({ op: 'liste' }, function () { pret(); }); return; }
-    if (Array.isArray(d.liste)) { liste = d.liste; dessiner(); }
+    if (Array.isArray(d.liste)) {
+      liste = d.liste;
+      /* copie locale (adresses seules) : nav.js du site affiche ainsi d'emblée le bon état des boutons, sans décaler la page */
+      try { localStorage.setItem('mts-favc-cache', JSON.stringify(liste.map(function (f) { return norm(f.u); }))); } catch (e) {}
+      dessiner();
+    }
     if (d.id && attentes[d.id]) { var cb = attentes[d.id]; delete attentes[d.id]; cb(d); }
   });
   function ouvrirPont() {
@@ -90,6 +95,7 @@
       '#mts-fav-pan li button{border:0;background:none;font-size:1.3rem;color:var(--mut,#5a6676);cursor:pointer;padding:.2rem .4rem}#mts-fav-pan li button:hover{color:#b3261e}' +
       '#mts-fav-pan .fp-x{position:absolute;top:.5rem;right:.6rem;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit}' +
       '#mts-fav-pan .fp-n{color:var(--mut,#5a6676);font-size:.92rem;margin:.6rem 0 0}#mts-fav-pan .fp-g{display:block;margin-top:.7rem;font-weight:600;color:var(--acc,#e0601f)}' +
+      '.fav-btn .fv-short{display:none}@media(max-width:860px){.fav-btn .fv-long{display:none}.fav-btn .fv-short{display:inline}}' +
       '@media print{.fav-btn.mts-favc,.mts-fh,#mts-fav-pan{display:none!important}}';
     document.head.appendChild(st);
   }
@@ -100,8 +106,10 @@
     if (document.getElementById('introuvable') || SKIP.test(location.pathname) || document.querySelector('meta[http-equiv="refresh"]')) return;
     var vieux = document.querySelector('.fav-btn:not(.mts-favc)');
     btn = document.querySelector('.fav-btn.mts-favc');
-    if (!btn) {
-      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fav-btn mts-favc';
+    if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fav-btn mts-favc'; }
+    /* le bouton peut avoir été posé d'avance par nav.js du site (place réservée) : on le reprend tel quel */
+    if (!btn.getAttribute('data-favc')) {
+      btn.setAttribute('data-favc', '1');
       btn.addEventListener('click', function () {
         btn.disabled = true;
         envoyer({ op: 'basculer', f: { u: ICI, t: titrePage(), s: siteDe(ICI) } }, function () { btn.disabled = false; });
@@ -109,7 +117,7 @@
     }
     if (vieux) { vieux.parentNode.replaceChild(btn, vieux); }
     else if (!btn.parentNode) {
-      var th = document.querySelector('.theme-head');
+      var th = document.querySelector('.theme-head') || document.querySelector('.hero > div');
       var ref = th && (th.querySelector('.lis-btn') || th.querySelector('.share-wrap') || th.querySelector('.print-btn') || th.querySelector('.back'));
       if (ref) ref.parentNode.insertBefore(btn, ref.nextSibling);
       else {
@@ -124,9 +132,11 @@
   var haut = null;
   function placerHaut() {
     if (haut) return;
+    haut = document.querySelector('.mts-fh');
+    if (haut) { haut.setAttribute('data-favc', '1'); haut.addEventListener('click', ouvrir); return; }
     var s = document.getElementById('srch-btn'), bar = document.querySelector('header .bar');
     if (!s && !bar) return;
-    haut = document.createElement('button'); haut.type = 'button'; haut.className = 'srch-btn mts-fh';
+    haut = document.createElement('button'); haut.type = 'button'; haut.className = 'srch-btn mts-fh'; haut.setAttribute('data-favc', '1');
     haut.addEventListener('click', ouvrir);
     if (s) s.parentNode.insertBefore(haut, s); else bar.appendChild(haut);
   }
@@ -164,7 +174,7 @@
     var on = estFavori(ICI);
     if (btn) {
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.innerHTML = '<b aria-hidden="true">' + (on ? '★' : '☆') + '</b><span>' + (on ? T.on[li] : T.add[li]) + '</span>';
+      btn.innerHTML = '<b aria-hidden="true">' + (on ? '★' : '☆') + '</b>' + (on ? '<span class="fv-long">' + T.on[li] + '</span><span class="fv-short">' + T.add[li] + '</span>' : '<span>' + T.add[li] + '</span>');
       btn.title = on ? T.remT[li] : T.addT[li];
     }
     if (haut) {

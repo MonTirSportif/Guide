@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/guide.css?v=27">
+<link rel="stylesheet" href="css/guide.css?v=31">
 <link rel="stylesheet" href="css/chartes.css?v=5">
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
@@ -52,6 +52,7 @@
           <h3>Stabiliser l’affichage au chargement</h3>
           <p>Sur les 14 sites, la page bouge après s’être affichée : le fil d’Ariane, les boutons « Favori » et « Mes favoris » et le sélecteur de site sont ajoutés par les scripts communs au-dessus du contenu, qui descend alors de 40 à 130 px. Le lecteur qui commence à lire, ou à toucher un lien, est déplacé. Il faut réserver leur place dès le départ (hauteur fixée en CSS) ou les écrire directement dans le HTML.</p>
           <p class="cf-effet"><strong>Effet attendu :</strong> le décalage de mise en page (CLS), aujourd’hui de 0,13 à 0,92 alors que l’objectif est sous 0,1, compte pour un quart de la note de performance. C’est le gain le plus large, sur tous les sites, en modifiant quelques fichiers partagés.</p>
+          <p class="cf-effet"><strong>Fait le 13 décembre 2026 :</strong> la place de ces éléments est réservée dans la feuille de style de chaque site (bloc « Stabilité au chargement ») et dans celle du guide. Le fil d’Ariane tient sur une ligne de hauteur fixe (le chemin est abrégé par « … » s’il est trop long). Jusqu’à 860 px de large, « Retour » est seul sur sa ligne et Partager · Écouter · Favori sont sur la suivante. Les boutons « Favori » et « Mes favoris » sont posés tout de suite, avec leur état gardé sur l’appareil. Règle pour toute nouvelle page ou tout nouvel élément ajouté par un script en haut de page : sa place doit être réservée en CSS.</p>
         </li>
         <li>
           <h3>Corriger le contraste des couleurs</h3>

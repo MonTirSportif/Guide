@@ -232,3 +232,18 @@ body.cherche .accueil{display:none}
 .me-st{font-size:1rem;margin:1rem 0 .5rem}.me .me-bt{display:inline-flex;align-items:center;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--txt);font-weight:600}.me .me-bt:hover{border-color:var(--acc)}
 .me-chantier{display:inline-block;margin:.1rem 0 .3rem;padding:.15rem .6rem;border-radius:99px;background:#fff4d6;border:1px solid #e8c766;color:#6b4e00;font-size:.82rem;font-weight:600}
 .p-somm.p-somm-1 ol{columns:auto}.p-somm[hidden]{display:none}main section[id]{scroll-margin-top:5rem}
+
+/* ---------- Stabilité au chargement ----------
+   Le fil d'Ariane (js/fil.js) et le sélecteur de site (js/sites-menu.js) sont posés par les scripts :
+   leur place est réservée ici (une ligne de 2rem), à la place du lien « ← Retour » qu'ils remplacent, pour que la page ne bouge pas.
+   L'en-tête garde aussi sa hauteur quand « Mon espace » et le choix de la langue arrivent. */
+.top-d{min-height:var(--mts-cible,36px)}
+.fil{height:var(--mts-cible,2rem);margin:0 0 .9rem;display:flex;align-items:center;min-width:0}
+.fil ol{flex-wrap:nowrap;white-space:nowrap;min-width:0;max-width:100%}
+.fil li{flex:none}
+.fil li:last-child{flex:0 1 auto;min-width:0;overflow:hidden}
+.fil li:last-child>[aria-current],.fil li:last-child>a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hero:not(:has(>.fil))>p:has(>.retour){height:var(--mts-cible,2rem);margin:0 0 .9rem;display:flex;align-items:center;justify-content:center}
+.hero:not(:has(>.fil)):not(:has(>p>.retour))::before{content:"";display:block;height:var(--mts-cible,2rem);margin-bottom:.9rem}
+@media print{.hero::before{display:none}}
+/* fin stabilité au chargement */
