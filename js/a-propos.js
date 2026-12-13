@@ -102,10 +102,10 @@
         '<div class="pg"><b>' + t.reseaux + '</b><p><a href="https://www.youtube.com/@montirsportif" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://www.facebook.com/montirsportif" target="_blank" rel="noopener">Facebook ↗</a> · <a href="https://www.instagram.com/montirsportif/" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.tiktok.com/@montirsportif" target="_blank" rel="noopener">TikTok ↗</a></p></div></div>') +
       sec(t, 3, '<p>' + t.avert + '</p>') +
       sec(t, 4, '<p>' + t.cookies + '</p><p>' + t.detail + ' <a href="https://pistol.montirsportif.com/' + p + 'confidentialite.html">' + t.conf + '</a> · <a href="https://pistol.montirsportif.com/' + p + 'mentions-legales.html">' + t.ml + '</a>.</p>') +
-      sec(t, 5, '<div data-mts-activite data-sans-titre data-historiques hidden></div>');
+      sec(t, 5, '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div>');
     $('#ap-corps').innerHTML = h;
     if (window.mtsActivite) window.mtsActivite();
-    else if (!document.getElementById('mts-act-js')) { var sc = document.createElement('script'); sc.id = 'mts-act-js'; sc.src = 'https://prep.montirsportif.com/js/activite.js?v=6'; document.head.appendChild(sc); }
+    else if (!document.getElementById('mts-act-js')) { var sc = document.createElement('script'); sc.id = 'mts-act-js'; sc.src = 'https://prep.montirsportif.com/js/activite.js?v=7'; document.head.appendChild(sc); }
   }
   $('#langues').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-l]'); if (!a) return; e.preventDefault();
