@@ -21,6 +21,7 @@
       sync_err: 'Synchronisation impossible pour le moment : vos favoris restent dans ce navigateur. ', err: 'Une erreur est survenue : ', horsligne: 'Le compte n’est pas disponible pour le moment (connexion ?). Vos favoris restent dans ce navigateur.',
       g_k: 'Entre tireurs', g_t: 'Le groupe des utilisateurs SQ Air', g_p: 'Vous vous entraînez sur la SQ Air ? Rejoignez les tireurs qui partagent leurs exercices, leurs astuces et leurs questions sur l’application, d’un club à l’autre.',
       g_l: 'Rejoindre le groupe', g_s: 'Ce qu’on y fait, comment s’inscrire, les règles →',
+      g_w: 'En cours de construction',
       c_k: 'En compétition', c_t: 'Le 49e Championnat de France 10/18 m', c_p: 'Du 8 au 13 février 2027 à Châlons-en-Champagne : retrouvez qui tire quand, gardez vos séries avec ☆ et ajoutez-les à votre agenda.',
       c_l: 'Voir le championnat et le plan de tir', c_s: 'Disciplines, plan de tir, Mes séries, accès →',
       f_t: 'Mes favoris', f_s: 'Touchez ☆ à côté d’une page du guide pour l’ajouter ici.', vide: 'Aucun favori pour l’instant. Touchez ☆ à côté d’une page du guide (accueil, dossiers, toutes les pages) pour la garder ici.',
@@ -39,6 +40,7 @@
       sync_err: 'Syncing is not possible right now: your favourites stay in this browser. ', err: 'An error occurred: ', horsligne: 'The account is not available right now (connection?). Your favourites stay in this browser.',
       g_k: 'Between shooters', g_t: 'The SQ Air users group', g_p: 'Do you train on the SQ Air? Join the shooters who share their exercises, tips and questions about the app, from one club to another.',
       g_l: 'Join the group', g_s: 'What we do, how to sign up, the rules →',
+      g_w: 'Under construction',
       c_k: 'In competition', c_t: 'The 49th French 10/18 m Championships', c_p: 'From 8 to 13 February 2027 in Châlons-en-Champagne: find out who shoots when, keep your series with ☆ and add them to your calendar.',
       c_l: 'See the championships and the firing schedule', c_s: 'Events, firing schedule, My series, access (in French) →',
       f_t: 'My favourites', f_s: 'Tap ☆ next to a page in the guide to add it here.', vide: 'No favourites yet. Tap ☆ next to a page in the guide (home, collections, all pages) to keep it here.',
@@ -57,6 +59,7 @@
       sync_err: 'Synchronisierung derzeit nicht möglich: Ihre Favoriten bleiben in diesem Browser. ', err: 'Ein Fehler ist aufgetreten: ', horsligne: 'Das Konto ist gerade nicht erreichbar (Verbindung?). Ihre Favoriten bleiben in diesem Browser.',
       g_k: 'Unter Schützen', g_t: 'Die SQ-Air-Nutzergruppe', g_p: 'Sie trainieren mit der SQ Air? Schließen Sie sich den Schützen an, die Übungen, Tipps und Fragen zur App austauschen, von Verein zu Verein.',
       g_l: 'Der Gruppe beitreten', g_s: 'Was wir machen, Anmeldung, Regeln →',
+      g_w: 'Im Aufbau',
       c_k: 'Im Wettkampf', c_t: 'Die 49. Französische Meisterschaft 10/18 m', c_p: 'Vom 8. bis 13. Februar 2027 in Châlons-en-Champagne: sehen Sie, wer wann schießt, behalten Sie Ihre Serien mit ☆ und fügen Sie sie Ihrem Kalender hinzu.',
       c_l: 'Meisterschaft und Schießplan ansehen', c_s: 'Disziplinen, Schießplan, Meine Serien, Anfahrt (auf Französisch) →',
       f_t: 'Meine Favoriten', f_s: 'Tippen Sie auf ☆ neben einer Seite des Wegweisers, um sie hier hinzuzufügen.', vide: 'Noch keine Favoriten. Tippen Sie auf ☆ neben einer Seite des Wegweisers (Start, Sammlungen, alle Seiten), um sie hier zu behalten.',
@@ -75,6 +78,7 @@
       sync_err: 'No es posible sincronizar por ahora: sus favoritos se quedan en este navegador. ', err: 'Se ha producido un error: ', horsligne: 'La cuenta no está disponible por ahora (¿conexión?). Sus favoritos se quedan en este navegador.',
       g_k: 'Entre tiradores', g_t: 'El grupo de usuarios SQ Air', g_p: '¿Entrena con la SQ Air? Únase a los tiradores que comparten ejercicios, trucos y preguntas sobre la aplicación, de un club a otro.',
       g_l: 'Unirse al grupo', g_s: 'Qué hacemos, cómo inscribirse, las normas →',
+      g_w: 'En construcción',
       c_k: 'En competición', c_t: 'El 49.º Campeonato de Francia 10/18 m', c_p: 'Del 8 al 13 de febrero de 2027 en Châlons-en-Champagne: vea quién tira y cuándo, guarde sus series con ☆ y añádalas a su agenda.',
       c_l: 'Ver el campeonato y el plan de tiro', c_s: 'Disciplinas, plan de tiro, Mis series, acceso (en francés) →',
       f_t: 'Mis favoritos', f_s: 'Toque ☆ junto a una página de la guía para añadirla aquí.', vide: 'Aún no hay favoritos. Toque ☆ junto a una página de la guía (inicio, dossiers, todas las páginas) para guardarla aquí.',
@@ -93,6 +97,7 @@
       sync_err: 'Sincronizzazione al momento impossibile: i tuoi preferiti restano in questo browser. ', err: 'Si è verificato un errore: ', horsligne: 'L’account non è disponibile al momento (connessione?). I tuoi preferiti restano in questo browser.',
       g_k: 'Tra tiratori', g_t: 'Il gruppo utenti SQ Air', g_p: 'Ti alleni con la SQ Air? Unisciti ai tiratori che condividono esercizi, consigli e domande sull’app, da un club all’altro.',
       g_l: 'Unisciti al gruppo', g_s: 'Cosa facciamo, come iscriversi, le regole →',
+      g_w: 'In costruzione',
       c_k: 'In gara', c_t: 'Il 49° Campionato di Francia 10/18 m', c_p: 'Dall’8 al 13 febbraio 2027 a Châlons-en-Champagne: scopri chi tira e quando, tieni le tue serie con ☆ e aggiungile al calendario.',
       c_l: 'Vedi il campionato e il piano di tiro', c_s: 'Discipline, piano di tiro, Le mie serie, accesso (in francese) →',
       f_t: 'I miei preferiti', f_s: 'Tocca ☆ accanto a una pagina della guida per aggiungerla qui.', vide: 'Ancora nessun preferito. Tocca ☆ accanto a una pagina della guida (home, raccolte, tutte le pagine) per tenerla qui.',
@@ -111,6 +116,7 @@
       sync_err: 'Sincronização impossível de momento: os seus favoritos ficam neste navegador. ', err: 'Ocorreu um erro: ', horsligne: 'A conta não está disponível de momento (ligação?). Os seus favoritos ficam neste navegador.',
       g_k: 'Entre atiradores', g_t: 'O grupo de utilizadores SQ Air', g_p: 'Treina com a SQ Air? Junte-se aos atiradores que partilham exercícios, dicas e perguntas sobre a aplicação, de um clube para outro.',
       g_l: 'Juntar-se ao grupo', g_s: 'O que fazemos, como se inscrever, as regras →',
+      g_w: 'Em construção',
       c_k: 'Em competição', c_t: 'O 49.º Campeonato de França 10/18 m', c_p: 'De 8 a 13 de fevereiro de 2027 em Châlons-en-Champagne: veja quem atira e quando, guarde as suas séries com ☆ e adicione-as à agenda.',
       c_l: 'Ver o campeonato e o plano de tiro', c_s: 'Disciplinas, plano de tiro, As minhas séries, acesso (em francês) →',
       f_t: 'Os meus favoritos', f_s: 'Toque em ☆ ao lado de uma página do guia para a adicionar aqui.', vide: 'Ainda não há favoritos. Toque em ☆ ao lado de uma página do guia (início, dossiês, todas as páginas) para a guardar aqui.',
@@ -136,6 +142,7 @@
   function textes() {
     document.title = t.titre + ' – ' + ({ fr: 'Le guide MonTirSportif', en: 'The MonTirSportif guide', de: 'Der MonTirSportif-Wegweiser', es: 'La guía MonTirSportif', it: 'La guida MonTirSportif', pt: 'O guia MonTirSportif' })[lang];
     $('#me-titre').textContent = t.titre; $('#me-lead').textContent = t.lead;
+    $('#g-w').textContent = '🚧 ' + t.g_w;
     $('#g-k').textContent = t.g_k; $('#g-t').textContent = t.g_t; $('#g-p').textContent = t.g_p;
     var g = $('#g-lien'); g.href = 'https://sq.montirsportif.com/' + (lang === 'fr' ? '' : lang + '/') + 'groupe-utilisateurs.html';
     g.querySelector('b').textContent = t.g_l; g.querySelector('small').textContent = t.g_s;

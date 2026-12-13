@@ -230,3 +230,4 @@ body.cherche .accueil{display:none}
 .cb-l a:hover{border-color:var(--acc)}.cb-l b{display:flex;align-items:center;gap:.35rem}.cb-l small{display:block;color:var(--mut);font-size:.82rem}
 @media (max-width:700px){.compte-bloc{grid-template-columns:1fr}}
 .me-st{font-size:1rem;margin:1rem 0 .5rem}.me .me-bt{display:inline-flex;align-items:center;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--txt);font-weight:600}.me .me-bt:hover{border-color:var(--acc)}
+.me-chantier{display:inline-block;margin:.1rem 0 .3rem;padding:.15rem .6rem;border-radius:99px;background:#fff4d6;border:1px solid #e8c766;color:#6b4e00;font-size:.82rem;font-weight:600}
