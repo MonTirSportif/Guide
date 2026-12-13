@@ -1,0 +1,461 @@
+{
+"date": "2026-12-13",
+"genere": "2026-12-13T13:13:51Z",
+"appareil": "mobile (Moto G Power simulé, réseau 4G lent)",
+"passages": 3,
+"sites": [
+{
+"id": "guide",
+"nom": "Le guide",
+"url": "https://guide.montirsportif.com/",
+"notes": {
+"performance": 71,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 957,
+"lcp": 2763,
+"tbt": 71,
+"cls": 0.923,
+"si": 957,
+"poids": 515
+},
+"pistes": [],
+"echecs": [
+{
+"id": "largest-contentful-paint",
+"categorie": "performance",
+"titre": "Largest Contentful Paint"
+},
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "pistol",
+"nom": "Pistolet",
+"url": "https://pistol.montirsportif.com/",
+"notes": {
+"performance": 81,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 923,
+"lcp": 923,
+"tbt": 120,
+"cls": 0.396,
+"si": 1696,
+"poids": 844
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "prep",
+"nom": "Préparation",
+"url": "https://prep.montirsportif.com/",
+"notes": {
+"performance": 89,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 916,
+"lcp": 916,
+"tbt": 114,
+"cls": 0.212,
+"si": 1809,
+"poids": 843
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "rifle",
+"nom": "Carabine",
+"url": "https://rifle.montirsportif.com/",
+"notes": {
+"performance": 92,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1603,
+"lcp": 1603,
+"tbt": 79,
+"cls": 0.168,
+"si": 1603,
+"poids": 827
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "edt",
+"nom": "École de tir",
+"url": "https://edt.montirsportif.com/",
+"notes": {
+"performance": 86,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1713,
+"lcp": 1713,
+"tbt": 74,
+"cls": 0.252,
+"si": 1713,
+"poids": 838
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "sq",
+"nom": "SQ Air",
+"url": "https://sq.montirsportif.com/",
+"notes": {
+"performance": 87,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1554,
+"lcp": 1554,
+"tbt": 109,
+"cls": 0.24,
+"si": 1554,
+"poids": 822
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "tar",
+"nom": "TAR",
+"url": "https://tar.montirsportif.com/",
+"notes": {
+"performance": 81,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1588,
+"lcp": 1588,
+"tbt": 54,
+"cls": 0.392,
+"si": 1588,
+"poids": 812
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "handi",
+"nom": "Handi",
+"url": "https://handi.montirsportif.com/",
+"notes": {
+"performance": 88,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1596,
+"lcp": 1596,
+"tbt": 120,
+"cls": 0.213,
+"si": 1834,
+"poids": 826
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "juge",
+"nom": "Juge",
+"url": "https://juge.montirsportif.com/",
+"notes": {
+"performance": 90,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 949,
+"lcp": 949,
+"tbt": 60,
+"cls": 0.215,
+"si": 1862,
+"poids": 807
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "club",
+"nom": "Club",
+"url": "https://club.montirsportif.com/",
+"notes": {
+"performance": 89,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1557,
+"lcp": 1557,
+"tbt": 52,
+"cls": 0.217,
+"si": 1557,
+"poids": 878
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "iau",
+"nom": "Arbalète",
+"url": "https://iau.montirsportif.com/",
+"notes": {
+"performance": 94,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1627,
+"lcp": 1627,
+"tbt": 108,
+"cls": 0.13,
+"si": 2318,
+"poids": 805
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "prov",
+"nom": "Prov",
+"url": "https://prov.montirsportif.com/",
+"notes": {
+"performance": 89,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 950,
+"lcp": 1615,
+"tbt": 54,
+"cls": 0.217,
+"si": 1852,
+"poids": 833
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "actu",
+"nom": "Actu",
+"url": "https://actu.montirsportif.com/",
+"notes": {
+"performance": 82,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 958,
+"lcp": 958,
+"tbt": 54,
+"cls": 0.39,
+"si": 1837,
+"poids": 800
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+},
+{
+"id": "thot",
+"nom": "Thot",
+"url": "https://thot.montirsportif.com/",
+"notes": {
+"performance": 82,
+"accessibility": 96,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 970,
+"lcp": 970,
+"tbt": 60,
+"cls": 0.364,
+"si": 1527,
+"poids": 852
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+},
+{
+"id": "color-contrast",
+"categorie": "accessibility",
+"titre": "Les couleurs d'arrière-plan et de premier plan ne sont pas suffisamment contrastées"
+}
+]
+}
+]
+}
