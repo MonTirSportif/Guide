@@ -83,7 +83,7 @@
 {
 "id": "largeur",
 "famille": "Mobile",
-"libelle": "Pas de défilement horizontal à 320 px",
+"libelle": "Pas de défilement de côté (320 px)",
 "portee": "page"
 },
 {
@@ -137,7 +137,7 @@
 {
 "id": "mouvement",
 "famille": "Accessibilité",
-"libelle": "Respect de « réduire les animations »",
+"libelle": "Option « réduire les animations »",
 "portee": "site"
 },
 {
@@ -149,7 +149,7 @@
 {
 "id": "decl",
 "famille": "Accessibilité",
-"libelle": "Page « Accessibilité » liée en pied de page",
+"libelle": "Lien « Accessibilité » en pied de page",
 "portee": "site"
 }
 ],

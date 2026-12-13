@@ -30,3 +30,34 @@
 .lien-discret:hover,.lien-discret:focus-visible{opacity:1}
 .ch-table td:has(.ch-sw){white-space:nowrap}
 main>.p-somm{max-width:48rem;margin-left:auto;margin-right:auto}
+/* Page « Conformité des sites aux chartes » (chartes-conformite.html) */
+.cf-tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin:1rem 0}
+.cf-tuile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.cf-k{display:block;font-size:.82rem;color:var(--mut)}
+.cf-v{display:block;font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:.2rem}
+.cf-maj{font-size:.85rem;color:var(--mut)}
+.cf-actions{padding-left:1.4rem}
+.cf-actions>li{margin:0 0 1.1rem}
+.cf-actions h3{margin:.1rem 0 .3rem;font-size:1.1rem}
+.cf-effet{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:.55rem .8rem}
+.cf-ok{background:#1E7B34;color:#fff}.cf-moy{background:#8C5300;color:#fff}.cf-bas{background:#B3261E;color:#fff}.cf-nc{background:#F4F5F7;color:var(--mut)}
+.cf-legende{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.85rem;color:var(--mut);margin:.4rem 0}
+.cf-legende i{display:inline-block;width:.95em;height:.95em;border-radius:3px;margin-right:.35rem;vertical-align:-.1em}
+.cf-carte{font-size:.78rem}
+.cf-heat .cf-carte th,.cf-heat .cf-carte td{padding:.3rem .25rem;border-bottom:1px solid #fff;text-align:center;white-space:nowrap}
+.cf-carte th.cf-col{vertical-align:bottom;height:16rem;font-weight:500;background:var(--card)}
+.cf-carte th.cf-col span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;max-height:15.5rem}
+.cf-carte th.cf-site,.cf-carte th.cf-coin{position:sticky;left:0;background:var(--card);text-align:left;z-index:1}
+.cf-case{min-width:2rem;font-variant-numeric:tabular-nums;border-left:1px solid #fff}
+.cf-barres{display:grid;gap:.35rem;margin:.8rem 0}
+.cf-barre{display:grid;grid-template-columns:minmax(7rem,40%) 1fr 3.2rem;align-items:center;gap:.5rem;font-size:.9rem}
+.cf-nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-piste{background:var(--bg2);border:1px solid var(--line);border-radius:6px;height:1.1rem;overflow:hidden}
+.cf-plein{display:block;height:100%}
+.cf-val{text-align:right;font-variant-numeric:tabular-nums}
+.cf-filtres{display:flex;flex-wrap:wrap;gap:.8rem;margin:.6rem 0}
+.cf-filtres select{font:inherit;min-height:44px;padding:.3rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt);max-width:100%}
+.cf-filtres label{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;color:var(--mut);max-width:100%}
+.cf-det{color:var(--mut);min-width:14rem}
+.cf-methode{margin-top:2rem}
+.cf-methode summary{cursor:pointer;font-weight:600}

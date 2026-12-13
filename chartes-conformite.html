@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conformité des sites aux chartes – MonTirSportif</title>
+<meta name="description" content="Suivi de la mise en œuvre des chartes MonTirSportif : score de chaque site, carte des écarts, règles les moins respectées, liste des défauts et actions prioritaires.">
+<link rel="canonical" href="https://guide.montirsportif.com/chartes-conformite.html">
+<meta name="theme-color" content="#e9ecf0">
+<link rel="icon" type="image/png" href="img/coeur.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/guide.css?v=27">
+<link rel="stylesheet" href="css/chartes.css?v=4">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="./"><img id="logo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
+</header>
+<main id="contenu">
+  <section class="hero">
+    <h1>Conformité des sites aux chartes</h1>
+    <p class="lead">Où en est chaque site MonTirSportif par rapport à la page <a href="chartes.html">Chartes</a>, et quoi faire en priorité.</p>
+  </section>
+
+  <nav class="p-somm" aria-labelledby="cf-somm"><p class="somm-t" id="cf-somm">Sommaire</p><ol>
+    <li><a href="#ou-en-sont-les-sites">Où en sont les sites</a></li>
+    <li><a href="#trois-actions-prioritaires">Trois actions prioritaires</a></li>
+    <li><a href="#carte-des-ecarts">Carte des écarts</a></li>
+    <li><a href="#score-par-site">Score par site</a></li>
+    <li><a href="#regles-les-moins-respectees">Règles les moins respectées</a></li>
+    <li><a href="#liste-des-defauts">Liste des défauts</a></li>
+  </ol></nav>
+
+  <div class="ch-corps">
+    <section class="ch-sec" id="ou-en-sont-les-sites">
+      <h2>Où en sont les sites</h2>
+      <p id="cf-resume">Chargement des résultats…</p>
+      <div class="cf-tuiles" id="cf-tuiles" aria-live="polite"></div>
+      <p class="cf-maj" id="cf-maj"></p>
+    </section>
+
+    <section class="ch-sec" id="trois-actions-prioritaires">
+      <h2>Trois actions prioritaires</h2>
+      <p>Classées par effet : chacune règle le plus de défauts pour le moins de travail, parce qu’elle agit sur le socle commun à tous les sites. Chiffres de l’état des lieux du 13 décembre 2026.</p>
+      <ol class="cf-actions">
+        <li>
+          <h3>Créer la feuille de style commune</h3>
+          <p>Une seule feuille, hébergée une fois et chargée par les 14 sites, comme le pied de page commun. Elle apporte d’un coup : la police Luciole, les couleurs d’accent avec leur variante foncée pour les textes et les liens, les boutons d’au moins 44 px, le mode sombre, le focus clavier et le respect de « réduire les animations ».</p>
+          <p class="cf-effet"><strong>Effet attendu :</strong> 6 règles réglées sur tous les sites, dont les deux défauts les plus répandus (boutons trop petits sur 356 pages, contraste insuffisant sur 347 pages, souvent l’orange #E0601F utilisé pour les liens).</p>
+        </li>
+        <li>
+          <h3>Corriger le gabarit commun sur mobile et le pied de page</h3>
+          <p>Sur un téléphone de 320 px, le bouton du menu dépasse de 32 px et toute la page glisse sur le côté. Le pied de page commun doit aussi recevoir le lien « Accessibilité » vers une page de déclaration, et chaque page un lien « Aller au contenu ».</p>
+          <p class="cf-effet"><strong>Effet attendu :</strong> 284 pages sur 13 sites qui ne défilent plus de côté, et la page « Accessibilité » présente sur les 14 sites, en modifiant deux fichiers partagés.</p>
+        </li>
+        <li>
+          <h3>Nettoyer les contenus, site par site</h3>
+          <p>Retirer toutes les mentions « D’après… » et « Source : », surtout dans les fiches d’épreuves TAR, carabine et école de tir. Afficher la date de mise à jour sous le titre, ajouter « Haut de page » aux pages longues et réparer les liens cassés du site Arbalète.</p>
+          <p class="cf-effet"><strong>Effet attendu :</strong> 69 pages remises en règle sur les sources, 299 pages datées, 99 pages longues plus faciles à parcourir et 25 liens réparés.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="ch-sec" id="carte-des-ecarts">
+      <h2>Carte des écarts</h2>
+      <p>Part des pages conformes, pour chaque site et chaque règle. Les règles valables pour tout le site sont à 0 ou 100 %.</p>
+      <div class="cf-legende"><span><i class="cf-ok"></i>100 %</span><span><i class="cf-moy"></i>50 à 99 %</span><span><i class="cf-bas"></i>moins de 50 %</span><span><i class="cf-nc"></i>non concerné</span></div>
+      <div class="ch-table cf-heat" id="cf-heat" tabindex="0" role="region" aria-label="Carte des écarts, tableau défilant"></div>
+    </section>
+
+    <section class="ch-sec" id="score-par-site">
+      <h2>Score par site</h2>
+      <p>Moyenne des 25 règles contrôlées.</p>
+      <div id="cf-sites" class="cf-barres"></div>
+    </section>
+
+    <section class="ch-sec" id="regles-les-moins-respectees">
+      <h2>Règles les moins respectées</h2>
+      <p>Score moyen de chaque règle sur les 14 sites, du plus bas au plus haut : l’ordre des chantiers.</p>
+      <div id="cf-regles" class="cf-barres"></div>
+    </section>
+
+    <section class="ch-sec" id="liste-des-defauts">
+      <h2>Liste des défauts</h2>
+      <div class="cf-filtres">
+        <label>Site <select id="cf-f-site"><option value="">Tous les sites</option></select></label>
+        <label>Règle <select id="cf-f-regle"><option value="">Toutes les règles</option></select></label>
+      </div>
+      <p class="cf-maj" id="cf-compte" aria-live="polite"></p>
+      <div class="ch-table" tabindex="0" role="region" aria-label="Liste des défauts, tableau défilant">
+        <table><thead><tr><th scope="col">Site</th><th scope="col">Page</th><th scope="col">Règle</th><th scope="col">Détail</th></tr></thead><tbody id="cf-defauts"></tbody></table>
+      </div>
+    </section>
+
+    <details class="cf-methode">
+      <summary>Comment le contrôle est fait</summary>
+      <p>Chaque nuit, chaque page française des 14 sites est ouverte dans un vrai navigateur, sur un écran mobile de 320 px, et comparée aux règles mesurables des chartes. L’accessibilité est mesurée avec axe-core (critères WCAG A et AA, base du RGAA). Les pages traduites et les pages de redirection ne sont pas comptées. Le ton, la clarté et l’usage réel restent à la revue humaine.</p>
+    </details>
+  </div>
+  <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+</main>
+<footer class="pied">
+  <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
+  <p class="foot-links ap-lien"><a href="a-propos.html">À propos du guide</a> · <a class="lien-discret" href="chartes.html">Chartes</a></p>
+</footer>
+<script src="js/conformite.js?v=1"></script>
+<script src="js/favoris.js?v=4"></script>
+<script src="js/sites-menu.js?v=3"></script>
+<script defer src="js/fil.js?v=2"></script>
+<script defer src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
+</body>
+</html>
