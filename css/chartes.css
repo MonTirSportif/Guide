@@ -61,3 +61,11 @@ main>.p-somm{max-width:48rem;margin-left:auto;margin-right:auto}
 .cf-det{color:var(--mut);min-width:14rem}
 .cf-methode{margin-top:2rem}
 .cf-methode summary{cursor:pointer;font-weight:600}
+/* Bouton « Relancer » et page Performance */
+.cf-relancer{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:.8rem 0}
+.cf-bouton{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border-radius:10px;background:#1b2430;color:#fff!important;text-decoration:none;font-weight:600}
+.cf-bouton:hover,.cf-bouton:focus-visible{background:#2b2f36;outline:3px solid var(--acc);outline-offset:2px}
+.cf-relancer small{color:var(--mut);font-size:.82rem;max-width:34rem}
+.pf-pastille{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.4rem;vertical-align:.1em}
+.pf-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf-table td,.pf-table th{white-space:nowrap}

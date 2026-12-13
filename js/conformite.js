@@ -41,7 +41,9 @@
     [['Score moyen', moy + ' %'], ['Pages contrôlées', nb(pages)], ['Défauts relevés', nb(defauts)], ['Règles respectées partout', partout + ' sur ' + regles.length]].forEach(function (x) {
       var c = el('div', 'cf-tuile'); c.appendChild(el('span', 'cf-k', x[0])); c.appendChild(el('span', 'cf-v', x[1])); t.appendChild(c);
     });
-    $('cf-maj').textContent = 'Mis à jour le ' + dateFr(d.date) + ', par le contrôle automatique de chaque nuit.';
+    var quand = d.genere ? new Date(d.genere).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }) + ' à ' +
+      new Date(d.genere).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : dateFr(d.date);
+    $('cf-maj').textContent = 'Mis à jour le ' + dateFr(d.date) + ' · dernier passage du contrôle le ' + quand + '. Il repasse chaque nuit.';
 
     /* Carte des écarts : un tableau, lisible au lecteur d'écran, avec le score écrit dans chaque case */
     var tab = el('table', 'cf-carte'), th = el('thead'), tr = el('tr');

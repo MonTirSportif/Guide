@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Performance des sites (Lighthouse) – MonTirSportif</title>
+<meta name="description" content="Mesures Lighthouse des pages d’accueil des 14 sites MonTirSportif sur mobile : performance, accessibilité, bonnes pratiques, référencement, et actions prioritaires.">
+<link rel="canonical" href="https://guide.montirsportif.com/chartes-performance.html">
+<meta name="theme-color" content="#e9ecf0">
+<link rel="icon" type="image/png" href="img/coeur.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/guide.css?v=27">
+<link rel="stylesheet" href="css/chartes.css?v=5">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="./"><img id="logo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
+</header>
+<main id="contenu">
+  <section class="hero">
+    <h1>Performance des sites</h1>
+    <p class="lead">Les pages d’accueil des 14 sites mesurées par Lighthouse sur mobile : vitesse, accessibilité, bonnes pratiques et référencement. Voir aussi la <a href="chartes-conformite.html">conformité aux chartes</a>.</p>
+  </section>
+
+  <nav class="p-somm" aria-labelledby="pf-somm"><p class="somm-t" id="pf-somm">Sommaire</p><ol>
+    <li><a href="#ou-en-sont-les-sites">Où en sont les sites</a></li>
+    <li><a href="#trois-actions-prioritaires">Trois actions prioritaires</a></li>
+    <li><a href="#notes-par-site">Notes et mesures par site</a></li>
+    <li><a href="#pistes-les-plus-rentables">Pistes les plus rentables</a></li>
+    <li><a href="#points-a-corriger">Points à corriger les plus fréquents</a></li>
+  </ol></nav>
+
+  <div class="ch-corps">
+    <section class="ch-sec" id="ou-en-sont-les-sites">
+      <h2>Où en sont les sites</h2>
+      <p id="pf-resume">Chargement des mesures…</p>
+      <div class="cf-tuiles" id="pf-tuiles" aria-live="polite"></div>
+      <p class="cf-maj" id="pf-maj"></p>
+      <div class="cf-relancer"><a class="cf-bouton" href="https://github.com/MonTirSportif/guide/actions/workflows/lighthouse.yml">Relancer les mesures ↗</a><small>Ouvre la tâche sur GitHub : cliquez sur « Run workflow » (compte GitHub membre de MonTirSportif). Les nouvelles mesures arrivent ici en 10 à 15 minutes : rechargez alors la page.</small></div>
+      <div class="cf-legende"><span><i class="cf-ok"></i>90 à 100 : bon</span><span><i class="cf-moy"></i>50 à 89 : à améliorer</span><span><i class="cf-bas"></i>moins de 50 : mauvais</span></div>
+    </section>
+
+    <section class="ch-sec" id="trois-actions-prioritaires">
+      <h2>Trois actions prioritaires</h2>
+      <p>Tirées des mesures du 13 décembre 2026. Bonnes nouvelles d’abord : les 14 sites ont 100 en bonnes pratiques et 100 en référencement.</p>
+      <ol class="cf-actions">
+        <li>
+          <h3>Stabiliser l’affichage au chargement</h3>
+          <p>Sur les 14 sites, la page bouge après s’être affichée : le fil d’Ariane, les boutons « Favori » et « Mes favoris » et le sélecteur de site sont ajoutés par les scripts communs au-dessus du contenu, qui descend alors de 40 à 130 px. Le lecteur qui commence à lire, ou à toucher un lien, est déplacé. Il faut réserver leur place dès le départ (hauteur fixée en CSS) ou les écrire directement dans le HTML.</p>
+          <p class="cf-effet"><strong>Effet attendu :</strong> le décalage de mise en page (CLS), aujourd’hui de 0,13 à 0,92 alors que l’objectif est sous 0,1, compte pour un quart de la note de performance. C’est le gain le plus large, sur tous les sites, en modifiant quelques fichiers partagés.</p>
+        </li>
+        <li>
+          <h3>Corriger le contraste des couleurs</h3>
+          <p>C’est le seul point d’accessibilité que Lighthouse relève, et il l’est sur les 14 sites. Il vient surtout de l’orange #E0601F utilisé pour les liens et des textes gris clair. La variante foncée des couleurs prévue par la charte graphique le règle, dans la feuille de style commune.</p>
+          <p class="cf-effet"><strong>Effet attendu :</strong> accessibilité de 96 à 100 sur les 14 sites. La même action règle aussi le défaut de contraste relevé sur 347 pages par le contrôle de conformité.</p>
+        </li>
+        <li>
+          <h3>Accélérer l’accueil du guide</h3>
+          <p>C’est la porte d’entrée de tous les sites, et la page la plus lente : performance 71, plus grand élément affiché en 2,8 s et décalage de 0,92. Ses listes (parcours, sites, nouveautés, Mon espace) sont construites par le navigateur après le chargement et repoussent tout le reste. Elles peuvent être écrites dans la page par la mise à jour de chaque nuit, qui connaît déjà leur contenu.</p>
+          <p class="cf-effet"><strong>Effet attendu :</strong> un premier écran complet et stable dès l’ouverture, et une note de performance du guide au niveau des meilleurs sites (90 et plus).</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="ch-sec" id="notes-par-site">
+      <h2>Notes et mesures par site</h2>
+      <p>Du plus lent au plus rapide. Premier affichage, plus grand élément affiché, temps de blocage, décalage de mise en page et poids total de la page d’accueil.</p>
+      <div class="ch-table" tabindex="0" role="region" aria-label="Notes et mesures par site, tableau défilant">
+        <table class="pf-table"><thead><tr><th scope="col">Site</th><th scope="col">Perf.</th><th scope="col">Access.</th><th scope="col">Pratiques</th><th scope="col">Référ.</th><th scope="col">1er affichage</th><th scope="col">Plus grand élément</th><th scope="col">Blocage</th><th scope="col">Décalage</th><th scope="col">Poids</th></tr></thead><tbody id="pf-sites"></tbody></table>
+      </div>
+    </section>
+
+    <section class="ch-sec" id="pistes-les-plus-rentables">
+      <h2>Pistes les plus rentables</h2>
+      <p>Améliorations proposées par Lighthouse qui feraient gagner au moins 0,1 s, additionnées sur les sites concernés.</p>
+      <div class="ch-table" tabindex="0" role="region" aria-label="Pistes d’amélioration, tableau défilant">
+        <table><thead><tr><th scope="col">Piste</th><th scope="col">Sites</th><th scope="col">Temps gagné</th><th scope="col">Poids gagné</th></tr></thead><tbody id="pf-pistes"></tbody></table>
+      </div>
+    </section>
+
+    <section class="ch-sec" id="points-a-corriger">
+      <h2>Points à corriger les plus fréquents</h2>
+      <p>Vérifications Lighthouse non réussies, avec le nombre de sites concernés.</p>
+      <div class="ch-table" tabindex="0" role="region" aria-label="Points à corriger, tableau défilant">
+        <table><thead><tr><th scope="col">Point</th><th scope="col">Catégorie</th><th scope="col">Sites</th></tr></thead><tbody id="pf-echecs"></tbody></table>
+      </div>
+    </section>
+
+    <details class="cf-methode">
+      <summary>Comment les mesures sont faites</summary>
+      <p>Chaque nuit, Lighthouse ouvre la page d’accueil en ligne de chaque site, comme un téléphone moyen sur un réseau 4G lent. Il fait 3 mesures par site et garde la médiane, car la note de vitesse varie d’un passage à l’autre. Une note de 100 en accessibilité ne veut pas dire que la page est accessible : Lighthouse n’en vérifie qu’une partie, d’où le contrôle de conformité, qui couvre toutes les pages.</p>
+    </details>
+  </div>
+  <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+</main>
+<footer class="pied">
+  <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
+  <p class="foot-links ap-lien"><a href="a-propos.html">À propos du guide</a> · <a class="lien-discret" href="chartes.html">Chartes</a></p>
+</footer>
+<script src="js/performance.js?v=1"></script>
+<script src="js/favoris.js?v=4"></script>
+<script src="js/sites-menu.js?v=3"></script>
+<script defer src="js/fil.js?v=2"></script>
+<script defer src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
+</body>
+</html>
