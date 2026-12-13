@@ -55,7 +55,7 @@ REGLES = [
     ('sombre', 'Graphique', 'Mode sombre', 'site'),
     ('mouvement', 'Accessibilité', 'Option « réduire les animations »', 'site'),
     ('focus', 'Accessibilité', 'Focus clavier visible', 'site'),
-    ('decl', 'Accessibilité', 'Lien « Accessibilité » en pied de page', 'site'),
+    ('decl', 'Accessibilité', 'Lien « Accessibilité » en pied', 'site'),
 ]
 AXE_REGLE = {'color-contrast': 'contraste', 'image-alt': 'alt', 'input-image-alt': 'alt', 'role-img-alt': 'alt',
              'svg-img-alt': 'alt', 'link-name': 'noms', 'button-name': 'noms', 'label': 'noms', 'select-name': 'noms',
