@@ -1,6 +1,6 @@
 {
 "date": "2026-12-14",
-"genere": "2026-12-14T05:55:46Z",
+"genere": "2026-12-14T09:03:57Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -655,26 +655,26 @@
 "id": "pistol",
 "nom": "Pistolet",
 "couleur": "#e0601f",
-"pages": 55,
+"pages": 58,
 "regles": {
 "h1": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "titres": {
-"conformes": 50,
-"concernees": 55,
-"score": 91
+"conformes": 52,
+"concernees": 58,
+"score": 90
 },
 "sommaire": {
-"conformes": 32,
-"concernees": 32,
+"conformes": 31,
+"concernees": 31,
 "score": 100
 },
 "ancres": {
-"conformes": 26,
-"concernees": 32,
+"conformes": 25,
+"concernees": 31,
 "score": 81
 },
 "haut": {
@@ -683,68 +683,68 @@
 "score": 100
 },
 "fil": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "pied": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "evitement": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "liens": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "contraste": {
-"conformes": 53,
-"concernees": 55,
-"score": 96
+"conformes": 56,
+"concernees": 58,
+"score": 97
 },
 "alt": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "noms": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "aria": {
-"conformes": 44,
-"concernees": 55,
-"score": 80
+"conformes": 47,
+"concernees": 58,
+"score": 81
 },
 "largeur": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "cibles": {
-"conformes": 50,
-"concernees": 55,
+"conformes": 53,
+"concernees": 58,
 "score": 91
 },
 "sources": {
-"conformes": 55,
-"concernees": 55,
-"score": 100
+"conformes": 57,
+"concernees": 58,
+"score": 98
 },
 "vous": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "date": {
-"conformes": 55,
-"concernees": 55,
+"conformes": 58,
+"concernees": 58,
 "score": 100
 },
 "accent": {
@@ -808,6 +808,16 @@
 "page": "disciplines.html",
 "regle": "aria",
 "detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. .t18-wrap"
+},
+{
+"page": "entraineurs-diplomes.html",
+"regle": "titres",
+"detail": "H1 puis H3 (« Filière fédérale · encadrement bénévole »)"
+},
+{
+"page": "entraineurs.html",
+"regle": "sources",
+"detail": "Trouvé : d’après"
 },
 {
 "page": "epreuves/percussion-centrale.html",
@@ -2318,26 +2328,26 @@
 "id": "qcm",
 "nom": "QCM",
 "couleur": "#0369a1",
-"pages": 3,
+"pages": 6,
 "regles": {
 "h1": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "titres": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "sommaire": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 4,
+"concernees": 4,
 "score": 100
 },
 "ancres": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 4,
+"concernees": 4,
 "score": 100
 },
 "haut": {
@@ -2346,68 +2356,68 @@
 "score": null
 },
 "fil": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "pied": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "evitement": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "liens": {
 "conformes": 0,
-"concernees": 3,
+"concernees": 6,
 "score": 0
 },
 "contraste": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "alt": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "noms": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "aria": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "largeur": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "cibles": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "sources": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "vous": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "date": {
-"conformes": 3,
-"concernees": 3,
+"conformes": 6,
+"concernees": 6,
 "score": 100
 },
 "accent": {
@@ -2453,12 +2463,27 @@
 "detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
 },
 {
+"page": "encadrants.html",
+"regle": "liens",
+"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
+},
+{
 "page": "index.html",
 "regle": "liens",
 "detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
 },
 {
+"page": "qcm-fftir-papier.html",
+"regle": "liens",
+"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
+},
+{
 "page": "qcm-fftir.html",
+"regle": "liens",
+"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
+},
+{
+"page": "statistiques.html",
 "regle": "liens",
 "detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
 },
