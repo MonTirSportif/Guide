@@ -1,11 +1,14 @@
 /* Guide MonTirSportif : page « Mon espace » (mon-espace.html).
    Rejoindre MonTirSportif (compte par lien reçu par mail, même base que le groupe SQ Air),
-   le groupe des utilisateurs SQ Air, et la gestion des favoris (voir, ouvrir, trier, renommer, supprimer,
+   le groupe des utilisateurs SQ Air, le résumé des favoris ; et sur favoris.html (data-page="favoris") la gestion des favoris (voir, ouvrir, trier, renommer, supprimer,
    exporter, importer). Les favoris vivent dans le navigateur (js/favoris.js) et, une fois connecté,
    sont synchronisés avec la table « favoris » (outils/favoris.sql). */
 (function () {
   'use strict';
   var F = window.MTS_FAV; if (!F) return;
+  /* deux pages : « Mon espace » (résumé des favoris) et « Mes favoris » (favoris.html : la liste complète) */
+  var PAGE = document.body.getAttribute('data-page') === 'favoris' ? 'favoris' : 'espace';
+  if (PAGE === 'espace' && location.hash === '#favoris') { location.replace((document.querySelector('base[href]') ? location.pathname.replace(/mon-espace\.html$/, '') : '') + 'favoris.html'); return; }
   var LANGS = ['fr', 'en', 'de', 'es', 'it', 'pt'];
   var SB_URL = 'https://usubspvspiuqirugdurj.supabase.co';
   var SB_KEY = 'sb_publishable_7ebnCy3RhxWwxb75Jo8YBw_7hDN-Fkw';
@@ -127,6 +130,10 @@
     }
   };
 
+  /* textes des deux pages pour les favoris (résumé dans Mon espace, compte dans Mes favoris) */
+  var X = {"fr": {"fg": "Gérer mes favoris", "r_s": "Touchez ☆ à côté d’une page du guide, ou ☆ Favori en haut d’une page des sites, pour la garder ici.", "r_l": "Gérer mes favoris", "r_ls": "Mode d’emploi, vidéo, trier, renommer, exporter →", "r_plus": "… et {n} autre(s)", "fc_co": "Vos favoris sont synchronisés avec votre compte : vous les retrouvez sur tous vos appareils.", "fc_sans": "Sans compte, vos favoris restent dans ce navigateur.", "fc_b": "Créer mon compte gratuit"}, "en": {"fg": "Manage my favourites", "r_s": "Tap ☆ next to a page in the guide, or ☆ Favourite at the top of a page on the sites, to keep it here.", "r_l": "Manage my favourites", "r_ls": "How-to, video, sort, rename, export →", "r_plus": "… and {n} more", "fc_co": "Your favourites are synced with your account: you find them on all your devices.", "fc_sans": "Without an account, your favourites stay in this browser.", "fc_b": "Create my free account"}, "de": {"fg": "Meine Favoriten verwalten", "r_s": "Tippen Sie auf ☆ neben einer Seite des Wegweisers oder oben auf einer Seite der Websites auf ☆ Favorit, um sie hier zu behalten.", "r_l": "Meine Favoriten verwalten", "r_ls": "Anleitung, Video, sortieren, umbenennen, exportieren →", "r_plus": "… und {n} weitere", "fc_co": "Ihre Favoriten sind mit Ihrem Konto synchronisiert: Sie finden sie auf allen Geräten.", "fc_sans": "Ohne Konto bleiben Ihre Favoriten in diesem Browser.", "fc_b": "Kostenloses Konto erstellen"}, "es": {"fg": "Gestionar mis favoritos", "r_s": "Toque ☆ junto a una página de la guía, o ☆ Favorito arriba de una página de los sitios, para guardarla aquí.", "r_l": "Gestionar mis favoritos", "r_ls": "Instrucciones, vídeo, ordenar, renombrar, exportar →", "r_plus": "… y {n} más", "fc_co": "Sus favoritos están sincronizados con su cuenta: los encuentra en todos sus dispositivos.", "fc_sans": "Sin cuenta, sus favoritos se quedan en este navegador.", "fc_b": "Crear mi cuenta gratuita"}, "it": {"fg": "Gestisci i miei preferiti", "r_s": "Tocca ☆ accanto a una pagina della guida, o ☆ Preferito in cima a una pagina dei siti, per tenerla qui.", "r_l": "Gestisci i miei preferiti", "r_ls": "Istruzioni, video, ordina, rinomina, esporta →", "r_plus": "… e altri {n}", "fc_co": "I tuoi preferiti sono sincronizzati con il tuo account: li ritrovi su tutti i dispositivi.", "fc_sans": "Senza account, i tuoi preferiti restano in questo browser.", "fc_b": "Crea il mio account gratuito"}, "pt": {"fg": "Gerir os meus favoritos", "r_s": "Toque em ☆ ao lado de uma página do guia, ou em ☆ Favorito no topo de uma página dos sites, para a guardar aqui.", "r_l": "Gerir os meus favoritos", "r_ls": "Instruções, vídeo, ordenar, mudar o nome, exportar →", "r_plus": "… e mais {n}", "fc_co": "Os seus favoritos estão sincronizados com a sua conta: encontra-os em todos os dispositivos.", "fc_sans": "Sem conta, os seus favoritos ficam neste navegador.", "fc_b": "Criar a minha conta gratuita"}};
+  Object.keys(X).forEach(function (l) { Object.keys(X[l]).forEach(function (k) { T[l][k] = X[l][k]; }); });
+
   function $(s) { return document.querySelector(s); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function choisir() {
@@ -140,6 +147,11 @@
 
   /* ---------- textes fixes ---------- */
   function textes() {
+    if (PAGE === 'favoris') {
+      document.title = (window.MTS_FP ? window.MTS_FP.titre : t.f_t) + ' – ' + ({ fr: 'Le guide MonTirSportif', en: 'The MonTirSportif guide', de: 'Der MonTirSportif-Wegweiser', es: 'La guía MonTirSportif', it: 'La guida MonTirSportif', pt: 'O guia MonTirSportif' })[lang];
+      $('#f-t').textContent = t.fg; $('#f-s').textContent = window.MTS_FP ? window.MTS_FP.f_s : '';
+      return;
+    }
     document.title = t.titre + ' – ' + ({ fr: 'Le guide MonTirSportif', en: 'The MonTirSportif guide', de: 'Der MonTirSportif-Wegweiser', es: 'La guía MonTirSportif', it: 'La guida MonTirSportif', pt: 'O guia MonTirSportif' })[lang];
     $('#me-titre').textContent = t.titre; $('#me-lead').textContent = t.lead;
     $('#g-w').textContent = '🚧 ' + t.g_w;
@@ -148,7 +160,19 @@
     g.querySelector('b').textContent = t.g_l; g.querySelector('small').textContent = t.g_s;
     $('#c-k').textContent = t.c_k; $('#c-t').textContent = t.c_t; $('#c-p').textContent = t.c_p;
     var c = $('#c-lien'); c.querySelector('b').textContent = t.c_l; c.querySelector('small').textContent = t.c_s;
-    $('#f-t').textContent = t.f_t; $('#f-s').textContent = t.f_s;
+    $('#f-t').textContent = t.f_t; $('#f-s').textContent = t.r_s;
+  }
+  /* Mon espace : les 5 premiers favoris et le lien vers la page « Mes favoris » */
+  function rendreResume() {
+    var l = F.list(), p = document.querySelector('base[href]') ? lang + '/' : '';
+    $('#f-n').textContent = l.length ? l.length + t.n : '';
+    var h = l.length ? '<ul class="me-fl">' + l.slice(0, 5).map(function (f) {
+      var s = F.site(f.s, li);
+      return '<li class="me-f"><div class="me-fi"><a href="' + esc(f.u) + '"><span class="pg-s" style="--c:' + s.c + '">' + esc(s.nom) + '</span><b>' + esc(f.t) + '</b></a></div></li>';
+    }).join('') + '</ul>' + (l.length > 5 ? '<p class="me-note">' + esc(t.r_plus.replace('{n}', l.length - 5)) + '</p>' : '')
+      : '<p class="me-vide">' + esc(t.vide) + '</p>';
+    $('#f-liste').innerHTML = h;
+    $('#f-ajout').innerHTML = '<div class="me-links"><a href="' + p + 'favoris.html"><b>★ ' + esc(t.r_l) + '</b><small>' + esc(t.r_ls) + '</small></a></div>';
   }
 
   /* ---------- favoris ---------- */
@@ -165,6 +189,7 @@
     return l;
   }
   function rendreFavoris() {
+    if (PAGE === 'espace') { rendreResume(); return; }
     var tous = F.list(), l = vue(), bouge = tri === 'moi' && !filtre;
     $('#f-n').textContent = tous.length ? tous.length + t.n : '';
     $('#f-outils').hidden = !tous.length;
@@ -271,6 +296,7 @@
     /* pour « Mes séries » (js/mes-series.js) : le compte connecté ou non */
     window.MTS_COMPTE = sb && user ? { sb: sb, user: user } : null;
     try { window.dispatchEvent(new CustomEvent('mts-compte', { detail: window.MTS_COMPTE })); } catch (e) {}
+    if (PAGE === 'favoris') { compteFavoris(); return; }
     var box = $('#me-compte'), h = '<div class="kicker">' + esc(t.j_k) + '</div><h2>' + esc(t.j_t) + '</h2>';
     if (!sb) {
       h += '<p class="sous">' + esc(t.j_p) + '</p><p class="me-msg">' + esc(t.horsligne) + '</p>';
@@ -294,6 +320,15 @@
     });
     var d = $('#me-deco');
     if (d) d.addEventListener('click', function () { sb.auth.signOut().then(function () { user = null; etatSync = ''; rendreCompte(); }); });
+  }
+  /* page « Mes favoris » : une ligne sur le compte (synchronisé, ou créer un compte) */
+  function compteFavoris() {
+    var box = $('#f-compte'); if (!box) return;
+    var p = document.querySelector('base[href]') ? lang + '/' : '';
+    box.innerHTML = sb && user
+      ? '<p class="me-qui">✓ ' + esc(t.fc_co) + '<br><small>' + esc(t.connecte) + '<b>' + esc(user.email || '') + '</b></small></p><p id="me-sync" class="me-msg' + (etatSync === t.sync_ok ? ' ok' : '') + '" aria-live="polite">' + esc(etatSync) + '</p>'
+      : '<p class="me-qui">' + esc(t.fc_sans) + '</p><p><a class="cb-b" href="' + p + 'mon-espace.html#me-compte">' + esc(t.fc_b) + ' →</a></p>';
+    if (F.refresh) F.refresh();
   }
   function montrerSync(txt, ok) { etatSync = txt; var m = $('#me-sync'); if (m) { m.textContent = txt; m.className = 'me-msg' + (ok ? ' ok' : ''); } }
   function absente(err) { var s = ((err && (err.code + ' ' + err.message)) || ''); return /PGRST205|42P01|favoris/.test(s) && /not find|does not exist|schema cache|relation/i.test(s); }
@@ -347,5 +382,5 @@
     });
   }
 
-  textes(); outilsFavoris(); rendreFavoris(); demarrerCompte();
+  textes(); if (PAGE === 'favoris') outilsFavoris(); rendreFavoris(); demarrerCompte();
 })();

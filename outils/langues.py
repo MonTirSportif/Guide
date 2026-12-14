@@ -38,6 +38,13 @@ FIXES = {
         'it': ('Informazioni sulla guida – MonTirSportif', 'Informazioni sulla guida MonTirSportif: cosa fa, i siti della famiglia MonTirSportif, contatti, avvertenza, cookie e attività dei siti. In 6 lingue.'),
         'pt': ('Sobre o guia – MonTirSportif', 'Sobre o guia MonTirSportif: o que faz, os sites da família MonTirSportif, contacto, aviso, cookies e atividade dos sites. Em 6 línguas.'),
     },
+    'favoris': {
+        'en': ('My favourites: how-to and video – The MonTirSportif guide', 'My favourites, your personal MonTirSportif space: keep pages from every site in one place. Step-by-step guide and video demonstration.'),
+        'de': ('Meine Favoriten: Anleitung und Video – Der MonTirSportif-Wegweiser', 'Meine Favoriten, Ihr persönlicher MonTirSportif-Bereich: Seiten aller Websites an einem Ort. Schritt-für-Schritt-Anleitung und Video.'),
+        'es': ('Mis favoritos: instrucciones y vídeo – La guía MonTirSportif', 'Mis favoritos, su espacio personal MonTirSportif: las páginas de todos los sitios en un solo lugar. Instrucciones paso a paso y vídeo.'),
+        'it': ('I miei preferiti: istruzioni e video – La guida MonTirSportif', 'I miei preferiti, il tuo spazio personale MonTirSportif: le pagine di tutti i siti in un unico posto. Istruzioni passo passo e video.'),
+        'pt': ('Os meus favoritos: instruções e vídeo – O guia MonTirSportif', 'Os meus favoritos, o seu espaço pessoal MonTirSportif: as páginas de todos os sites num só lugar. Instruções passo a passo e vídeo.'),
+    },
     'mon-espace': {
         'en': ('My space – The MonTirSportif guide', 'Join MonTirSportif and keep your favourite pages from every site in one place: view, sort, rename and delete them, on all your devices.'),
         'de': ('Mein Bereich – Der MonTirSportif-Wegweiser', 'Treten Sie MonTirSportif bei und behalten Sie Ihre Lieblingsseiten aller Websites an einem Ort: ansehen, sortieren, umbenennen, löschen.'),

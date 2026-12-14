@@ -163,7 +163,7 @@
   function blocAccueil() {
     var box = document.getElementById('compte-bloc'); if (!box) return;
     var l = lang(), t = T[l] || T.fr, n = lire(KEY).length, c = compte(), p = '/' + (l === 'fr' ? '' : l + '/');
-    var fav = '<a href="' + p + 'mon-espace.html#favoris"><b>★ ' + t.mine + (n ? ' (' + n + ')' : '') + '</b><small>' + (n ? t.fav_s : t.aucun) + '</small></a>';
+    var fav = '<a href="' + p + 'favoris.html"><b>★ ' + t.mine + (n ? ' (' + n + ')' : '') + '</b><small>' + (n ? t.fav_s : t.aucun) + '</small></a>';
     var h = c
       ? '<div class="cb-t"><div class="kicker">' + t.espace + '</div><h2>' + t.c_t + '</h2><p class="sous">' + t.c_p + '<b>' + escH(c.email) + '</b></p></div>' +
         '<div class="cb-l">' + fav + '<a href="' + p + 'mon-espace.html"><b>' + ICO_P + ' ' + t.espace + '</b><small>' + t.co + escH(c.email) + '</small></a>' +

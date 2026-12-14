@@ -26,6 +26,12 @@ Modifier seulement les pages françaises, puis relancer le script (la mise à jo
 
 ## Mon espace et les favoris
 
+`favoris.html` : la page « Mes favoris » (espace personnel, vidéo de démonstration, mode d'emploi pas à pas, gestion
+complète de la liste, questions fréquentes). Textes fixes dans `js/favoris-page.js` ; liste et compte dans `js/mon-espace.js`
+(`<body data-page="favoris">`). Mon espace n'en montre qu'un résumé ; l'ancienne adresse `mon-espace.html#favoris` y renvoie.
+Vidéos `video/favoris-XX.mp4` (+ `.jpg`, `.vtt` sous-titres) : `python3 outils/video-favoris.py` (serveur local
+`python3 -m http.server 8765` à la racine, dépôt pistol cloné à côté), à relancer si la page change beaucoup.
+
 `mon-espace.html` : rejoindre MonTirSportif (compte par lien reçu par mail, même base Supabase que le groupe SQ Air),
 le lien vers le groupe des utilisateurs SQ Air, et la gestion des favoris (voir, chercher, trier, monter/descendre,
 renommer, supprimer, ajouter par adresse, exporter/importer, tout supprimer).

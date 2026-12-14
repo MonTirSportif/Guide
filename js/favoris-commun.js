@@ -158,7 +158,7 @@
     if (!pan) {
       pan = document.createElement('div'); pan.id = 'mts-fav-pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-modal', 'true'); pan.setAttribute('aria-label', T.mine[li]);
       pan.innerHTML = '<div class="fp"><button type="button" class="fp-x" aria-label="' + T.fermer[li] + '">×</button><h2>★ ' + T.mine[li] + '</h2><ul></ul><p class="fp-n"></p>' +
-        '<a class="fp-g" href="' + GUIDE + (lg === 'fr' ? '' : lg + '/') + 'mon-espace.html">' + T.gerer[li] + '</a></div>';
+        '<a class="fp-g" href="' + GUIDE + (lg === 'fr' ? '' : lg + '/') + 'favoris.html">' + T.gerer[li] + '</a></div>';
       pan.addEventListener('click', function (e) {
         var rm = e.target.closest('li button');
         if (rm) { envoyer({ op: 'retirer', u: rm.dataset.u }); return; }
