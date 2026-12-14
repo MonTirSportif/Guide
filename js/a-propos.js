@@ -82,16 +82,16 @@
   }
   var lang = choisir();
 
-  /* nombre d'usagers de la base Supabase (fonction nb_usagers, voir outils/compteur.sql) : le chiffre seul */
+  /* nombre d'usagers de la base Supabase (fonction nb_usagers, voir outils/compteur.sql) : SQ · total, les chiffres seuls */
   var NB = null;
   function nbUsagers() {
     var el = $('#ap-nb'); if (!el) return;
-    function montrer() { if (typeof NB === 'number' && NB > 0) { el.textContent = NB.toLocaleString(lang); el.hidden = false; } }
+    function montrer() { if (NB && NB.total > 0) { el.innerHTML = '<span title="SQ">' + NB.sq.toLocaleString(lang) + '</span> · <span title="Total">' + NB.total.toLocaleString(lang) + '</span>'; el.hidden = false; } }
     if (NB !== null) { montrer(); return; }
     var k = 'sb_publishable_7ebnCy3RhxWwxb75Jo8YBw_7hDN-Fkw';
     fetch('https://usubspvspiuqirugdurj.supabase.co/rest/v1/rpc/nb_usagers', { method: 'POST', headers: { apikey: k, 'Content-Type': 'application/json' }, body: '{}' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (n) { NB = Number(n) || 0; var e = $('#ap-nb'); if (e) { el = e; montrer(); } })
+      .then(function (n) { NB = n && typeof n === 'object' ? { sq: Number(n.sq) || 0, total: Number(n.total) || 0 } : false; var e = $('#ap-nb'); if (e) { el = e; montrer(); } })
       .catch(function () {});
   }
   function sec(t, i, corps) { var s = t.s[i]; return '<section id="' + s[0] + '" class="bloc ap"><div class="kicker">' + s[1] + '</div><h2>' + s[2] + '</h2>' + corps + '</section>'; }
