@@ -82,6 +82,18 @@
   }
   var lang = choisir();
 
+  /* nombre d'usagers de la base Supabase (fonction nb_usagers, voir outils/compteur.sql) : le chiffre seul */
+  var NB = null;
+  function nbUsagers() {
+    var el = $('#ap-nb'); if (!el) return;
+    function montrer() { if (typeof NB === 'number' && NB > 0) { el.textContent = NB.toLocaleString(lang); el.hidden = false; } }
+    if (NB !== null) { montrer(); return; }
+    var k = 'sb_publishable_7ebnCy3RhxWwxb75Jo8YBw_7hDN-Fkw';
+    fetch('https://usubspvspiuqirugdurj.supabase.co/rest/v1/rpc/nb_usagers', { method: 'POST', headers: { apikey: k, 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (n) { NB = Number(n) || 0; var e = $('#ap-nb'); if (e) { el = e; montrer(); } })
+      .catch(function () {});
+  }
   function sec(t, i, corps) { var s = t.s[i]; return '<section id="' + s[0] + '" class="bloc ap"><div class="kicker">' + s[1] + '</div><h2>' + s[2] + '</h2>' + corps + '</section>'; }
   function rendre() {
     var li = LANGS.indexOf(lang), t = T[lang], p = lang === 'fr' ? '' : lang + '/';
@@ -102,8 +114,9 @@
         '<div class="pg"><b>' + t.reseaux + '</b><p><a href="https://www.youtube.com/@montirsportif" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://www.facebook.com/montirsportif" target="_blank" rel="noopener">Facebook ↗</a> · <a href="https://www.instagram.com/montirsportif/" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.tiktok.com/@montirsportif" target="_blank" rel="noopener">TikTok ↗</a></p></div></div>') +
       sec(t, 3, '<p>' + t.avert + '</p>') +
       sec(t, 4, '<p>' + t.cookies + '</p><p>' + t.detail + ' <a href="https://pistol.montirsportif.com/' + p + 'confidentialite.html">' + t.conf + '</a> · <a href="https://pistol.montirsportif.com/' + p + 'mentions-legales.html">' + t.ml + '</a>.</p>') +
-      sec(t, 5, '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div>');
+      sec(t, 5, '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div><p id="ap-nb" class="ap-nb" hidden></p>');
     $('#ap-corps').innerHTML = h;
+    nbUsagers();
     if (window.mtsActivite) window.mtsActivite();
     else if (!document.getElementById('mts-act-js')) { var sc = document.createElement('script'); sc.id = 'mts-act-js'; sc.src = 'https://prep.montirsportif.com/js/activite.js?v=9'; document.head.appendChild(sc); }
   }

@@ -247,3 +247,4 @@ body.cherche .accueil{display:none}
 .hero:not(:has(>.fil)):not(:has(>p>.retour))::before{content:"";display:block;height:var(--mts-cible,2rem);margin-bottom:.9rem}
 @media print{.hero::before{display:none}}
 /* fin stabilité au chargement */
+.ap-nb{color:var(--mut);opacity:.6;font-size:.72rem;text-align:right;margin:.5rem 0 0}
