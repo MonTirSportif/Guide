@@ -1,6 +1,6 @@
 {
-"date": "2026-12-13",
-"genere": "2026-12-13T20:41:37Z",
+"date": "2026-12-14",
+"genere": "2026-12-14T05:55:46Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -703,9 +703,9 @@
 "score": 100
 },
 "contraste": {
-"conformes": 55,
+"conformes": 53,
 "concernees": 55,
-"score": 100
+"score": 96
 },
 "alt": {
 "conformes": 55,
@@ -885,6 +885,16 @@
 "detail": "H1 puis H3 (« Ajouter une compétition »)"
 },
 {
+"page": "navigation.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
 "page": "questions-frequentes.html",
 "regle": "titres",
 "detail": "H1 puis H3 (« Découvrir le tir »)"
@@ -931,26 +941,26 @@
 "id": "prep",
 "nom": "Préparation",
 "couleur": "#7656d6",
-"pages": 65,
+"pages": 69,
 "regles": {
 "h1": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "titres": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "sommaire": {
-"conformes": 38,
-"concernees": 38,
+"conformes": 37,
+"concernees": 37,
 "score": 100
 },
 "ancres": {
-"conformes": 37,
-"concernees": 38,
+"conformes": 36,
+"concernees": 37,
 "score": 97
 },
 "haut": {
@@ -959,68 +969,68 @@
 "score": 100
 },
 "fil": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "pied": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "evitement": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "liens": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "contraste": {
-"conformes": 65,
-"concernees": 65,
-"score": 100
+"conformes": 68,
+"concernees": 69,
+"score": 99
 },
 "alt": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "noms": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "aria": {
-"conformes": 60,
-"concernees": 65,
-"score": 92
+"conformes": 64,
+"concernees": 69,
+"score": 93
 },
 "largeur": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "cibles": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "sources": {
 "conformes": 65,
-"concernees": 65,
-"score": 100
+"concernees": 69,
+"score": 94
 },
 "vous": {
-"conformes": 64,
-"concernees": 65,
-"score": 98
+"conformes": 68,
+"concernees": 69,
+"score": 99
 },
 "date": {
-"conformes": 65,
-"concernees": 65,
+"conformes": 69,
+"concernees": 69,
 "score": 100
 },
 "accent": {
@@ -1061,9 +1071,29 @@
 },
 "defauts": [
 {
-"page": "imprimer-ses-cibles.html",
+"page": "cibles-10m.html",
 "regle": "aria",
 "detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. #cibles-5-10m > table"
+},
+{
+"page": "cibles-10m.html",
+"regle": "sources",
+"detail": "Trouvé : d’après"
+},
+{
+"page": "cibles-rink-scatt.html",
+"regle": "sources",
+"detail": "Trouvé : d’après"
+},
+{
+"page": "cibles-vitesse-olympique.html",
+"regle": "sources",
+"detail": "Trouvé : d’après"
+},
+{
+"page": "imprimer-ses-cibles.html",
+"regle": "sources",
+"detail": "Trouvé : d’après"
 },
 {
 "page": "lacher-formes.html",
@@ -1089,6 +1119,11 @@
 "page": "preparation-technique.html",
 "regle": "ancres",
 "detail": "Sans ancre : Sur les sites MonTirSportif"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
 },
 {
 "page": "technique-exercices.html",
@@ -1155,9 +1190,9 @@
 "score": 100
 },
 "contraste": {
-"conformes": 30,
+"conformes": 28,
 "concernees": 30,
-"score": 100
+"score": 93
 },
 "alt": {
 "conformes": 30,
@@ -1272,6 +1307,16 @@
 "detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. table"
 },
 {
+"page": "navigation.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
 "page": "questions-frequentes.html",
 "regle": "titres",
 "detail": "H1 puis H3 (« Découvrir la carabine »)"
@@ -1292,7 +1337,7 @@
 "detail": "Pas de lien « Accessibilité » dans le pied de page"
 }
 ],
-"score": 95
+"score": 94
 },
 {
 "id": "edt",
@@ -1346,9 +1391,9 @@
 "score": 100
 },
 "contraste": {
-"conformes": 24,
+"conformes": 22,
 "concernees": 24,
-"score": 100
+"score": 92
 },
 "alt": {
 "conformes": 24,
@@ -1458,6 +1503,16 @@
 "detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. .cmdt"
 },
 {
+"page": "navigation.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
 "page": "(tout le site)",
 "regle": "decl",
 "detail": "Pas de lien « Accessibilité » dans le pied de page"
@@ -1517,9 +1572,9 @@
 "score": 100
 },
 "contraste": {
-"conformes": 21,
+"conformes": 19,
 "concernees": 21,
-"score": 100
+"score": 90
 },
 "alt": {
 "conformes": 21,
@@ -1629,6 +1684,16 @@
 "detail": "43 éléments trop petits : Pistolet 10 m Pistolet vitesse, Poussin (école de tir) Benjami, EntraînementMatch, ?"
 },
 {
+"page": "navigation.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
 "page": "reglage-clics.html",
 "regle": "titres",
 "detail": "H1 puis H3 (« Les impacts »)"
@@ -1693,9 +1758,9 @@
 "score": 100
 },
 "contraste": {
-"conformes": 29,
+"conformes": 27,
 "concernees": 29,
-"score": 100
+"score": 93
 },
 "alt": {
 "conformes": 29,
@@ -1850,6 +1915,16 @@
 "detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. .cmdt"
 },
 {
+"page": "navigation.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
 "page": "(tout le site)",
 "regle": "decl",
 "detail": "Pas de lien « Accessibilité » dans le pied de page"
@@ -1909,9 +1984,9 @@
 "score": 100
 },
 "contraste": {
-"conformes": 35,
+"conformes": 33,
 "concernees": 35,
-"score": 100
+"score": 94
 },
 "alt": {
 "conformes": 35,
@@ -2076,6 +2151,16 @@
 "detail": "6 éléments trop petits : Tout, La classification, Compétition et règlement, Le matériel"
 },
 {
+"page": "navigation.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
 "page": "questions-frequentes.html",
 "regle": "titres",
 "detail": "H1 puis H3 (« Découvrir »)"
@@ -2230,6 +2315,162 @@
 "score": 96
 },
 {
+"id": "qcm",
+"nom": "QCM",
+"couleur": "#0369a1",
+"pages": 3,
+"regles": {
+"h1": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"titres": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"sommaire": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"ancres": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"haut": {
+"conformes": 0,
+"concernees": 0,
+"score": null
+},
+"fil": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"pied": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"evitement": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"liens": {
+"conformes": 0,
+"concernees": 3,
+"score": 0
+},
+"contraste": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"alt": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"noms": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"aria": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"largeur": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"cibles": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"sources": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"vous": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"date": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"accent": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"luciole": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"commune": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"sombre": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"mouvement": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"focus": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"decl": {
+"conformes": 0,
+"concernees": 1,
+"score": 0
+}
+},
+"defauts": [
+{
+"page": "a-propos.html",
+"regle": "liens",
+"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
+},
+{
+"page": "index.html",
+"regle": "liens",
+"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
+},
+{
+"page": "qcm-fftir.html",
+"regle": "liens",
+"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
+},
+{
+"page": "(tout le site)",
+"regle": "decl",
+"detail": "Pas de lien « Accessibilité » dans le pied de page"
+}
+],
+"score": 92
+},
+{
 "id": "club",
 "nom": "Club",
 "couleur": "#c4302b",
@@ -2281,9 +2522,9 @@
 "score": 100
 },
 "contraste": {
-"conformes": 18,
+"conformes": 17,
 "concernees": 18,
-"score": 100
+"score": 94
 },
 "alt": {
 "conformes": 18,
@@ -2362,6 +2603,11 @@
 }
 },
 "defauts": [
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
 {
 "page": "(tout le site)",
 "regle": "decl",
@@ -2661,26 +2907,26 @@
 "id": "actu",
 "nom": "Actu",
 "couleur": "#8a5f00",
-"pages": 9,
+"pages": 11,
 "regles": {
 "h1": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "titres": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "sommaire": {
 "conformes": 4,
-"concernees": 4,
-"score": 100
+"concernees": 5,
+"score": 80
 },
 "ancres": {
-"conformes": 4,
-"concernees": 4,
+"conformes": 5,
+"concernees": 5,
 "score": 100
 },
 "haut": {
@@ -2689,69 +2935,69 @@
 "score": 100
 },
 "fil": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "pied": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "evitement": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "liens": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "contraste": {
-"conformes": 9,
-"concernees": 9,
-"score": 100
+"conformes": 10,
+"concernees": 11,
+"score": 91
 },
 "alt": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "noms": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "aria": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "largeur": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "cibles": {
-"conformes": 1,
-"concernees": 9,
-"score": 11
+"conformes": 3,
+"concernees": 11,
+"score": 27
 },
 "sources": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "vous": {
-"conformes": 9,
-"concernees": 9,
+"conformes": 11,
+"concernees": 11,
 "score": 100
 },
 "date": {
 "conformes": 9,
-"concernees": 9,
-"score": 100
+"concernees": 11,
+"score": 82
 },
 "accent": {
 "conformes": 1,
@@ -2793,7 +3039,22 @@
 {
 "page": "49e-cdf-10-18m-chalons.html",
 "regle": "cibles",
-"detail": "5 éléments trop petits : Le plan de tir, Les disciplines, Les documents de la FFTir, Se rendre au championnat"
+"detail": "6 éléments trop petits : Ras le cut, Le plan de tir, Les disciplines, Les documents de la FFTir"
+},
+{
+"page": "49e-cdf-plan-de-tir.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "49e-cdf-ras-le-cut.html",
+"regle": "sommaire",
+"detail": "5 intertitres H2, pas de sommaire"
+},
+{
+"page": "49e-cdf-ras-le-cut.html",
+"regle": "date",
+"detail": ""
 },
 {
 "page": "a-propos.html",
@@ -2822,6 +3083,11 @@
 },
 {
 "page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
 "regle": "cibles",
 "detail": "3 éléments trop petits : Pour qui ?, La carte des sites, La carte du site Actu"
 },
@@ -2836,7 +3102,7 @@
 "detail": "Pas de lien « Accessibilité » dans le pied de page"
 }
 ],
-"score": 92
+"score": 91
 },
 {
 "id": "thot",
@@ -2890,9 +3156,9 @@
 "score": 100
 },
 "contraste": {
-"conformes": 8,
+"conformes": 6,
 "concernees": 8,
-"score": 100
+"score": 75
 },
 "alt": {
 "conformes": 8,
@@ -2972,12 +3238,22 @@
 },
 "defauts": [
 {
+"page": "navigation.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "qu-est-ce-qu-on-fait-la.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
 "page": "(tout le site)",
 "regle": "decl",
 "detail": "Pas de lien « Accessibilité » dans le pied de page"
 }
 ],
-"score": 96
+"score": 95
 }
 ]
 }
