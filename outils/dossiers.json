@@ -1213,6 +1213,9 @@
      "As regras de ouro, com pistola, carabina e armas regulamentares."
     ],
     "liens": [
+     "secu/regles.html#regles-or",
+     "secu/regles.html#toujours",
+     "secu/regles.html#jamais",
      "pistol/infos-pratiques.html#securite",
      "pistol/infos-pratiques.html#securite-8",
      "pistol/infos-pratiques.html#securite-definitions",
@@ -1239,6 +1242,11 @@
      "Chegar ao posto, os incidentes, dirigir uma linha de tiro, a arbitragem."
     ],
     "liens": [
+     "secu/pas-de-tir.html#drapeau",
+     "secu/pas-de-tir.html#commandements",
+     "secu/incidents.html#incident",
+     "secu/incidents.html#accident",
+     "secu/encadrer.html#debutant",
      "tar/securite-pas-de-tir.html#transport",
      "tar/securite-pas-de-tir.html#manipulations",
      "tar/securite-pas-de-tir.html#incident",
@@ -1265,6 +1273,7 @@
      "A audição, a visão, o chumbo, o ar comprimido."
     ],
     "liens": [
+     "secu/regles.html#protections",
      "pistol/infos-pratiques.html#bruit",
      "prep/materiel-equipement.html#protections-auditives",
      "prep/materiel-equipement.html#protections-oculaires",
@@ -1291,6 +1300,8 @@
      "Transportar a arma, detê-la, o que o clube deve afixar."
     ],
     "liens": [
+     "secu/transport.html#transport",
+     "secu/transport.html#maison",
      "pistol/manuel-fftir.html#mf-transport",
      "rifle/securite.html#s-transport",
      "club/armes.html#ar-detention",
