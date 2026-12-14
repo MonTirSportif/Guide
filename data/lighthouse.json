@@ -1,6 +1,6 @@
 {
-"date": "2026-12-13",
-"genere": "2026-12-13T20:41:11Z",
+"date": "2026-12-14",
+"genere": "2026-12-14T06:19:57Z",
 "appareil": "mobile (Moto G Power simulé, réseau 4G lent)",
 "passages": 3,
 "sites": [
@@ -9,18 +9,18 @@
 "nom": "Le guide",
 "url": "https://guide.montirsportif.com/",
 "notes": {
-"performance": 100,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1513,
-"lcp": 1513,
-"tbt": 51,
-"cls": 0.002,
-"si": 1513,
-"poids": 526
+"fcp": 1548,
+"lcp": 1548,
+"tbt": 50,
+"cls": 0.006,
+"si": 1548,
+"poids": 539
 },
 "pistes": [],
 "echecs": []
@@ -36,12 +36,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 951,
-"lcp": 1283,
-"tbt": 102,
+"fcp": 903,
+"lcp": 1278,
+"tbt": 110,
 "cls": 0.004,
-"si": 1553,
-"poids": 830
+"si": 2014,
+"poids": 853
 },
 "pistes": [],
 "echecs": []
@@ -51,18 +51,18 @@
 "nom": "Préparation",
 "url": "https://prep.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1735,
-"lcp": 1735,
-"tbt": 67,
+"fcp": 1613,
+"lcp": 1613,
+"tbt": 64,
 "cls": 0.004,
-"si": 2184,
-"poids": 829
+"si": 2724,
+"poids": 853
 },
 "pistes": [],
 "echecs": []
@@ -78,12 +78,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1522,
-"lcp": 1522,
-"tbt": 92,
+"fcp": 1678,
+"lcp": 1678,
+"tbt": 76,
 "cls": 0.001,
-"si": 1522,
-"poids": 813
+"si": 1678,
+"poids": 836
 },
 "pistes": [],
 "echecs": []
@@ -99,12 +99,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1671,
-"lcp": 1671,
-"tbt": 101,
+"fcp": 1694,
+"lcp": 1694,
+"tbt": 86,
 "cls": 0.075,
-"si": 1671,
-"poids": 824
+"si": 1694,
+"poids": 848
 },
 "pistes": [],
 "echecs": []
@@ -114,18 +114,18 @@
 "nom": "SQ Air",
 "url": "https://sq.montirsportif.com/",
 "notes": {
-"performance": 100,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1515,
-"lcp": 1515,
-"tbt": 62,
+"fcp": 1531,
+"lcp": 1531,
+"tbt": 103,
 "cls": 0.008,
-"si": 1515,
-"poids": 807
+"si": 1531,
+"poids": 830
 },
 "pistes": [],
 "echecs": []
@@ -141,12 +141,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1515,
-"lcp": 1515,
-"tbt": 58,
+"fcp": 1546,
+"lcp": 1546,
+"tbt": 62,
 "cls": 0.009,
-"si": 1515,
-"poids": 798
+"si": 1546,
+"poids": 821
 },
 "pistes": [],
 "echecs": []
@@ -162,12 +162,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1694,
-"lcp": 1694,
-"tbt": 80,
+"fcp": 1512,
+"lcp": 1512,
+"tbt": 68,
 "cls": 0.001,
-"si": 1694,
-"poids": 812
+"si": 1512,
+"poids": 835
 },
 "pistes": [],
 "echecs": []
@@ -177,18 +177,39 @@
 "nom": "Juge",
 "url": "https://juge.montirsportif.com/",
 "notes": {
+"performance": 99,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1548,
+"lcp": 1548,
+"tbt": 39,
+"cls": 0.001,
+"si": 1548,
+"poids": 816
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "qcm",
+"nom": "QCM",
+"url": "https://qcm.montirsportif.com/",
+"notes": {
 "performance": 100,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1518,
-"lcp": 1518,
-"tbt": 52,
+"fcp": 1512,
+"lcp": 1512,
+"tbt": 53,
 "cls": 0.001,
-"si": 1518,
-"poids": 792
+"si": 1512,
+"poids": 815
 },
 "pistes": [],
 "echecs": []
@@ -204,12 +225,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1724,
-"lcp": 1964,
-"tbt": 54,
+"fcp": 1545,
+"lcp": 1906,
+"tbt": 68,
 "cls": 0.075,
-"si": 1724,
-"poids": 830
+"si": 1635,
+"poids": 887
 },
 "pistes": [],
 "echecs": []
@@ -225,12 +246,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1514,
-"lcp": 1533,
-"tbt": 76,
+"fcp": 1543,
+"lcp": 1546,
+"tbt": 50,
 "cls": 0,
-"si": 2776,
-"poids": 777
+"si": 2880,
+"poids": 802
 },
 "pistes": [],
 "echecs": []
@@ -246,15 +267,21 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1676,
-"lcp": 1676,
-"tbt": 64,
-"cls": 0.094,
-"si": 1676,
-"poids": 791
+"fcp": 1543,
+"lcp": 1543,
+"tbt": 39,
+"cls": 0.102,
+"si": 1543,
+"poids": 815
 },
 "pistes": [],
-"echecs": []
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+}
+]
 },
 {
 "id": "actu",
@@ -267,12 +294,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1520,
-"lcp": 1520,
-"tbt": 44,
-"cls": 0.001,
-"si": 1520,
-"poids": 730
+"fcp": 1517,
+"lcp": 1517,
+"tbt": 56,
+"cls": 0,
+"si": 1517,
+"poids": 809
 },
 "pistes": [],
 "echecs": []
@@ -288,12 +315,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1513,
-"lcp": 1513,
-"tbt": 56,
+"fcp": 1540,
+"lcp": 1540,
+"tbt": 50,
 "cls": 0.011,
-"si": 1513,
-"poids": 789
+"si": 1564,
+"poids": 861
 },
 "pistes": [],
 "echecs": []
