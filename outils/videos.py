@@ -16,9 +16,9 @@ informations YouTube, et le signale.
 import datetime, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITES = ['guide', 'pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge',
+SITES = ['guide', 'pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge', 'qcm',
          'club', 'iau', 'prov', 'actu', 'thot']
-DEPOTS = {'guide': 'Guide', 'thot': 'THOT'}  # noms de dépôts dont la casse diffère du sous-domaine
+DEPOTS = {'guide': 'Guide', 'thot': 'THOT', 'qcm': 'Qcm'}  # noms de dépôts dont la casse diffère du sous-domaine
 MOTIF = re.compile(r'class="yt"\s+data-id="([A-Za-z0-9_-]{11})"')
 API = 'https://www.googleapis.com/youtube/v3/videos'
 
