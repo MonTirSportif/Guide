@@ -255,6 +255,7 @@
     if (document.documentElement.scrollHeight < innerHeight * 2.2) return;
     rappel = document.createElement('aside'); rappel.className = 'mts-fr';
     main.appendChild(rappel);
+    caler(rappel, true);
     rappel.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (b) { b.disabled = true; basculer(function () { b.disabled = false; }); }
@@ -276,6 +277,20 @@
     var hero = main.querySelector('.hero, .theme-head, header');
     blocA = document.createElement('section'); blocA.className = 'mts-fhm'; blocA.setAttribute('aria-label', T.mine[li]);
     if (hero && hero.parentNode) hero.parentNode.insertBefore(blocA, hero.nextSibling); else main.insertBefore(blocA, main.firstChild);
+    caler(blocA);
+  }
+  /* aligne le bloc sur la largeur du contenu qui le suit (les sections ont leur propre largeur maximale selon les sites) */
+  function caler(el, avant) {
+    try {
+      var nx = avant ? 'previousElementSibling' : 'nextElementSibling';
+      var ref = el[nx]; while (ref && (ref.offsetParent === null || /^(SCRIPT|STYLE|P)$/.test(ref.tagName))) ref = ref[nx];
+      if (!ref) return;
+      var cs = getComputedStyle(ref), mw = cs.maxWidth, pl = cs.paddingLeft, pr = cs.paddingRight;
+      if (mw === 'none' && ref.firstElementChild) { var c2 = getComputedStyle(ref.firstElementChild); if (c2.maxWidth !== 'none') { mw = c2.maxWidth; pl = c2.paddingLeft; pr = c2.paddingRight; cs = c2; } }
+      if (mw === 'none') return;
+      var inner = cs.boxSizing === 'border-box' ? 'calc(' + mw + ' - ' + pl + ' - ' + pr + ')' : mw;
+      el.style.maxWidth = inner; el.style.width = 'calc(100% - ' + pl + ' - ' + pr + ')'; el.style.marginLeft = el.style.marginRight = 'auto'; el.style.boxSizing = 'border-box';
+    } catch (e) {}
   }
   function rendreAccueil() {
     if (!blocA) return;
