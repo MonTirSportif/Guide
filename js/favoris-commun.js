@@ -3,6 +3,9 @@
    (https://guide.montirsportif.com/fav-pont.html). Sur chaque page :
    - le bouton « ☆ Favori » en haut de la page (à la place de l'ancien « ☆ Mes pages » de nav.js) ;
    - le bouton « ★ Mes favoris » dans l'en-tête, qui ouvre la liste (et la barre d'onglets de l'appli) ;
+   - pour les faire connaître : une bulle d'aide (une seule fois, dès la 2e page vue, tant qu'il n'y a aucun favori),
+     un rappel « Cette page vous a servi ? » en bas des pages longues, une confirmation après chaque ajout ou retrait,
+     un bloc « Mes favoris » en haut de l'accueil et du plan du site, « ★ Mes favoris » dans le menu ☰ et le pied de page ;
    - les anciens « Mes pages » du site (localStorage mts-fav, mts-fav-en…) sont repris une fois dans la liste commune.
    Si le guide ne répond pas (hors connexion), rien ne change : l'ancien bouton du site reste en place. */
 (function () {
@@ -23,6 +26,21 @@
     retirer: ['Retirer ', 'Remove ', 'Entfernen: ', 'Quitar ', 'Rimuovi ', 'Retirar '],
     vide: ['Aucun favori pour l’instant. Touchez ☆ Favori en haut d’une page pour l’ajouter ici.', 'No favourites yet. Tap ☆ Favourite at the top of a page to add it here.', 'Noch keine Favoriten. Tippen Sie oben auf einer Seite auf ☆ Favorit, um sie hier hinzuzufügen.', 'Aún no hay favoritos. Toque ☆ Favorito arriba de una página para añadirla aquí.', 'Ancora nessun preferito. Tocca ☆ Preferito in cima a una pagina per aggiungerla qui.', 'Ainda não há favoritos. Toque em ☆ Favorito no topo de uma página para a adicionar aqui.'],
     note: ['Les mêmes favoris sur tous les sites MonTirSportif.', 'The same favourites on every MonTirSportif site.', 'Dieselben Favoriten auf allen MonTirSportif-Websites.', 'Los mismos favoritos en todos los sitios MonTirSportif.', 'Gli stessi preferiti su tutti i siti MonTirSportif.', 'Os mesmos favoritos em todos os sites MonTirSportif.'],
+    bulle: ['Gardez cette page : touchez ☆ Favori. Vos favoris vous suivent sur tous les sites MonTirSportif.', 'Keep this page: tap ☆ Favourite. Your favourites follow you on every MonTirSportif site.', 'Behalten Sie diese Seite: Tippen Sie auf ☆ Favorit. Ihre Favoriten begleiten Sie auf allen MonTirSportif-Websites.', 'Guarde esta página: toque ☆ Favorito. Sus favoritos le siguen en todos los sitios MonTirSportif.', 'Tieni questa pagina: tocca ☆ Preferito. I tuoi preferiti ti seguono su tutti i siti MonTirSportif.', 'Guarde esta página: toque em ☆ Favorito. Os seus favoritos acompanham-no em todos os sites MonTirSportif.'],
+    compris: ['Compris', 'Got it', 'Verstanden', 'Entendido', 'Capito', 'Percebi'],
+    plus: ['En savoir plus', 'Learn more', 'Mehr erfahren', 'Saber más', 'Scopri di più', 'Saber mais'],
+    servi: ['Cette page vous a servi ?', 'Was this page useful?', 'War diese Seite hilfreich?', '¿Le ha servido esta página?', 'Ti è stata utile questa pagina?', 'Esta página foi-lhe útil?'],
+    garder: ['Gardez-la pour la retrouver en un geste, sur tous les sites MonTirSportif.', 'Keep it to find it again in one tap, on every MonTirSportif site.', 'Behalten Sie sie, um sie mit einem Tipp wiederzufinden, auf allen MonTirSportif-Websites.', 'Guárdela para encontrarla con un toque, en todos los sitios MonTirSportif.', 'Tienila per ritrovarla con un tocco, su tutti i siti MonTirSportif.', 'Guarde-a para a encontrar com um toque, em todos os sites MonTirSportif.'],
+    ajouterB: ['Ajouter à mes favoris', 'Add to my favourites', 'Zu meinen Favoriten', 'Añadir a mis favoritos', 'Aggiungi ai miei preferiti', 'Adicionar aos meus favoritos'],
+    gardee: ['Cette page est dans vos favoris.', 'This page is in your favourites.', 'Diese Seite ist in Ihren Favoriten.', 'Esta página está en sus favoritos.', 'Questa pagina è nei tuoi preferiti.', 'Esta página está nos seus favoritos.'],
+    voirF: ['Voir mes favoris', 'See my favourites', 'Meine Favoriten ansehen', 'Ver mis favoritos', 'Vedi i miei preferiti', 'Ver os meus favoritos'],
+    ajoutee: ['Ajoutée à vos favoris', 'Added to your favourites', 'Zu Ihren Favoriten hinzugefügt', 'Añadida a sus favoritos', 'Aggiunta ai tuoi preferiti', 'Adicionada aos seus favoritos'],
+    retiree: ['Retirée de vos favoris', 'Removed from your favourites', 'Aus Ihren Favoriten entfernt', 'Quitada de sus favoritos', 'Rimossa dai tuoi preferiti', 'Retirada dos seus favoritos'],
+    voir: ['Voir', 'See', 'Ansehen', 'Ver', 'Vedi', 'Ver'],
+    toutVoir: ['Tout voir et ranger →', 'See all and organise →', 'Alle ansehen und ordnen →', 'Ver todo y ordenar →', 'Vedi tutto e ordina →', 'Ver tudo e organizar →'],
+    nouveau: ['Nouveau : vos favoris', 'New: your favourites', 'Neu: Ihre Favoriten', 'Nuevo: sus favoritos', 'Novità: i tuoi preferiti', 'Novo: os seus favoritos'],
+    expl: ['Touchez ☆ Favori en haut d’une page pour la garder. Vous la retrouvez ensuite sur tous les sites MonTirSportif, et sur tous vos appareils avec un compte gratuit.', 'Tap ☆ Favourite at the top of a page to keep it. You then find it on every MonTirSportif site, and on all your devices with a free account.', 'Tippen Sie oben auf einer Seite auf ☆ Favorit, um sie zu behalten. Sie finden sie dann auf allen MonTirSportif-Websites wieder, mit einem kostenlosen Konto auch auf allen Geräten.', 'Toque ☆ Favorito arriba de una página para guardarla. Luego la encuentra en todos los sitios MonTirSportif, y en todos sus dispositivos con una cuenta gratuita.', 'Tocca ☆ Preferito in cima a una pagina per tenerla. La ritrovi poi su tutti i siti MonTirSportif, e su tutti i dispositivi con un account gratuito.', 'Toque em ☆ Favorito no topo de uma página para a guardar. Depois encontra-a em todos os sites MonTirSportif, e em todos os dispositivos com uma conta gratuita.'],
+    mode: ['Mode d’emploi et vidéo (1 min) →', 'How-to and video (1 min) →', 'Anleitung und Video (1 Min.) →', 'Instrucciones y vídeo (1 min) →', 'Istruzioni e video (1 min) →', 'Instruções e vídeo (1 min) →'],
     gerer: ['Gérer mes favoris : trier, renommer, les retrouver sur tous mes appareils →', 'Manage my favourites: sort, rename, get them on all my devices →', 'Favoriten verwalten: sortieren, umbenennen, auf allen Geräten nutzen →', 'Gestionar mis favoritos: ordenar, renombrar, tenerlos en todos mis dispositivos →', 'Gestisci i preferiti: ordina, rinomina, ritrovali su tutti i dispositivi →', 'Gerir os favoritos: ordenar, mudar o nome, tê-los em todos os dispositivos →']
   };
   var N = { pistol: 'Pistolet', prep: 'Préparation', rifle: 'Carabine', edt: 'École de tir', sq: 'SQ Air', tar: 'TAR', handi: 'Handi', juge: 'Juge', club: 'Club', iau: 'Arbalète', prov: 'Prov', actu: 'Actu', thot: 'Thot', guide: 'Guide', www: 'MonTirSportif' };
@@ -96,7 +114,20 @@
       '#mts-fav-pan .fp-x{position:absolute;top:.5rem;right:.6rem;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit}' +
       '#mts-fav-pan .fp-n{color:var(--mut,#5a6676);font-size:.92rem;margin:.6rem 0 0}#mts-fav-pan .fp-g{display:block;margin-top:.7rem;font-weight:600;color:var(--acc,#e0601f)}' +
       '.fav-btn .fv-short{display:none}@media(max-width:860px){.fav-btn .fv-long{display:none}.fav-btn .fv-short{display:inline}}' +
-      '@media print{.fav-btn.mts-favc,.mts-fh,#mts-fav-pan{display:none!important}}';
+      '.fav-btn.mts-favc[aria-pressed="true"]{background:#e8a200;border-color:#e8a200;color:#1b2430;font-weight:600}.fav-btn.mts-favc[aria-pressed="true"] b{color:#fff}' +
+      '.mts-fb{position:absolute;z-index:9997;max-width:17rem;background:#1b2430;color:#fff;border-radius:12px;padding:.75rem .9rem;font-size:.9rem;line-height:1.4;box-shadow:0 8px 26px rgba(0,0,0,.28)}' +
+      '.mts-fb:before{content:"";position:absolute;top:-7px;left:var(--fl,1.5rem);border:7px solid transparent;border-top:0;border-bottom-color:#1b2430}' +
+      '.mts-fb p{margin:0 0 .5rem}.mts-fb a{color:#ffc24d}.mts-fb button{border:0;background:#e8a200;color:#1b2430;font:inherit;font-weight:700;border-radius:8px;padding:.3rem .8rem;margin-right:.7rem;cursor:pointer}' +
+      '.mts-fr{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:2rem 0 1rem;padding:1rem 1.1rem;border:1px solid var(--line,#d5dbe3);border-left:4px solid #e8a200;border-radius:14px;background:var(--card,#fff);color:var(--txt,#1b2430)}' +
+      '.mts-fr div{flex:1 1 15rem}.mts-fr b{display:block;font-size:1.02rem}.mts-fr small{color:var(--mut,#5a6676);font-size:.88rem}.mts-fr .fav-btn.mts-favc{margin-left:0}.mts-fr a{color:var(--acc,#e0601f);font-weight:600}' +
+      '#mts-ft{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,1rem);opacity:0;pointer-events:none;transition:.25s;z-index:9999;background:#1b2430;color:#fff;border-radius:99px;padding:.55rem 1.1rem;font-size:.92rem;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}' +
+      '#mts-ft.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}#mts-ft b{color:#e8a200}#mts-ft a{color:#ffc24d;font-weight:700;margin-left:.7rem;text-decoration:none}' +
+      '.mts-fhm{margin:1rem 0 1.4rem;padding:1rem 1.1rem;border:1px solid var(--line,#d5dbe3);border-left:4px solid #e8a200;border-radius:14px;background:var(--card,#fff);color:var(--txt,#1b2430)}' +
+      '.mts-fhm h2{font-size:1.15rem;margin:0 0 .5rem}.mts-fhm p{margin:0 0 .5rem;line-height:1.45}.mts-fhm ul{list-style:none;margin:0 0 .5rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}' +
+      '.mts-fhm li a{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line,#d5dbe3);border-radius:99px;padding:.3rem .75rem;text-decoration:none;color:var(--txt,#1b2430);font-size:.9rem}' +
+      '.mts-fhm li a:hover{border-color:#e8a200}.mts-fhm .fp-s{display:inline-block;font-size:.66rem;font-weight:600;color:#fff;background:var(--c,#44546a);border-radius:99px;padding:.05rem .4rem}.mts-fhm>a,.mts-fhm p a{color:var(--acc,#e0601f);font-weight:600}' +
+      '.mnav a.mts-fm .mts-fh-e{color:#e8a200}' +
+      '@media print{.fav-btn.mts-favc,.mts-fh,#mts-fav-pan,.mts-fb,.mts-fr,#mts-ft,.mts-fhm{display:none!important}}';
     document.head.appendChild(st);
   }
 
@@ -112,7 +143,7 @@
       btn.setAttribute('data-favc', '1');
       btn.addEventListener('click', function () {
         btn.disabled = true;
-        envoyer({ op: 'basculer', f: { u: ICI, t: titrePage(), s: siteDe(ICI) } }, function () { btn.disabled = false; });
+        basculer(function () { btn.disabled = false; });
       });
     }
     if (vieux) { vieux.parentNode.replaceChild(btn, vieux); }
@@ -170,6 +201,111 @@
     rendreListe(); pan.hidden = false; var x = pan.querySelector('.fp-x'); if (x) x.focus();
   }
 
+  function basculer(fin) {
+    fermerBulle(true);
+    envoyer({ op: 'basculer', f: { u: ICI, t: titrePage(), s: siteDe(ICI) } }, function () { if (fin) fin(); annoncer(estFavori(ICI)); });
+  }
+  var PFAV = GUIDE + (lg === 'fr' ? '' : lg + '/') + 'favoris.html';
+  function lsg(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* confirmation en bas de l'écran après un ajout ou un retrait */
+  var ftT = 0;
+  function annoncer(on) {
+    var t = document.getElementById('mts-ft');
+    if (!t) { t = document.createElement('div'); t.id = 'mts-ft'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+    t.innerHTML = on ? '<b aria-hidden="true">★</b> ' + esc(T.ajoutee[li]) + '<a href="#">' + esc(T.voir[li]) + '</a>' : esc(T.retiree[li]);
+    var a = t.querySelector('a'); if (a) a.addEventListener('click', function (e) { e.preventDefault(); t.classList.remove('on'); ouvrir(); });
+    void t.offsetWidth; t.classList.add('on');
+    clearTimeout(ftT); ftT = setTimeout(function () { t.classList.remove('on'); }, 4000);
+  }
+
+  /* la page d'accueil du site (/, /en/, index.html…) et le plan du site */
+  var ACCUEIL = /^\/((en|de|es|it|pt)\/)?(index\.html)?$/.test(location.pathname);
+  var PLAN = /\/plan-du-site\.html$/.test(location.pathname);
+  var ici = (location.hostname.split('.')[0] || '').toLowerCase();
+
+  /* bulle d'aide, une seule fois : à partir de la 2e page vue, tant qu'il n'y a aucun favori */
+  var bulle = null;
+  function fermerBulle(vu) { if (bulle) { bulle.remove(); bulle = null; } if (vu) lss('mts-favc-bulle', '1'); }
+  function proposerBulle() {
+    if (!btn || ACCUEIL || lsg('mts-favc-bulle') || (liste || []).length) return;
+    var v = (parseInt(lsg('mts-favc-vues'), 10) || 0) + 1; lss('mts-favc-vues', String(v));
+    if (v < 2) return;
+    setTimeout(function () {
+      if (bulle || lsg('mts-favc-bulle') || (liste || []).length || !btn.offsetParent) return;
+      var r = btn.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      bulle = document.createElement('div'); bulle.className = 'mts-fb'; bulle.setAttribute('role', 'note');
+      bulle.innerHTML = '<p>' + esc(T.bulle[li]) + '</p><button type="button">' + esc(T.compris[li]) + '</button><a href="' + PFAV + '">' + esc(T.plus[li]) + '</a>';
+      document.body.appendChild(bulle);
+      var w = bulle.offsetWidth, x = Math.max(scrollX + 8, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - w - 8));
+      bulle.style.left = x + 'px'; bulle.style.top = (r.bottom + scrollY + 10) + 'px';
+      bulle.style.setProperty('--fl', Math.max(10, Math.min(w - 24, r.left + scrollX + r.width / 2 - x - 7)) + 'px');
+      bulle.querySelector('button').addEventListener('click', function () { fermerBulle(true); });
+      lss('mts-favc-bulle', '1');
+    }, 1500);
+  }
+
+  /* rappel en bas des pages longues */
+  var rappel = null;
+  function placerRappel() {
+    if (rappel || !btn || ACCUEIL) return;
+    var main = document.querySelector('main'); if (!main) return;
+    if (document.documentElement.scrollHeight < innerHeight * 2.2) return;
+    rappel = document.createElement('aside'); rappel.className = 'mts-fr';
+    main.appendChild(rappel);
+    rappel.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { b.disabled = true; basculer(function () { b.disabled = false; }); }
+      else if (e.target.closest('a[data-voir]')) { e.preventDefault(); ouvrir(); }
+    });
+  }
+  function rendreRappel(on) {
+    if (!rappel) return;
+    rappel.innerHTML = on
+      ? '<div><b>★ ' + esc(T.gardee[li]) + '</b><small>' + esc(T.note[li]) + '</small></div><a href="#" data-voir>' + esc(T.voirF[li]) + ' →</a>'
+      : '<div><b>' + esc(T.servi[li]) + '</b><small>' + esc(T.garder[li]) + '</small></div><button type="button" class="fav-btn mts-favc" aria-pressed="false"><b aria-hidden="true">☆</b><span>' + esc(T.ajouterB[li]) + '</span></button>';
+  }
+
+  /* bloc « Mes favoris » en haut de l'accueil et du plan du site */
+  var blocA = null;
+  function placerAccueil() {
+    if (blocA || !(ACCUEIL || PLAN)) return;
+    var main = document.querySelector('main'); if (!main) return;
+    var hero = main.querySelector('.hero, .theme-head, header');
+    blocA = document.createElement('section'); blocA.className = 'mts-fhm'; blocA.setAttribute('aria-label', T.mine[li]);
+    if (hero && hero.parentNode) hero.parentNode.insertBefore(blocA, hero.nextSibling); else main.insertBefore(blocA, main.firstChild);
+  }
+  function rendreAccueil() {
+    if (!blocA) return;
+    var l = liste || [];
+    blocA.innerHTML = l.length
+      ? '<h2>★ ' + esc(T.mine[li]) + '</h2><ul>' + l.slice(0, 5).map(function (f) {
+          var s = f.s || siteDe(f.u);
+          return '<li><a href="' + esc(f.u) + '">' + (s && s !== ici ? '<span class="fp-s" style="--c:' + (C[s] || '#44546a') + '">' + esc(N[s] || s) + '</span>' : '') + esc(f.t) + '</a></li>';
+        }).join('') + '</ul><a href="' + PFAV + '">' + esc(T.toutVoir[li]) + '</a>'
+      : '<h2>☆ ' + esc(T.nouveau[li]) + '</h2><p>' + esc(T.expl[li]) + '</p><p><a href="' + PFAV + '">' + esc(T.mode[li]) + '</a></p>';
+  }
+
+  /* « ★ Mes favoris » dans le menu ☰ et dans le pied de page */
+  function placerMenus() {
+    var m = document.getElementById('mnav');
+    if (m && !m.querySelector('.mts-fm')) {
+      var a = document.createElement('a'); a.href = PFAV; a.className = 'mts-fm';
+      a.innerHTML = '<b class="mts-fh-e" aria-hidden="true">★</b> ' + esc(T.mine[li]);
+      a.addEventListener('click', function (e) { e.preventDefault(); ouvrir(); });
+      var first = m.querySelector('a'); m.insertBefore(a, first ? first.nextSibling : m.firstChild);
+    }
+    if (!document.querySelector('footer .fav-open, footer .mts-ff')) {
+      var fl = document.querySelector('footer .foot-links');
+      if (fl) {
+        var f = document.createElement('a'); f.href = PFAV; f.className = 'mts-ff'; f.textContent = '★ ' + T.mine[li];
+        f.addEventListener('click', function (e) { e.preventDefault(); ouvrir(); });
+        fl.appendChild(document.createTextNode(' · ')); fl.appendChild(f);
+      }
+    }
+  }
+
   function dessiner() {
     var on = estFavori(ICI);
     if (btn) {
@@ -182,7 +318,7 @@
       haut.innerHTML = '<b class="mts-fh-e" aria-hidden="true">★</b><span>' + T.mine[li] + '</span>' + (k ? '<i>' + k + '</i>' : '');
       haut.title = T.mine[li]; haut.setAttribute('aria-label', T.mine[li] + (k ? ' (' + k + ')' : ''));
     }
-    rendreListe();
+    rendreListe(); rendreRappel(on); rendreAccueil();
   }
 
   /* l'ancien « Mes pages » du site (bouton, lien du pied de page, onglet de l'appli) ouvre désormais la liste commune */
@@ -194,12 +330,12 @@
   }, true);
 
   function pret() {
-    css(); migrer(); placerBouton(); placerHaut(); dessiner();
+    css(); migrer(); placerBouton(); placerHaut(); placerAccueil(); placerRappel(); placerMenus(); dessiner(); proposerBulle();
     window.mtsFav = { open: ouvrir };
     /* nav.js place son bouton au chargement complet : le remplacer s'il arrive après */
     function vieux() { Array.prototype.forEach.call(document.querySelectorAll('.fav-open'), function (a) { a.textContent = '★ ' + T.mine[li]; }); }
     vieux();
-    window.addEventListener('load', function () { setTimeout(function () { placerBouton(); dessiner(); vieux(); }, 0); });
+    window.addEventListener('load', function () { setTimeout(function () { placerBouton(); placerRappel(); placerMenus(); dessiner(); vieux(); }, 0); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ouvrirPont); else ouvrirPont();
