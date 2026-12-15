@@ -268,3 +268,6 @@ body.cherche .accueil{display:none}
 .fp-q summary{font-weight:600;cursor:pointer}.fp-q details p{margin:.5rem 0 0;line-height:1.5;color:var(--txt)}
 @media (max-width:560px){.fp-m li{grid-template-columns:1fr}.fp-ill{max-width:9rem}}
 @media (prefers-color-scheme:dark){.fp-v video{border-color:#000}}
+/* Accueil : astuce favoris sous les chiffres */
+.fav-astuce{max-width:40rem;margin:.8rem auto 0;padding:.6rem .9rem;border:1px dashed var(--line);border-radius:12px;background:var(--card);font-size:.95rem;text-align:center}
+.fav-astuce a{font-weight:700;white-space:nowrap}

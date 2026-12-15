@@ -26,7 +26,7 @@ const SORTES = {
     scripts: ['js/visuels.js', 'js/guide.js', 'js/favoris.js', 'js/sommaire.js'],
     blocs: ['chiffres', 'dossiers-liste', 'compte-bloc', 'parcours-liste', 'sites-liste', 'nouv-liste', 'somm-auto'],
     balises: ['nouveautes'],
-    textes: ['h-titre', 'h-accroche', 'etat', 'lien-themes', 't-dossiers', 't-dossiers-sous', 't-parcours', 't-parcours-sous',
+    textes: ['h-titre', 'h-accroche', 'etat', 'lien-themes', 'h-fav-t', 'h-fav-l', 't-dossiers', 't-dossiers-sous', 't-parcours', 't-parcours-sous',
       't-sites', 't-sites-sous', 't-nouv', 't-nouv-sous', 'effacer'],
     vides: ['q', 'logo'], avant: {}, verif: '#sites-liste'
   },

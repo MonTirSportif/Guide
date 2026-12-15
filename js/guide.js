@@ -245,6 +245,15 @@
     [['#t-dossiers', 'dossiers'], ['#t-dossiers-sous', 'dossiersSous'], ['#h-titre', 'titre'], ['#h-accroche', 'accroche'], ['#t-parcours', 'parcours'], ['#t-parcours-sous', 'parcoursSous'], ['#t-sites', 'sites'], ['#t-sites-sous', 'sitesSous']]
       .forEach(function (x) { var e = $(x[0]); if (e.textContent !== t[x[1]]) e.textContent = t[x[1]]; });  /* déjà juste si la page est pré-remplie : ne pas redessiner */
     var lt = $('#lien-themes'); if (lt) { lt.textContent = { fr: 'Toutes les pages, par thème', en: 'All pages, by theme', de: 'Alle Seiten, nach Thema', es: 'Todas las páginas, por tema', it: 'Tutte le pagine, per tema', pt: 'Todas as páginas, por tema' }[lang] + ' →'; lt.href = 'toutes-les-pages.html?lang=' + lang; }
+    var hf = $('#h-fav-t'), hl = $('#h-fav-l'), FV = {
+      fr: ['Astuce : touchez ☆ Favori sur les pages qui vous servent souvent, dans tous les sites. Vous les retrouvez ensuite ici, en un clic.', 'Mes favoris'],
+      en: ['Tip: tap ☆ Favourite on the pages you use often, on every site. You then find them here, in one click.', 'My favourites'],
+      de: ['Tipp: Tippe auf allen Websites bei den Seiten, die du oft brauchst, auf ☆ Favorit. Hier findest du sie dann mit einem Klick.', 'Meine Favoriten'],
+      es: ['Consejo: toque ☆ Favorito en las páginas que usa a menudo, en todos los sitios. Luego las encontrará aquí, con un clic.', 'Mis favoritos'],
+      it: ['Suggerimento: tocca ☆ Preferito sulle pagine che usi spesso, in tutti i siti. Poi le ritrovi qui, con un clic.', 'I miei preferiti'],
+      pt: ['Dica: toque em ☆ Favorito nas páginas que usa muitas vezes, em todos os sites. Depois encontra-as aqui, num clique.', 'Os meus favoritos'] }[lang] || [];
+    if (hf && FV[0] && hf.textContent !== FV[0]) hf.textContent = FV[0];
+    if (hl && FV[1] && hl.textContent !== FV[1] + ' →') hl.textContent = FV[1] + ' →';
     inp.placeholder = t.chercher; inp.setAttribute('aria-label', t.chercher);
     $('#effacer').textContent = t.effacer;
     $('#langues').setAttribute('aria-label', t.langue);
