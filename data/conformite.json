@@ -1,6 +1,6 @@
 {
-"date": "2026-12-14",
-"genere": "2026-12-14T09:03:57Z",
+"date": "2026-12-15",
+"genere": "2026-12-15T05:48:59Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -159,27 +159,27 @@
 "id": "guide",
 "nom": "Le guide",
 "couleur": "#2b2f36",
-"pages": 21,
+"pages": 22,
 "regles": {
 "h1": {
-"conformes": 20,
-"concernees": 21,
+"conformes": 21,
+"concernees": 22,
 "score": 95
 },
 "titres": {
-"conformes": 21,
-"concernees": 21,
+"conformes": 22,
+"concernees": 22,
 "score": 100
 },
 "sommaire": {
-"conformes": 7,
-"concernees": 19,
-"score": 37
+"conformes": 8,
+"concernees": 20,
+"score": 40
 },
 "ancres": {
-"conformes": 7,
-"concernees": 19,
-"score": 37
+"conformes": 8,
+"concernees": 20,
+"score": 40
 },
 "haut": {
 "conformes": 2,
@@ -187,69 +187,69 @@
 "score": 100
 },
 "fil": {
-"conformes": 20,
-"concernees": 21,
+"conformes": 21,
+"concernees": 22,
 "score": 95
 },
 "pied": {
-"conformes": 20,
-"concernees": 21,
+"conformes": 21,
+"concernees": 22,
 "score": 95
 },
 "evitement": {
 "conformes": 3,
-"concernees": 21,
+"concernees": 22,
 "score": 14
 },
 "liens": {
-"conformes": 21,
-"concernees": 21,
+"conformes": 22,
+"concernees": 22,
 "score": 100
 },
 "contraste": {
-"conformes": 21,
-"concernees": 21,
+"conformes": 22,
+"concernees": 22,
 "score": 100
 },
 "alt": {
-"conformes": 21,
-"concernees": 21,
+"conformes": 22,
+"concernees": 22,
 "score": 100
 },
 "noms": {
-"conformes": 21,
-"concernees": 21,
+"conformes": 22,
+"concernees": 22,
 "score": 100
 },
 "aria": {
-"conformes": 20,
-"concernees": 21,
+"conformes": 21,
+"concernees": 22,
 "score": 95
 },
 "largeur": {
-"conformes": 21,
-"concernees": 21,
+"conformes": 22,
+"concernees": 22,
 "score": 100
 },
 "cibles": {
 "conformes": 14,
-"concernees": 21,
-"score": 67
+"concernees": 22,
+"score": 64
 },
 "sources": {
-"conformes": 19,
-"concernees": 21,
-"score": 90
+"conformes": 20,
+"concernees": 22,
+"score": 91
 },
 "vous": {
-"conformes": 21,
-"concernees": 21,
+"conformes": 22,
+"concernees": 22,
 "score": 100
 },
 "date": {
 "conformes": 5,
-"concernees": 21,
-"score": 24
+"concernees": 22,
+"score": 23
 },
 "accent": {
 "conformes": 1,
@@ -419,6 +419,21 @@
 "detail": ""
 },
 {
+"page": "favoris.html",
+"regle": "evitement",
+"detail": ""
+},
+{
+"page": "favoris.html",
+"regle": "cibles",
+"detail": "5 éléments trop petits : C’est votre espace personnel, La démonstration en vidéo, Mode d’emploi pas à pas, Gérer mes favoris"
+},
+{
+"page": "favoris.html",
+"regle": "date",
+"detail": ""
+},
+{
 "page": "index.html",
 "regle": "evitement",
 "detail": ""
@@ -566,7 +581,7 @@
 {
 "page": "securite.html",
 "regle": "sommaire",
-"detail": "4 intertitres H2, pas de sommaire"
+"detail": "5 intertitres H2, pas de sommaire"
 },
 {
 "page": "securite.html",
@@ -951,16 +966,16 @@
 "id": "prep",
 "nom": "Préparation",
 "couleur": "#7656d6",
-"pages": 69,
+"pages": 70,
 "regles": {
 "h1": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "titres": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "sommaire": {
@@ -974,74 +989,74 @@
 "score": 97
 },
 "haut": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "fil": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "pied": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "evitement": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "liens": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "contraste": {
-"conformes": 68,
-"concernees": 69,
+"conformes": 69,
+"concernees": 70,
 "score": 99
 },
 "alt": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "noms": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "aria": {
-"conformes": 64,
-"concernees": 69,
+"conformes": 65,
+"concernees": 70,
 "score": 93
 },
 "largeur": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "cibles": {
-"conformes": 69,
-"concernees": 69,
+"conformes": 70,
+"concernees": 70,
 "score": 100
 },
 "sources": {
-"conformes": 65,
-"concernees": 69,
+"conformes": 66,
+"concernees": 70,
 "score": 94
 },
 "vous": {
-"conformes": 68,
-"concernees": 69,
+"conformes": 69,
+"concernees": 70,
 "score": 99
 },
 "date": {
 "conformes": 69,
-"concernees": 69,
-"score": 100
+"concernees": 70,
+"score": 99
 },
 "accent": {
 "conformes": 1,
@@ -1134,6 +1149,11 @@
 "page": "qu-est-ce-qu-on-fait-la.html",
 "regle": "contraste",
 "detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
+},
+{
+"page": "simulateur-visee.html",
+"regle": "date",
+"detail": ""
 },
 {
 "page": "technique-exercices.html",
@@ -2496,6 +2516,152 @@
 "score": 92
 },
 {
+"id": "secu",
+"nom": "Sécurité",
+"couleur": "#7e6200",
+"pages": 16,
+"regles": {
+"h1": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"titres": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"sommaire": {
+"conformes": 12,
+"concernees": 13,
+"score": 92
+},
+"ancres": {
+"conformes": 13,
+"concernees": 13,
+"score": 100
+},
+"haut": {
+"conformes": 2,
+"concernees": 2,
+"score": 100
+},
+"fil": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"pied": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"evitement": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"liens": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"contraste": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"alt": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"noms": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"aria": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"largeur": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"cibles": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"sources": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"vous": {
+"conformes": 15,
+"concernees": 16,
+"score": 94
+},
+"date": {
+"conformes": 16,
+"concernees": 16,
+"score": 100
+},
+"accent": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"luciole": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"commune": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"sombre": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"mouvement": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"focus": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"decl": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+}
+},
+"defauts": [
+{
+"page": "enfants.html",
+"regle": "vous",
+"detail": "23 formes de tutoiement (tes, toi, ton, tu)"
+},
+{
+"page": "index.html",
+"regle": "sommaire",
+"detail": "4 intertitres H2, pas de sommaire"
+}
+],
+"score": 99
+},
+{
 "id": "club",
 "nom": "Club",
 "couleur": "#c4302b",
@@ -2932,97 +3098,97 @@
 "id": "actu",
 "nom": "Actu",
 "couleur": "#8a5f00",
-"pages": 11,
+"pages": 14,
 "regles": {
 "h1": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "titres": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "sommaire": {
-"conformes": 4,
-"concernees": 5,
-"score": 80
+"conformes": 6,
+"concernees": 8,
+"score": 75
 },
 "ancres": {
-"conformes": 5,
-"concernees": 5,
+"conformes": 8,
+"concernees": 8,
 "score": 100
 },
 "haut": {
-"conformes": 2,
-"concernees": 2,
+"conformes": 3,
+"concernees": 3,
 "score": 100
 },
 "fil": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "pied": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "evitement": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "liens": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "contraste": {
-"conformes": 10,
-"concernees": 11,
-"score": 91
+"conformes": 13,
+"concernees": 14,
+"score": 93
 },
 "alt": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "noms": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "aria": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "largeur": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "cibles": {
-"conformes": 3,
-"concernees": 11,
-"score": 27
+"conformes": 4,
+"concernees": 14,
+"score": 29
 },
 "sources": {
-"conformes": 11,
-"concernees": 11,
-"score": 100
+"conformes": 12,
+"concernees": 14,
+"score": 86
 },
 "vous": {
-"conformes": 11,
-"concernees": 11,
+"conformes": 14,
+"concernees": 14,
 "score": 100
 },
 "date": {
-"conformes": 9,
-"concernees": 11,
-"score": 82
+"conformes": 11,
+"concernees": 14,
+"score": 79
 },
 "accent": {
 "conformes": 1,
@@ -3062,6 +3228,36 @@
 },
 "defauts": [
 {
+"page": "22e-cdf-clubs-10m-narbonne.html",
+"regle": "cibles",
+"detail": "6 éléments trop petits : Le format, Se qualifier, Les documents de la FFTir, Le palmarès"
+},
+{
+"page": "22e-cdf-clubs-10m-narbonne.html",
+"regle": "sources",
+"detail": "Trouvé : d’après"
+},
+{
+"page": "41e-cdf-ecoles-de-tir-2027-cnts.html",
+"regle": "cibles",
+"detail": "3 éléments trop petits : Ras le cut, Les épreuves, Se qualifier"
+},
+{
+"page": "41e-cdf-ecoles-de-tir-2027-cnts.html",
+"regle": "sources",
+"detail": "Trouvé : D’après, d’après"
+},
+{
+"page": "41e-cdf-edt-ras-le-cut.html",
+"regle": "sommaire",
+"detail": "5 intertitres H2, pas de sommaire"
+},
+{
+"page": "41e-cdf-edt-ras-le-cut.html",
+"regle": "date",
+"detail": ""
+},
+{
 "page": "49e-cdf-10-18m-chalons.html",
 "regle": "cibles",
 "detail": "6 éléments trop petits : Ras le cut, Le plan de tir, Les disciplines, Les documents de la FFTir"
@@ -3099,7 +3295,7 @@
 {
 "page": "index.html",
 "regle": "cibles",
-"detail": "5 éléments trop petits : 49e Championnat de France 10/1, CdF écoles de tir 2026 à Bézie, Calendrier sportif FFTir 2026-, C’est nouveau"
+"detail": "3 éléments trop petits : 49e Championnat de France 10/1, 22e Championnat de France des , 41e Championnat de France des "
 },
 {
 "page": "plan-du-site.html",
@@ -3127,7 +3323,7 @@
 "detail": "Pas de lien « Accessibilité » dans le pied de page"
 }
 ],
-"score": 91
+"score": 90
 },
 {
 "id": "thot",
