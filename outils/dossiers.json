@@ -338,6 +338,7 @@
     ],
     "liens": [
      "prep/technique-visee.html",
+     "prep/simulateur-visee.html",
      "tar/technique.html#poing-visee",
      "pistol/manuel-fftir.html#mf-visee"
     ]
@@ -898,6 +899,7 @@
      "pistol/sequence-exercice.html",
      "pistol/reglage-clics.html",
      "sq/reglage-clics.html",
+     "prep/simulateur-visee.html",
      "pistol/lecteur-scatt.html",
      "pistol/gripdoctor.html"
     ]
