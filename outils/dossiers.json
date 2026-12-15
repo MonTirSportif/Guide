@@ -1310,6 +1310,31 @@
      "club/armes.html#ar-initiation",
      "club/juridique.html#affichage"
     ]
+   },
+   {
+    "titre": [
+     "Les outils du stand",
+     "Tools for the range",
+     "Werkzeuge für den Stand",
+     "Las herramientas del campo de tiro",
+     "Gli strumenti del poligono",
+     "As ferramentas da carreira de tiro"
+    ],
+    "sous": [
+     "Affiches à imprimer, listes à cocher, fiche de presque-accident et la sécurité expliquée aux enfants.",
+     "Posters to print, checklists, a near-miss form and safety explained to children.",
+     "Aushänge zum Ausdrucken, Checklisten, ein Formular für Beinahe-Unfälle und Sicherheit für Kinder erklärt.",
+     "Carteles para imprimir, listas de control, ficha de casi-accidente y la seguridad explicada a los niños.",
+     "Cartelli da stampare, liste di controllo, scheda di quasi-incidente e la sicurezza spiegata ai bambini.",
+     "Cartazes para imprimir, listas de verificação, ficha de quase-acidente e a segurança explicada às crianças."
+    ],
+    "liens": [
+     "secu/affiches.html",
+     "secu/check-lists.html",
+     "secu/fiche-presque-accident.html",
+     "secu/enfants.html",
+     "secu/james-reason.html"
+    ]
    }
   ]
  },
