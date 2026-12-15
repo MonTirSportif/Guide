@@ -1,6 +1,6 @@
 /* Guide MonTirSportif : sélecteur de site (menu déroulant) au début du fil d'Ariane, comme sur les autres sites, dans la langue de la page. */
 (function () {
-  var TR = ['pistol', 'prep', 'rifle', 'sq', 'iau'];  // sites traduits (dossiers en/, de/…)
+  var TR = ['pistol', 'prep', 'rifle', 'sq', 'iau', 'secu'];  // sites traduits (dossiers en/, de/…)
   var S = [
     ['pistol', 'picto-pistolet-fftir', ['Pistolet', 'Pistol', 'Pistole', 'Pistola', 'Pistola', 'Pistola']],
     ['prep', 'picto-prep', ['Préparation', 'Preparation', 'Vorbereitung', 'Preparación', 'Preparazione', 'Preparação']],
