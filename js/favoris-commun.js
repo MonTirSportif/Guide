@@ -43,8 +43,8 @@
     mode: ['Mode d’emploi et vidéo (1 min) →', 'How-to and video (1 min) →', 'Anleitung und Video (1 Min.) →', 'Instrucciones y vídeo (1 min) →', 'Istruzioni e video (1 min) →', 'Instruções e vídeo (1 min) →'],
     gerer: ['Gérer mes favoris : trier, renommer, les retrouver sur tous mes appareils →', 'Manage my favourites: sort, rename, get them on all my devices →', 'Favoriten verwalten: sortieren, umbenennen, auf allen Geräten nutzen →', 'Gestionar mis favoritos: ordenar, renombrar, tenerlos en todos mis dispositivos →', 'Gestisci i preferiti: ordina, rinomina, ritrovali su tutti i dispositivi →', 'Gerir os favoritos: ordenar, mudar o nome, tê-los em todos os dispositivos →']
   };
-  var N = { pistol: 'Pistolet', prep: 'Préparation', rifle: 'Carabine', edt: 'École de tir', sq: 'SQ Air', tar: 'TAR', handi: 'Handi', juge: 'Juge', club: 'Club', iau: 'Arbalète', prov: 'Prov', actu: 'Actu', thot: 'Thot', guide: 'Guide', www: 'MonTirSportif' };
-  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#a61e4d', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a', guide: '#e0601f', www: '#c4302b' };
+  var N = { pistol: 'Pistolet', prep: 'Préparation', rifle: 'Carabine', edt: 'École de tir', sq: 'SQ', tar: 'TAR', handi: 'Handi', juge: 'Juge', qcm: 'QCM', secu: 'Sécurité', club: 'Club', iau: 'Arbalète', prov: 'Prov', actu: 'Actu', thot: 'Thot', guide: 'Guide', www: 'MonTirSportif' };
+  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#a61e4d', qcm: '#0369a1', secu: '#7e6200', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a', guide: '#e0601f', www: '#c4302b' };
   var SKIP = /\/(plan-du-site|c-est-nouveau|navigation|mentions-legales|confidentialite|installer-appli|offline|404)\.html$/;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function norm(u) { try { var x = new URL(u, location.href); x.pathname = x.pathname.replace(/\/index\.html$/, '/'); x.search = ''; x.hash = ''; return x.href; } catch (e) { return ''; } }
@@ -186,6 +186,7 @@
   }
   function ouvrir() {
     css();
+    var ft = document.getElementById('mts-ft'); if (ft) { ft.classList.remove('on'); clearTimeout(ftT); }
     if (!pan) {
       pan = document.createElement('div'); pan.id = 'mts-fav-pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-modal', 'true'); pan.setAttribute('aria-label', T.mine[li]);
       pan.innerHTML = '<div class="fp"><button type="button" class="fp-x" aria-label="' + T.fermer[li] + '">×</button><h2>★ ' + T.mine[li] + '</h2><ul></ul><p class="fp-n"></p>' +
