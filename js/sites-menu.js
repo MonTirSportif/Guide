@@ -14,6 +14,7 @@
     ['secu', 'picto-secu', ['Sécurité', 'Safety', 'Sicherheit', 'Seguridad', 'Sicurezza', 'Segurança']],
     ['club', 'picto-club', ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube']],
     ['iau', 'picto-arbalete', ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta']],
+    ['mlaic', 'picto-mlaic', ['Armes anciennes', 'Muzzle-loading', 'Vorderlader', 'Avancarga', 'Avancarica', 'Antecarga']],
     ['prov', 'picto-prov', ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov']],
     ['actu', 'picto-actu', ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias']],
     ['thot', 'picto-thot', ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']]

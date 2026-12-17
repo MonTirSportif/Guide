@@ -4,7 +4,7 @@ recherche des sites. Usage : python outils/construire.py DOSSIER_DES_DEPOTS
 import json, os, re, sys, datetime
 
 RACINE = sys.argv[1] if len(sys.argv) > 1 else ".."
-SITES = ["pistol", "prep", "rifle", "edt", "sq", "tar", "thot", "handi", "juge", "qcm", "secu", "club", "iau", "prov", "actu"]
+SITES = ["pistol", "prep", "rifle", "edt", "sq", "tar", "thot", "handi", "juge", "qcm", "secu", "club", "iau", "mlaic", "prov", "actu"]
 LANGUES = ["fr", "en", "de", "es", "it", "pt"]
 
 

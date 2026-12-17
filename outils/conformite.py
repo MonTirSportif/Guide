@@ -25,7 +25,7 @@ SITES = [
     ('guide', 'Le guide', '#2b2f36'), ('pistol', 'Pistolet', '#e0601f'), ('prep', 'Préparation', '#7656d6'),
     ('rifle', 'Carabine', '#12938a'), ('edt', 'École de tir', '#e5473d'), ('sq', 'SQ Air', '#0e7c86'),
     ('tar', 'TAR', '#1d3f8f'), ('handi', 'Handi', '#3d8f2a'), ('juge', 'Juge', '#a61e4d'), ('qcm', 'QCM', '#0369a1'), ('secu', 'Sécurité', '#7e6200'),
-    ('club', 'Club', '#c4302b'), ('iau', 'Arbalète', '#8a4b16'), ('prov', 'Prov', '#7a4fa8'),
+    ('club', 'Club', '#c4302b'), ('iau', 'Arbalète', '#8a4b16'), ('mlaic', 'Armes anciennes', '#556b2f'), ('prov', 'Prov', '#7a4fa8'),
     ('actu', 'Actu', '#8a5f00'), ('thot', 'Thot', '#44546a'),
 ]
 

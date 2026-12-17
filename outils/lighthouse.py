@@ -12,7 +12,7 @@ import datetime, json, os, subprocess, sys, tempfile
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITES = [('guide', 'Le guide'), ('pistol', 'Pistolet'), ('prep', 'Préparation'), ('rifle', 'Carabine'),
          ('edt', 'École de tir'), ('sq', 'SQ Air'), ('tar', 'TAR'), ('handi', 'Handi'), ('juge', 'Juge'), ('qcm', 'QCM'), ('secu', 'Sécurité'),
-         ('club', 'Club'), ('iau', 'Arbalète'), ('prov', 'Prov'), ('actu', 'Actu'), ('thot', 'Thot')]
+         ('club', 'Club'), ('iau', 'Arbalète'), ('mlaic', 'Armes anciennes'), ('prov', 'Prov'), ('actu', 'Actu'), ('thot', 'Thot')]
 CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo']
 METRIQUES = {'first-contentful-paint': 'fcp', 'largest-contentful-paint': 'lcp', 'total-blocking-time': 'tbt',
              'cumulative-layout-shift': 'cls', 'speed-index': 'si', 'total-byte-weight': 'poids'}

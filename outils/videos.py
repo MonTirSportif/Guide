@@ -17,8 +17,8 @@ import datetime, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.r
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITES = ['guide', 'pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge', 'qcm', 'secu',
-         'club', 'iau', 'prov', 'actu', 'thot']
-DEPOTS = {'guide': 'Guide', 'thot': 'THOT', 'qcm': 'Qcm', 'secu': 'Secu'}  # noms de dépôts dont la casse diffère du sous-domaine
+         'club', 'iau', 'mlaic', 'prov', 'actu', 'thot']
+DEPOTS = {'guide': 'Guide', 'thot': 'THOT', 'qcm': 'Qcm', 'secu': 'Secu', 'mlaic': 'MLAIC'}  # noms de dépôts dont la casse diffère du sous-domaine
 MOTIF = re.compile(r'class="yt"\s+data-id="([A-Za-z0-9_-]{11})"')
 API = 'https://www.googleapis.com/youtube/v3/videos'
 
