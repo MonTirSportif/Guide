@@ -1,6 +1,6 @@
 {
-"date": "2026-12-17",
-"genere": "2026-12-17T04:49:50Z",
+"date": "2026-12-18",
+"genere": "2026-12-18T04:51:41Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -699,8 +699,8 @@
 },
 "haut": {
 "conformes": 17,
-"concernees": 17,
-"score": 100
+"concernees": 18,
+"score": 94
 },
 "fil": {
 "conformes": 55,
@@ -916,13 +916,18 @@
 },
 {
 "page": "platine-detente.html",
+"regle": "haut",
+"detail": "7 sections, pas de lien « Haut de page »"
+},
+{
+"page": "platine-detente.html",
 "regle": "contraste",
-"detail": "Contraste insuffisant : 3 élément(s), ex. #ffffff sur #ea580c = 3.55:1 .rg-card:nth-child(3) > h3 > .rg-n"
+"detail": "Contraste insuffisant : 9 élément(s), ex. #ffffff sur #ea580c = 3.55:1 .rg-card:nth-child(3) > h3 > .rg-n"
 },
 {
 "page": "platine-detente.html",
 "regle": "cibles",
-"detail": "20 éléments trop petits : ▶ Lancer, ↺ Réarmer, ⛶ Plein écran, 🎓 Le mécanisme"
+"detail": "21 éléments trop petits : ▶ Lancer, ↺ Réarmer, ⛶ Plein écran, 🎓 Le mécanisme"
 },
 {
 "page": "qu-est-ce-qu-on-fait-la.html",
@@ -1619,16 +1624,16 @@
 "id": "sq",
 "nom": "SQ Air",
 "couleur": "#0e7c86",
-"pages": 28,
+"pages": 27,
 "regles": {
 "h1": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "titres": {
-"conformes": 27,
-"concernees": 28,
+"conformes": 26,
+"concernees": 27,
 "score": 96
 },
 "sommaire": {
@@ -1642,73 +1647,73 @@
 "score": 91
 },
 "haut": {
-"conformes": 1,
-"concernees": 1,
+"conformes": 2,
+"concernees": 2,
 "score": 100
 },
 "fil": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "pied": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "evitement": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "liens": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "contraste": {
-"conformes": 22,
-"concernees": 28,
-"score": 79
+"conformes": 21,
+"concernees": 27,
+"score": 78
 },
 "alt": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "noms": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "aria": {
-"conformes": 23,
-"concernees": 28,
-"score": 82
+"conformes": 22,
+"concernees": 27,
+"score": 81
 },
 "largeur": {
-"conformes": 27,
-"concernees": 28,
+"conformes": 26,
+"concernees": 27,
 "score": 96
 },
 "cibles": {
-"conformes": 26,
-"concernees": 28,
+"conformes": 25,
+"concernees": 27,
 "score": 93
 },
 "sources": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "vous": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "date": {
-"conformes": 28,
-"concernees": 28,
+"conformes": 27,
+"concernees": 27,
 "score": 100
 },
 "accent": {
@@ -1756,12 +1761,12 @@
 {
 "page": "analyse-match.html",
 "regle": "contraste",
-"detail": "Contraste insuffisant : 6 élément(s), ex. #5a6676 sur #d7e2e6 = 4.42:1 #analyse-du-score > p"
+"detail": "Contraste insuffisant : 7 élément(s), ex. #5a6676 sur #d7e2e6 = 4.42:1 #analyse-du-score > p"
 },
 {
 "page": "analyse-match.html",
 "regle": "aria",
-"detail": "Zone défilante inaccessible au clavier : 6 élément(s), ex. #an-zones > .an-tw"
+"detail": "Zone défilante inaccessible au clavier : 6 élément(s), ex. #an-zones > .ps > .an-tw"
 },
 {
 "page": "analyse-match.html",
@@ -3092,6 +3097,177 @@
 }
 ],
 "score": 96
+},
+{
+"id": "mlaic",
+"nom": "Armes anciennes",
+"couleur": "#556b2f",
+"pages": 3,
+"regles": {
+"h1": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"titres": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"sommaire": {
+"conformes": 1,
+"concernees": 2,
+"score": 50
+},
+"ancres": {
+"conformes": 1,
+"concernees": 2,
+"score": 50
+},
+"haut": {
+"conformes": 0,
+"concernees": 0,
+"score": null
+},
+"fil": {
+"conformes": 2,
+"concernees": 3,
+"score": 67
+},
+"pied": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"evitement": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"liens": {
+"conformes": 0,
+"concernees": 3,
+"score": 0
+},
+"contraste": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"alt": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"noms": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"aria": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"largeur": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"cibles": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"sources": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"vous": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"date": {
+"conformes": 3,
+"concernees": 3,
+"score": 100
+},
+"accent": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"luciole": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"commune": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"sombre": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"mouvement": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"focus": {
+"conformes": 1,
+"concernees": 1,
+"score": 100
+},
+"decl": {
+"conformes": 0,
+"concernees": 1,
+"score": 0
+}
+},
+"defauts": [
+{
+"page": "a-propos.html",
+"regle": "liens",
+"detail": "https://mlaic.montirsportif.com/c-est-nouveau.html"
+},
+{
+"page": "index.html",
+"regle": "sommaire",
+"detail": "4 intertitres H2, pas de sommaire"
+},
+{
+"page": "index.html",
+"regle": "ancres",
+"detail": "Sans ancre : ☆ Nouveau : vos favoris"
+},
+{
+"page": "index.html",
+"regle": "liens",
+"detail": "https://mlaic.montirsportif.com/c-est-nouveau.html"
+},
+{
+"page": "plan-du-site.html",
+"regle": "fil",
+"detail": ""
+},
+{
+"page": "plan-du-site.html",
+"regle": "liens",
+"detail": "https://mlaic.montirsportif.com/c-est-nouveau.html"
+},
+{
+"page": "(tout le site)",
+"regle": "decl",
+"detail": "Pas de lien « Accessibilité » dans le pied de page"
+}
+],
+"score": 86
 },
 {
 "id": "prov",
