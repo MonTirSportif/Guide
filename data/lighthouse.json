@@ -1,6 +1,6 @@
 {
-"date": "2026-12-17",
-"genere": "2026-12-17T05:04:45Z",
+"date": "2026-12-18",
+"genere": "2026-12-18T05:04:55Z",
 "appareil": "mobile (Moto G Power simulé, réseau 4G lent)",
 "passages": 3,
 "sites": [
@@ -9,18 +9,18 @@
 "nom": "Le guide",
 "url": "https://guide.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1518,
-"lcp": 1518,
-"tbt": 144,
+"fcp": 1534,
+"lcp": 1534,
+"tbt": 73,
 "cls": 0.006,
-"si": 1518,
-"poids": 567
+"si": 1534,
+"poids": 581
 },
 "pistes": [],
 "echecs": []
@@ -30,27 +30,21 @@
 "nom": "Pistolet",
 "url": "https://pistol.montirsportif.com/",
 "notes": {
-"performance": 88,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1055,
-"lcp": 1375,
-"tbt": 490,
-"cls": 0,
-"si": 1938,
-"poids": 912
+"fcp": 1253,
+"lcp": 1397,
+"tbt": 112,
+"cls": 0.004,
+"si": 2145,
+"poids": 925
 },
 "pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-}
-]
+"echecs": []
 },
 {
 "id": "prep",
@@ -63,12 +57,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1524,
-"lcp": 1524,
-"tbt": 151,
-"cls": 0.004,
-"si": 1814,
-"poids": 912
+"fcp": 1796,
+"lcp": 1796,
+"tbt": 78,
+"cls": 0,
+"si": 2520,
+"poids": 925
 },
 "pistes": [],
 "echecs": []
@@ -84,12 +78,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1518,
-"lcp": 1518,
-"tbt": 136,
+"fcp": 1532,
+"lcp": 1532,
+"tbt": 126,
 "cls": 0.001,
-"si": 1518,
-"poids": 894
+"si": 1532,
+"poids": 908
 },
 "pistes": [],
 "echecs": []
@@ -99,66 +93,66 @@
 "nom": "École de tir",
 "url": "https://edt.montirsportif.com/",
 "notes": {
-"performance": 94,
-"accessibility": 100,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 1680,
-"lcp": 1680,
-"tbt": 206,
-"cls": 0.075,
-"si": 1680,
-"poids": 906
-},
-"pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-}
-]
-},
-{
-"id": "sq",
-"nom": "SQ Air",
-"url": "https://sq.montirsportif.com/",
-"notes": {
-"performance": 98,
-"accessibility": 100,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 1527,
-"lcp": 1527,
-"tbt": 136,
-"cls": 0.008,
-"si": 1527,
-"poids": 891
-},
-"pistes": [],
-"echecs": []
-},
-{
-"id": "tar",
-"nom": "TAR",
-"url": "https://tar.montirsportif.com/",
-"notes": {
 "performance": 97,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1585,
-"lcp": 1585,
-"tbt": 152,
+"fcp": 1716,
+"lcp": 1716,
+"tbt": 105,
+"cls": 0.075,
+"si": 1735,
+"poids": 919
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "sq",
+"nom": "SQ Air",
+"url": "https://sq.montirsportif.com/",
+"notes": {
+"performance": 93,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1532,
+"lcp": 1532,
+"tbt": 80,
+"cls": 0.148,
+"si": 1532,
+"poids": 899
+},
+"pistes": [],
+"echecs": [
+{
+"id": "cumulative-layout-shift",
+"categorie": "performance",
+"titre": "Cumulative Layout Shift"
+}
+]
+},
+{
+"id": "tar",
+"nom": "TAR",
+"url": "https://tar.montirsportif.com/",
+"notes": {
+"performance": 99,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1572,
+"lcp": 1572,
+"tbt": 54,
 "cls": 0.009,
-"si": 1585,
-"poids": 875
+"si": 1572,
+"poids": 888
 },
 "pistes": [],
 "echecs": []
@@ -168,18 +162,18 @@
 "nom": "Handi",
 "url": "https://handi.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 97,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1532,
-"lcp": 1532,
-"tbt": 151,
+"fcp": 1737,
+"lcp": 1737,
+"tbt": 170,
 "cls": 0.001,
-"si": 1532,
-"poids": 893
+"si": 1737,
+"poids": 907
 },
 "pistes": [],
 "echecs": []
@@ -189,18 +183,18 @@
 "nom": "Juge",
 "url": "https://juge.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1561,
-"lcp": 1561,
-"tbt": 146,
+"fcp": 1542,
+"lcp": 1542,
+"tbt": 72,
 "cls": 0.001,
-"si": 1561,
-"poids": 858
+"si": 1542,
+"poids": 872
 },
 "pistes": [],
 "echecs": []
@@ -210,18 +204,18 @@
 "nom": "QCM",
 "url": "https://qcm.montirsportif.com/",
 "notes": {
-"performance": 97,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1580,
-"lcp": 1580,
-"tbt": 164,
+"fcp": 1561,
+"lcp": 1561,
+"tbt": 58,
 "cls": 0.001,
-"si": 1676,
-"poids": 861
+"si": 1561,
+"poids": 880
 },
 "pistes": [],
 "echecs": []
@@ -231,18 +225,18 @@
 "nom": "Sécurité",
 "url": "https://secu.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1523,
-"lcp": 1523,
-"tbt": 141,
+"fcp": 1538,
+"lcp": 1538,
+"tbt": 82,
 "cls": 0.001,
-"si": 1523,
-"poids": 877
+"si": 1538,
+"poids": 891
 },
 "pistes": [],
 "echecs": []
@@ -252,18 +246,18 @@
 "nom": "Club",
 "url": "https://club.montirsportif.com/",
 "notes": {
-"performance": 94,
+"performance": 97,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1518,
-"lcp": 2050,
-"tbt": 196,
-"cls": 0.074,
-"si": 1674,
-"poids": 945
+"fcp": 1527,
+"lcp": 2231,
+"tbt": 72,
+"cls": 0.072,
+"si": 1666,
+"poids": 959
 },
 "pistes": [],
 "echecs": []
@@ -273,18 +267,39 @@
 "nom": "Arbalète",
 "url": "https://iau.montirsportif.com/",
 "notes": {
-"performance": 96,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1523,
-"lcp": 1523,
-"tbt": 198,
-"cls": 0.001,
-"si": 2682,
+"fcp": 1537,
+"lcp": 1537,
+"tbt": 100,
+"cls": 0,
+"si": 2389,
 "poids": 812
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "mlaic",
+"nom": "Armes anciennes",
+"url": "https://mlaic.montirsportif.com/",
+"notes": {
+"performance": 99,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1539,
+"lcp": 1539,
+"tbt": 73,
+"cls": 0.001,
+"si": 1539,
+"poids": 898
 },
 "pistes": [],
 "echecs": []
@@ -294,18 +309,18 @@
 "nom": "Prov",
 "url": "https://prov.montirsportif.com/",
 "notes": {
-"performance": 96,
+"performance": 97,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1518,
-"lcp": 1518,
-"tbt": 116,
+"fcp": 1539,
+"lcp": 1539,
+"tbt": 78,
 "cls": 0.094,
-"si": 1518,
-"poids": 808
+"si": 1539,
+"poids": 809
 },
 "pistes": [],
 "echecs": []
@@ -315,18 +330,18 @@
 "nom": "Actu",
 "url": "https://actu.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1557,
-"lcp": 1557,
-"tbt": 122,
+"fcp": 1546,
+"lcp": 1546,
+"tbt": 76,
 "cls": 0.021,
-"si": 1557,
-"poids": 867
+"si": 1546,
+"poids": 881
 },
 "pistes": [],
 "echecs": []
@@ -336,18 +351,18 @@
 "nom": "Thot",
 "url": "https://thot.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1540,
-"lcp": 1540,
-"tbt": 146,
+"fcp": 1532,
+"lcp": 1532,
+"tbt": 84,
 "cls": 0.011,
-"si": 1540,
-"poids": 919
+"si": 1532,
+"poids": 933
 },
 "pistes": [],
 "echecs": []
