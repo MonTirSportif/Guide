@@ -108,7 +108,7 @@
       return '<a href="https://' + s + '.montirsportif.com/' + (tr ? p : '') + '" target="_blank" rel="noopener"><b>' + SITE[li].replace('{}', NOM[s][li]) + '</b><small>' + s + '.montirsportif.com' + (tr || !li ? '' : ENFR[li]) + ' ↗</small></a>';
     }).concat(HIST.map(function (h) { return '<a href="' + h[0].replace('{p}', p) + '" target="_blank" rel="noopener"><b>' + h[1] + '</b><small>' + h[2][li] + ' ↗</small></a>'; })).join('');
     var h = somm +
-      sec(t, 0, '<p>' + t.site + '</p>') +
+      sec(t, 0, '<p>' + t.site + '</p>' + (lang === 'fr' ? '<p>Vous pouvez faire un don à MonTirSportif par virement : IBAN <b>FR76 1009 6180 7000 0575 1110 147</b>, BIC <b>CMCIFRPP</b>, titulaire <b>MON TIR SPORTIF</b> (CIC Aix Jeanne d’Arc).</p>' : '')) +
       sec(t, 1, '<div class="links">' + liens + '</div><p>' + t.equipe.replace('{u}', 'https://pistol.montirsportif.com/' + p + 'a-propos.html') + '</p>') +
       sec(t, 2, '<div class="ap-2"><div class="pg"><b>' + t.mail + '</b><p><a href="mailto:contact@MonTirSportif.fr"><b>contact@MonTirSportif.fr</b></a></p><p>' + t.mailTxt + '</p></div>' +
         '<div class="pg"><b>' + t.reseaux + '</b><p><a href="https://www.youtube.com/@montirsportif" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://www.facebook.com/montirsportif" target="_blank" rel="noopener">Facebook ↗</a> · <a href="https://www.instagram.com/montirsportif/" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.tiktok.com/@montirsportif" target="_blank" rel="noopener">TikTok ↗</a></p></div></div>') +
