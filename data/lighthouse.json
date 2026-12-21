@@ -1,6 +1,6 @@
 {
-"date": "2026-12-20",
-"genere": "2026-12-20T04:57:52Z",
+"date": "2026-12-21",
+"genere": "2026-12-21T05:20:35Z",
 "appareil": "mobile (Moto G Power simulé, réseau 4G lent)",
 "passages": 3,
 "sites": [
@@ -15,11 +15,11 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1515,
-"lcp": 1515,
-"tbt": 65,
-"cls": 0.011,
-"si": 1515,
+"fcp": 1511,
+"lcp": 1511,
+"tbt": 80,
+"cls": 0.001,
+"si": 1525,
 "poids": 581
 },
 "pistes": [],
@@ -30,20 +30,33 @@
 "nom": "Pistolet",
 "url": "https://pistol.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 963,
-"lcp": 1282,
-"tbt": 152,
-"cls": 0.004,
-"si": 1521,
+"fcp": 1290,
+"lcp": 1922,
+"tbt": 108,
+"cls": 0,
+"si": 1631,
 "poids": 925
 },
-"pistes": [],
+"pistes": [
+{
+"id": "unminified-css",
+"titre": "Réduisez la taille des ressources CSS",
+"gain_ms": 150,
+"gain_ko": 2
+},
+{
+"id": "unminified-javascript",
+"titre": "Réduisez la taille des ressources JavaScript",
+"gain_ms": 150,
+"gain_ko": 4
+}
+],
 "echecs": []
 },
 {
@@ -57,11 +70,11 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1576,
-"lcp": 1576,
-"tbt": 72,
+"fcp": 1737,
+"lcp": 1737,
+"tbt": 50,
 "cls": 0.004,
-"si": 2540,
+"si": 2391,
 "poids": 925
 },
 "pistes": [],
@@ -72,18 +85,18 @@
 "nom": "Carabine",
 "url": "https://rifle.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1511,
-"lcp": 1750,
-"tbt": 132,
+"fcp": 1510,
+"lcp": 1510,
+"tbt": 68,
 "cls": 0.001,
-"si": 1511,
-"poids": 908
+"si": 1510,
+"poids": 907
 },
 "pistes": [],
 "echecs": []
@@ -99,12 +112,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1663,
-"lcp": 1663,
-"tbt": 118,
-"cls": 0.072,
-"si": 1663,
-"poids": 920
+"fcp": 1658,
+"lcp": 1658,
+"tbt": 122,
+"cls": 0.075,
+"si": 1658,
+"poids": 919
 },
 "pistes": [],
 "echecs": []
@@ -114,17 +127,17 @@
 "nom": "SQ Air",
 "url": "https://sq.montirsportif.com/",
 "notes": {
-"performance": 94,
+"performance": 97,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1509,
-"lcp": 1509,
-"tbt": 64,
-"cls": 0.148,
-"si": 1509,
+"fcp": 1535,
+"lcp": 1535,
+"tbt": 36,
+"cls": 0.104,
+"si": 1535,
 "poids": 899
 },
 "pistes": [],
@@ -141,17 +154,17 @@
 "nom": "TAR",
 "url": "https://tar.montirsportif.com/",
 "notes": {
-"performance": 99,
+"performance": 100,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1510,
-"lcp": 1510,
-"tbt": 80,
+"fcp": 1507,
+"lcp": 1507,
+"tbt": 44,
 "cls": 0.009,
-"si": 1510,
+"si": 1507,
 "poids": 888
 },
 "pistes": [],
@@ -168,11 +181,11 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1508,
-"lcp": 1508,
-"tbt": 96,
+"fcp": 1506,
+"lcp": 1506,
+"tbt": 83,
 "cls": 0.001,
-"si": 1508,
+"si": 1506,
 "poids": 907
 },
 "pistes": [],
@@ -189,11 +202,11 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1513,
-"lcp": 1513,
-"tbt": 82,
-"cls": 0.001,
-"si": 1513,
+"fcp": 1509,
+"lcp": 1509,
+"tbt": 73,
+"cls": 0,
+"si": 1509,
 "poids": 872
 },
 "pistes": [],
@@ -212,10 +225,10 @@
 "metriques": {
 "fcp": 1509,
 "lcp": 1509,
-"tbt": 56,
+"tbt": 50,
 "cls": 0.001,
 "si": 1509,
-"poids": 880
+"poids": 882
 },
 "pistes": [],
 "echecs": []
@@ -231,21 +244,14 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1716,
-"lcp": 1716,
-"tbt": 89,
-"cls": 0,
-"si": 2032,
-"poids": 891
+"fcp": 1509,
+"lcp": 1509,
+"tbt": 78,
+"cls": 0.001,
+"si": 1509,
+"poids": 890
 },
-"pistes": [
-{
-"id": "server-response-time",
-"titre": "Réduire le temps de réponse initial du serveur",
-"gain_ms": 508,
-"gain_ko": 0
-}
-],
+"pistes": [],
 "echecs": []
 },
 {
@@ -253,18 +259,18 @@
 "nom": "Club",
 "url": "https://club.montirsportif.com/",
 "notes": {
-"performance": 97,
+"performance": 98,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1511,
-"lcp": 2200,
-"tbt": 71,
-"cls": 0.072,
-"si": 1759,
-"poids": 959
+"fcp": 1509,
+"lcp": 1973,
+"tbt": 36,
+"cls": 0.073,
+"si": 1543,
+"poids": 958
 },
 "pistes": [],
 "echecs": []
@@ -280,11 +286,11 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1508,
-"lcp": 1542,
-"tbt": 64,
+"fcp": 1506,
+"lcp": 1538,
+"tbt": 47,
 "cls": 0,
-"si": 2342,
+"si": 2534,
 "poids": 812
 },
 "pistes": [],
@@ -301,12 +307,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1511,
-"lcp": 1511,
-"tbt": 82,
-"cls": 0,
-"si": 1511,
-"poids": 898
+"fcp": 1542,
+"lcp": 1777,
+"tbt": 68,
+"cls": 0.001,
+"si": 1542,
+"poids": 897
 },
 "pistes": [],
 "echecs": []
@@ -316,18 +322,18 @@
 "nom": "Prov",
 "url": "https://prov.montirsportif.com/",
 "notes": {
-"performance": 97,
+"performance": 96,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1514,
-"lcp": 1514,
-"tbt": 46,
-"cls": 0.102,
-"si": 1514,
-"poids": 809
+"fcp": 1506,
+"lcp": 1506,
+"tbt": 52,
+"cls": 0.109,
+"si": 1574,
+"poids": 909
 },
 "pistes": [],
 "echecs": [
@@ -343,17 +349,17 @@
 "nom": "Actu",
 "url": "https://actu.montirsportif.com/",
 "notes": {
-"performance": 99,
+"performance": 100,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1506,
-"lcp": 1506,
-"tbt": 76,
+"fcp": 1512,
+"lcp": 1512,
+"tbt": 54,
 "cls": 0.021,
-"si": 1506,
+"si": 1512,
 "poids": 881
 },
 "pistes": [],
@@ -364,17 +370,17 @@
 "nom": "Thot",
 "url": "https://thot.montirsportif.com/",
 "notes": {
-"performance": 99,
+"performance": 100,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1509,
-"lcp": 1509,
-"tbt": 84,
+"fcp": 1508,
+"lcp": 1508,
+"tbt": 61,
 "cls": 0.011,
-"si": 1509,
+"si": 1508,
 "poids": 933
 },
 "pistes": [],
