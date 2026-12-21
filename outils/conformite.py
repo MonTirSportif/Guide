@@ -110,11 +110,11 @@ def pages_du_site(dossier):
     for base, dirs, fichiers in os.walk(dossier):
         rel = os.path.relpath(base, dossier)
         haut = '' if rel == '.' else rel.split(os.sep)[0]
-        if haut in LANGUES or haut.startswith('.') or haut in ('node_modules', 'outils', 'tools'):
+        if haut in LANGUES or haut.startswith('.') or haut in ('node_modules', 'tools') or (haut == 'outils' and dossier == RACINE):
             dirs[:] = []
             continue
         for f in fichiers:
-            if not f.endswith('.html') or f in EXCLUES:
+            if not f.endswith('.html') or f.endswith('.modele.html') or f in EXCLUES:
                 continue
             chemin = os.path.join(base, f)
             with open(chemin, encoding='utf-8', errors='ignore') as h:
