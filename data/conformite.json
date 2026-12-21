@@ -1,6 +1,6 @@
 {
-"date": "2026-12-18",
-"genere": "2026-12-20T04:44:42Z",
+"date": "2026-12-21",
+"genere": "2026-12-21T05:01:18Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -3273,27 +3273,27 @@
 "id": "prov",
 "nom": "Prov",
 "couleur": "#7a4fa8",
-"pages": 12,
+"pages": 9,
 "regles": {
 "h1": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "titres": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "sommaire": {
 "conformes": 2,
-"concernees": 3,
-"score": 67
+"concernees": 2,
+"score": 100
 },
 "ancres": {
 "conformes": 2,
-"concernees": 3,
-"score": 67
+"concernees": 2,
+"score": 100
 },
 "haut": {
 "conformes": 0,
@@ -3301,68 +3301,68 @@
 "score": null
 },
 "fil": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "pied": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "evitement": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "liens": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "contraste": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "alt": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "noms": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "aria": {
-"conformes": 12,
-"concernees": 12,
-"score": 100
+"conformes": 7,
+"concernees": 9,
+"score": 78
 },
 "largeur": {
-"conformes": 11,
-"concernees": 12,
-"score": 92
+"conformes": 8,
+"concernees": 9,
+"score": 89
 },
 "cibles": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "sources": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "vous": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "date": {
-"conformes": 12,
-"concernees": 12,
+"conformes": 9,
+"concernees": 9,
 "score": 100
 },
 "accent": {
@@ -3403,14 +3403,14 @@
 },
 "defauts": [
 {
-"page": "index.html",
-"regle": "sommaire",
-"detail": "4 intertitres H2, pas de sommaire"
+"page": "assiduite.html",
+"regle": "aria",
+"detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. #assiduite-list > .apt-table-wrap"
 },
 {
-"page": "index.html",
-"regle": "ancres",
-"detail": "Sans ancre : ☆ Nouveau : vos favoris"
+"page": "match-pertuis-2026.html",
+"regle": "aria",
+"detail": "Zone défilante inaccessible au clavier : 19 élément(s), ex. .apt-table-wrap:nth-child(2)"
 },
 {
 "page": "matchs-en-provence.html",
@@ -3423,7 +3423,7 @@
 "detail": "Pas de lien « Accessibilité » dans le pied de page"
 }
 ],
-"score": 93
+"score": 94
 },
 {
 "id": "actu",
