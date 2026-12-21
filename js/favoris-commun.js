@@ -38,6 +38,11 @@
     retiree: ['Retirée de vos favoris', 'Removed from your favourites', 'Aus Ihren Favoriten entfernt', 'Quitada de sus favoritos', 'Rimossa dai tuoi preferiti', 'Retirada dos seus favoritos'],
     voir: ['Voir', 'See', 'Ansehen', 'Ver', 'Vedi', 'Ver'],
     toutVoir: ['Tout voir et ranger →', 'See all and organise →', 'Alle ansehen und ordnen →', 'Ver todo y ordenar →', 'Vedi tutto e ordina →', 'Ver tudo e organizar →'],
+    cettePage: ['Cette page', 'This page', 'Diese Seite', 'Esta página', 'Questa pagina', 'Esta página'],
+    enregistrer: ['☆ Enregistrer cette page dans mes favoris', '☆ Save this page to my favourites', '☆ Diese Seite in meinen Favoriten speichern', '☆ Guardar esta página en mis favoritos', '☆ Salva questa pagina nei miei preferiti', '☆ Guardar esta página nos meus favoritos'],
+    deja: ['★ Enregistrée dans vos favoris', '★ Saved in your favourites', '★ In Ihren Favoriten gespeichert', '★ Guardada en sus favoritos', '★ Salvata nei tuoi preferiti', '★ Guardada nos seus favoritos'],
+    retirerB: ['Retirer', 'Remove', 'Entfernen', 'Quitar', 'Rimuovi', 'Retirar'],
+    allerA: ['Aller à une page', 'Go to a page', 'Zu einer Seite gehen', 'Ir a una página', 'Vai a una pagina', 'Ir para uma página'],
     nouveau: ['Nouveau : vos favoris', 'New: your favourites', 'Neu: Ihre Favoriten', 'Nuevo: sus favoritos', 'Novità: i tuoi preferiti', 'Novo: os seus favoritos'],
     expl: ['Touchez ☆ Favori en haut d’une page pour la garder. Vous la retrouvez ensuite sur tous les sites MonTirSportif, et sur tous vos appareils avec un compte gratuit.', 'Tap ☆ Favourite at the top of a page to keep it. You then find it on every MonTirSportif site, and on all your devices with a free account.', 'Tippen Sie oben auf einer Seite auf ☆ Favorit, um sie zu behalten. Sie finden sie dann auf allen MonTirSportif-Websites wieder, mit einem kostenlosen Konto auch auf allen Geräten.', 'Toque ☆ Favorito arriba de una página para guardarla. Luego la encuentra en todos los sitios MonTirSportif, y en todos sus dispositivos con una cuenta gratuita.', 'Tocca ☆ Preferito in cima a una pagina per tenerla. La ritrovi poi su tutti i siti MonTirSportif, e su tutti i dispositivi con un account gratuito.', 'Toque em ☆ Favorito no topo de uma página para a guardar. Depois encontra-a em todos os sites MonTirSportif, e em todos os dispositivos com uma conta gratuita.'],
     mode: ['Mode d’emploi et vidéo (1 min) →', 'How-to and video (1 min) →', 'Anleitung und Video (1 Min.) →', 'Instrucciones y vídeo (1 min) →', 'Istruzioni e video (1 min) →', 'Instruções e vídeo (1 min) →'],
@@ -112,6 +117,7 @@
       '#mts-fav-pan li a.ici{font-weight:700}#mts-fav-pan .fp-s{display:inline-block;font-size:.68rem;font-weight:600;color:#fff;background:var(--c,#44546a);border-radius:99px;padding:.05rem .45rem;margin-right:.4rem;vertical-align:2px}' +
       '#mts-fav-pan li button{border:0;background:none;font-size:1.3rem;color:var(--mut,#5a6676);cursor:pointer;padding:.2rem .4rem}#mts-fav-pan li button:hover{color:#b3261e}' +
       '#mts-fav-pan .fp-x{position:absolute;top:.5rem;right:.6rem;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit}' +
+      '#mts-fav-pan .fp-ici{background:color-mix(in srgb,var(--acc,#e0601f) 8%,transparent);border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:.7rem .8rem;margin:0 0 .9rem}#mts-fav-pan .fp-ici[hidden]{display:none}#mts-fav-pan .fp-ici small{display:block;color:var(--mut,#5a6676);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;font-weight:600}#mts-fav-pan .fp-ici p{margin:.15rem 0 .55rem;font-weight:600}#mts-fav-pan .fp-ici .fp-e{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#mts-fav-pan .fp-add{border:0;border-radius:99px;background:var(--acc,#e0601f);color:#fff;font:inherit;font-weight:600;padding:.5rem 1rem;cursor:pointer}#mts-fav-pan .fp-ok{font-weight:600;color:var(--acc,#e0601f)}#mts-fav-pan .fp-rm{border:1px solid var(--line,#d5dbe3);border-radius:99px;background:none;font:inherit;font-size:.88rem;padding:.3rem .8rem;cursor:pointer;color:inherit}#mts-fav-pan h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut,#5a6676);margin:.2rem 0 .2rem}' +
       '#mts-fav-pan .fp-n{color:var(--mut,#5a6676);font-size:.92rem;margin:.6rem 0 0}#mts-fav-pan .fp-g{display:block;margin-top:.7rem;font-weight:600;color:var(--acc,#e0601f)}' +
       '.fav-btn .fv-short{display:none}@media(max-width:860px){.fav-btn .fv-long{display:none}.fav-btn .fv-short{display:inline}}' +
       '.fav-btn.mts-favc[aria-pressed="true"]{background:#e8a200;border-color:#e8a200;color:#1b2430;font-weight:600}.fav-btn.mts-favc[aria-pressed="true"] b{color:#fff}' +
@@ -183,15 +189,25 @@
         '<button type="button" data-u="' + esc(f.u) + '" aria-label="' + esc(T.retirer[li] + f.t) + '">×</button></li>';
     }).join('');
     pan.querySelector('.fp-n').textContent = l.length ? T.note[li] : T.vide[li];
+    pan.querySelector('h3').hidden = !l.length;
+    var ici = pan.querySelector('.fp-ici'), peut = !(document.getElementById('introuvable') || SKIP.test(location.pathname) || document.querySelector('meta[http-equiv="refresh"]'));
+    ici.hidden = !peut;
+    if (peut) {
+      var on = estFavori(ICI);
+      ici.innerHTML = '<small>' + esc(T.cettePage[li]) + '</small><p>' + esc(titrePage()) + '</p><div class="fp-e">' +
+        (on ? '<span class="fp-ok">' + esc(T.deja[li]) + '</span><button type="button" class="fp-rm">' + esc(T.retirerB[li]) + '</button>' : '<button type="button" class="fp-add">' + esc(T.enregistrer[li]) + '</button>') + '</div>';
+    }
   }
   function ouvrir() {
     css();
     var ft = document.getElementById('mts-ft'); if (ft) { ft.classList.remove('on'); clearTimeout(ftT); }
     if (!pan) {
       pan = document.createElement('div'); pan.id = 'mts-fav-pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-modal', 'true'); pan.setAttribute('aria-label', T.mine[li]);
-      pan.innerHTML = '<div class="fp"><button type="button" class="fp-x" aria-label="' + T.fermer[li] + '">×</button><h2>★ ' + T.mine[li] + '</h2><ul></ul><p class="fp-n"></p>' +
+      pan.innerHTML = '<div class="fp"><button type="button" class="fp-x" aria-label="' + T.fermer[li] + '">×</button><h2>★ ' + T.mine[li] + '</h2><div class="fp-ici" aria-live="polite"></div><h3>' + T.allerA[li] + '</h3><ul></ul><p class="fp-n"></p>' +
         '<a class="fp-g" href="' + GUIDE + (lg === 'fr' ? '' : lg + '/') + 'favoris.html">' + T.gerer[li] + '</a></div>';
       pan.addEventListener('click', function (e) {
+        var tg = e.target.closest('.fp-add, .fp-rm');
+        if (tg) { tg.disabled = true; basculer(); return; }
         var rm = e.target.closest('li button');
         if (rm) { envoyer({ op: 'retirer', u: rm.dataset.u }); return; }
         if (e.target === pan || e.target.closest('.fp-x')) pan.hidden = true;
