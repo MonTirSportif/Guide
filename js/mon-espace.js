@@ -16,7 +16,7 @@
   var T = {
     fr: {
       titre: 'Mon espace', lead: 'Rejoignez MonTirSportif gratuitement et gardez vos pages préférées de tous les sites au même endroit.',
-      j_k: 'Un compte pour tous les sites', j_t: 'Rejoindre MonTirSportif', j_p: 'Indiquez votre adresse mail : vous recevrez un lien de connexion, sans mot de passe à retenir. Vos favoris vous suivront alors sur tous vos appareils.',
+      j_k: 'Mon compte MonTirSportif', j_t: 'Un compte pour tous les sites', j_p: 'Indiquez votre adresse mail : vous recevrez un lien de connexion, sans mot de passe à retenir. Vos favoris vous suivront alors sur tous vos appareils.',
       j_sans: 'Sans compte, vos favoris restent dans ce navigateur.', email: 'Adresse mail', envoyer: 'Recevoir le lien',
       envoye: 'C’est envoyé ! Ouvrez le mail de MonTirSportif et touchez le lien. Pensez à regarder dans les indésirables.',
       connecte: 'Connecté avec ', deco: 'Se déconnecter', gerer: 'Gérer votre compte', gerer_s: 'Profil, suppression du compte',

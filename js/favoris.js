@@ -20,7 +20,7 @@
   var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#a61e4d', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a', www: '#c4302b', guide: '#e0601f' };
   var T = {
     fr: { add: 'Ajouter aux favoris', rem: 'Retirer des favoris', mine: 'Mes favoris', espace: 'Mon espace', co: 'Connecté : ',
-      j_k: 'Un compte pour tous les sites', j_t: 'Rejoindre MonTirSportif', j_p: 'Gardez vos pages favorites de tous les sites et retrouvez-les sur tous vos appareils. Connexion par un lien reçu par mail, sans mot de passe.',
+      j_k: 'Mon compte MonTirSportif', j_t: 'Un compte pour tous les sites', j_p: 'Gardez vos pages favorites de tous les sites et retrouvez-les sur tous vos appareils. Connexion par un lien reçu par mail, sans mot de passe.',
       j_b: 'Rejoindre ou se connecter', c_t: 'Mon compte', c_p: 'Connecté avec ', gerer: 'Gérer votre compte', gerer_s: 'Profil, suppression du compte', fav_s: 'Voir, trier, renommer, supprimer', aucun: 'aucun pour l’instant' },
     en: { add: 'Add to favourites', rem: 'Remove from favourites', mine: 'My favourites', espace: 'My space', co: 'Signed in: ',
       j_k: 'One account for every site', j_t: 'Join MonTirSportif', j_p: 'Keep your favourite pages from every site and find them on all your devices. Sign in with a link sent by email, no password.',
