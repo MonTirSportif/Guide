@@ -35,7 +35,7 @@
     },
     en: {
       titre: 'My space', lead: 'Join MonTirSportif for free and keep your favourite pages from every site in one place.',
-      j_k: 'One account for every site', j_t: 'Join MonTirSportif', j_p: 'Enter your email address: you will receive a sign-in link, no password to remember. Your favourites will then follow you on all your devices.',
+      j_k: 'My MonTirSportif account', j_t: 'One account for every site', j_p: 'Enter your email address: you will receive a sign-in link, no password to remember. Your favourites will then follow you on all your devices.',
       j_sans: 'Without an account, your favourites stay in this browser.', email: 'Email address', envoyer: 'Get the link',
       envoye: 'Sent! Open the MonTirSportif email and tap the link. Remember to check your spam folder.',
       connecte: 'Signed in as ', deco: 'Sign out', gerer: 'Manage your account', gerer_s: 'Profile, account deletion',
@@ -54,7 +54,7 @@
     },
     de: {
       titre: 'Mein Bereich', lead: 'Werden Sie kostenlos Mitglied bei MonTirSportif und behalten Sie Ihre Lieblingsseiten aller Websites an einem Ort.',
-      j_k: 'Ein Konto für alle Websites', j_t: 'MonTirSportif beitreten', j_p: 'Geben Sie Ihre E-Mail-Adresse ein: Sie erhalten einen Anmeldelink, ohne Passwort. Ihre Favoriten begleiten Sie dann auf allen Geräten.',
+      j_k: 'Mein MonTirSportif-Konto', j_t: 'Ein Konto für alle Websites', j_p: 'Geben Sie Ihre E-Mail-Adresse ein: Sie erhalten einen Anmeldelink, ohne Passwort. Ihre Favoriten begleiten Sie dann auf allen Geräten.',
       j_sans: 'Ohne Konto bleiben Ihre Favoriten in diesem Browser.', email: 'E-Mail-Adresse', envoyer: 'Link erhalten',
       envoye: 'Gesendet! Öffnen Sie die E-Mail von MonTirSportif und tippen Sie auf den Link. Schauen Sie auch im Spam-Ordner nach.',
       connecte: 'Angemeldet als ', deco: 'Abmelden', gerer: 'Konto verwalten', gerer_s: 'Profil, Konto löschen',
@@ -73,7 +73,7 @@
     },
     es: {
       titre: 'Mi espacio', lead: 'Únase gratis a MonTirSportif y guarde sus páginas favoritas de todos los sitios en un solo lugar.',
-      j_k: 'Una cuenta para todos los sitios', j_t: 'Unirse a MonTirSportif', j_p: 'Indique su correo electrónico: recibirá un enlace de conexión, sin contraseña que recordar. Sus favoritos le seguirán en todos sus dispositivos.',
+      j_k: 'Mi cuenta MonTirSportif', j_t: 'Una cuenta para todos los sitios', j_p: 'Indique su correo electrónico: recibirá un enlace de conexión, sin contraseña que recordar. Sus favoritos le seguirán en todos sus dispositivos.',
       j_sans: 'Sin cuenta, sus favoritos se quedan en este navegador.', email: 'Correo electrónico', envoyer: 'Recibir el enlace',
       envoye: '¡Enviado! Abra el correo de MonTirSportif y toque el enlace. Revise también la carpeta de correo no deseado.',
       connecte: 'Conectado con ', deco: 'Cerrar sesión', gerer: 'Gestionar su cuenta', gerer_s: 'Perfil, eliminación de la cuenta',
@@ -92,7 +92,7 @@
     },
     it: {
       titre: 'Il mio spazio', lead: 'Unisciti gratuitamente a MonTirSportif e tieni le tue pagine preferite di tutti i siti in un unico posto.',
-      j_k: 'Un account per tutti i siti', j_t: 'Unisciti a MonTirSportif', j_p: 'Inserisci il tuo indirizzo email: riceverai un link di accesso, senza password da ricordare. I tuoi preferiti ti seguiranno su tutti i tuoi dispositivi.',
+      j_k: 'Il mio account MonTirSportif', j_t: 'Un account per tutti i siti', j_p: 'Inserisci il tuo indirizzo email: riceverai un link di accesso, senza password da ricordare. I tuoi preferiti ti seguiranno su tutti i tuoi dispositivi.',
       j_sans: 'Senza account, i tuoi preferiti restano in questo browser.', email: 'Indirizzo email', envoyer: 'Ricevi il link',
       envoye: 'Inviato! Apri l’email di MonTirSportif e tocca il link. Controlla anche la cartella spam.',
       connecte: 'Connesso come ', deco: 'Esci', gerer: 'Gestisci il tuo account', gerer_s: 'Profilo, eliminazione dell’account',
@@ -111,7 +111,7 @@
     },
     pt: {
       titre: 'O meu espaço', lead: 'Junte-se gratuitamente ao MonTirSportif e guarde as suas páginas favoritas de todos os sites num só lugar.',
-      j_k: 'Uma conta para todos os sites', j_t: 'Juntar-se ao MonTirSportif', j_p: 'Indique o seu e-mail: receberá uma ligação de acesso, sem palavra-passe para lembrar. Os seus favoritos acompanham-no em todos os dispositivos.',
+      j_k: 'A minha conta MonTirSportif', j_t: 'Uma conta para todos os sites', j_p: 'Indique o seu e-mail: receberá uma ligação de acesso, sem palavra-passe para lembrar. Os seus favoritos acompanham-no em todos os dispositivos.',
       j_sans: 'Sem conta, os seus favoritos ficam neste navegador.', email: 'Endereço de e-mail', envoyer: 'Receber a ligação',
       envoye: 'Enviado! Abra o e-mail do MonTirSportif e toque na ligação. Veja também a pasta de spam.',
       connecte: 'Ligado como ', deco: 'Terminar sessão', gerer: 'Gerir a sua conta', gerer_s: 'Perfil, eliminação da conta',
