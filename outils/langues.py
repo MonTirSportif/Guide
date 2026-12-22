@@ -122,9 +122,26 @@ def poser_bloc(src, page, lang):
     return re.sub(r'(<meta charset="utf-8">\n)', lambda m: m.group(1) + bloc(page, lang) + '\n', src, count=1)
 
 
+def contenu(src, lang):
+    """Texte propre à une page (outils/contenus/NOM.json, dans les 6 langues), écrit entre
+    <!--contenu:NOM--> et <!--/contenu:NOM-->."""
+    def bloc_contenu(m):
+        with open(os.path.join(RACINE, 'outils', 'contenus', m.group(1) + '.json'), encoding='utf-8') as f:
+            c = json.load(f)[lang]
+        h = ['<section class="bloc guide-txt" id="bon-timer">', '<h2>%s</h2>' % c['titre'], '<p class="sous">%s</p>' % c['sous'], '<div class="gt-cartes">']
+        for titre, ancre, points in c['s']:
+            h.append('<div class="gt-carte" id="bt-%s"><h3>%s</h3><ul>%s</ul></div>' % (ancre, titre, ''.join('<li>%s</li>' % p for p in points)))
+        h.append('<div class="gt-carte gt-test" id="bt-test"><h3>%s</h3><ol>%s</ol></div></div>' % (c['test'], ''.join('<li>%s</li>' % p for p in c['tests'])))
+        h.append('<p class="gt-haut"><a href="#d-titre">↑ %s</a></p></section>' % c['haut'])
+        return '<!--contenu:%s-->%s<!--/contenu:%s-->' % (m.group(1), '\n'.join(h), m.group(1))
+    src = re.sub(r'<!--contenu:([a-z-]+)-->.*?<!--/contenu:\1-->', bloc_contenu, src, flags=re.S)
+    return re.sub(r'<!--saut:([a-z-]+)-->.*?<!--/saut:\1-->', lambda m: '<!--saut:%s--><a class="gt-saut" href="#bon-timer">%s ↓</a><!--/saut:%s-->' % (
+        m.group(1), json.load(open(os.path.join(RACINE, 'outils', 'contenus', m.group(1) + '.json'), encoding='utf-8'))[lang]['saut'], m.group(1)), src, flags=re.S)
+
+
 def main():
     dos = dossiers()
-    pages = sorted(f[:-5] for f in os.listdir(RACINE) if f.endswith('.html') and f not in ('404.html', 'chartes.html', 'donnees-pont.html', 'chartes-conformite.html', 'chartes-performance.html'))  # chartes, donnees-pont : pages internes, en français seulement
+    pages = sorted(f[:-5] for f in os.listdir(RACINE) if f.endswith('.html') and f not in ('404.html', 'chartes.html', 'donnees-pont.html', 'chartes-conformite.html', 'chartes-performance.html', 'reperes-ecran.html'))  # chartes, donnees-pont : pages internes, en français seulement
     with open(os.path.join(RACINE, 'data', 'dossiers-fr.json'), encoding='utf-8') as f:
         jour = json.load(f).get('maj') or datetime.date.today().isoformat()  # date des données : pas de modification chaque nuit pour rien
     plan = []
@@ -132,13 +149,13 @@ def main():
         chemin = os.path.join(RACINE, page + '.html')
         with open(chemin, encoding='utf-8') as f:
             fr = f.read()
-        fr = poser_bloc(fr, page, 'fr')
+        fr = contenu(poser_bloc(fr, page, 'fr'), 'fr')
         with open(chemin, 'w', encoding='utf-8') as f:
             f.write(fr)
         plan.append(page)
         for lang in LANGS[1:]:
             t = textes(page, lang, fr, dos)
-            s = poser_bloc(fr, page, lang)
+            s = contenu(poser_bloc(fr, page, lang), lang)
             s = s.replace('<html lang="fr"', '<html lang="%s"' % lang, 1)
             if t:
                 titre, desc = t

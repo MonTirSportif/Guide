@@ -1,0 +1,428 @@
+{
+ "fr": {
+  "saut": "Comment reconnaître un bon timer ?",
+  "titre": "Comment reconnaître un bon timer",
+  "sous": "Un bon timer donne le bon signal, au bon moment, sans que vous ayez à le regarder ni à le toucher pendant le tir. Voici les points à vérifier, pour choisir un timer ou en créer un.",
+  "s": [
+   [
+    "Ce qu’il fait",
+    "fonctions",
+    [
+     "<b>Un usage clair</b> : match complet, série, exercice ou séance. Un timer qui veut tout faire se règle mal.",
+     "<b>Les vraies durées</b> : celles du règlement de votre épreuve, déjà réglées, avec l’année du règlement indiquée.",
+     "<b>Toutes les phases</b> : préparation, essais, chargement, tir, arrêt ; pas seulement le temps de tir.",
+     "<b>Les imprévus</b> : pause, reprise au temps restant, étape suivante, retour en arrière, remise à zéro.",
+     "<b>Un mode d’essai</b> : une version rapide pour découvrir le déroulement avant de s’en servir."
+    ]
+   ],
+   [
+    "Comment on s’en sert",
+    "ergonomie",
+    [
+     "<b>Lisible de loin</b> : le temps et la phase se lisent à trois mètres, sans lunettes de tir ni zoom.",
+     "<b>Peu de choses à l’écran</b> : la phase en cours, le temps restant, ce qui vient ensuite. Les réglages se cachent pendant le tir.",
+     "<b>Prêt en deux gestes</b> : choisir l’épreuve, démarrer. Vos derniers réglages sont retrouvés.",
+     "<b>De gros boutons</b> : faciles à toucher, éloignés les uns des autres ; « Remettre à zéro » n’est pas collé à « Pause ».",
+     "<b>Jamais la couleur seule</b> : rouge ou vert, le mot est écrit aussi, pour les personnes qui distinguent mal les couleurs."
+    ]
+   ],
+   [
+    "Ce qu’on entend",
+    "son",
+    [
+     "<b>Voix et signaux séparés</b> : chacun se coupe et se règle seul.",
+     "<b>Des signaux différents</b> : on reconnaît à l’oreille le début, l’alerte et la fin.",
+     "<b>Des mots exacts</b> : ceux de l’arbitre de votre discipline, toujours dans le même ordre.",
+     "<b>Tout est écrit</b> : chaque annonce s’affiche aussi, pour qui porte un casque antibruit ou entend mal.",
+     "<b>Un bouton d’essai</b> : pour régler le volume avant de tirer, avec une enceinte si besoin."
+    ]
+   ],
+   [
+    "Comment il est fait",
+    "technique",
+    [
+     "<b>Un temps juste</b> : le temps restant se calcule sur l’horloge de l’appareil. Un compteur qui retire un peu de temps à chaque pas finit par se décaler.",
+     "<b>Un écran qui reste allumé</b> : écran verrouillé ou autre application ouverte, un timer peut ralentir ou se taire. Il doit empêcher la mise en veille et se recaler au retour.",
+     "<b>Sans réseau</b> : beaucoup de stands n’ont pas de connexion ; une fois ouvert, il doit marcher sans.",
+     "<b>Sur tous les appareils</b> : iPhone, Android, tablette et ordinateur, en hauteur comme en largeur.",
+     "<b>Discret</b> : sans compte obligatoire, sans publicité ; le micro ne sert que si vous l’activez."
+    ]
+   ],
+   [
+    "Ce qui protège",
+    "securite",
+    [
+     "<b>« Cessez le tir » toujours visible</b> : un seul geste arrête le temps, la voix et les signaux.",
+     "<b>Aucune reprise toute seule</b> : après un arrêt, c’est une personne qui relance.",
+     "<b>Une limite annoncée</b> : le timer aide à s’entraîner. Au stand, seuls comptent les ordres de l’arbitre ou du directeur de tir."
+    ]
+   ]
+  ],
+  "test": "Le vérifier en dix minutes",
+  "tests": [
+   "Lancez une série et comparez avec une montre : l’écart doit rester invisible à la fin.",
+   "Mettez en pause, attendez, reprenez : le temps restant n’a pas bougé.",
+   "Verrouillez l’écran trente secondes, puis revenez : le temps affiché est le bon.",
+   "Passez en mode avion et rouvrez-le : il démarre.",
+   "Posez le téléphone à trois mètres : vous lisez la phase et le temps.",
+   "Coupez le son : vous suivez tout à l’écran. Fermez les yeux : vous suivez tout à l’oreille.",
+   "Faites-le essayer sans rien expliquer : la personne démarre seule."
+  ],
+  "haut": "Haut de page"
+ },
+ "en": {
+  "saut": "What makes a good timer?",
+  "titre": "What makes a good timer",
+  "sous": "A good timer gives the right signal at the right moment, without you having to look at it or touch it while shooting. Here is what to check, whether you are choosing a timer or building one.",
+  "s": [
+   [
+    "What it does",
+    "fonctions",
+    [
+     "<b>One clear purpose</b>: full match, series, exercise or training session. A timer that tries to do everything is hard to set up.",
+     "<b>The real times</b>: those of the rules for your event, already set, with the year of the rules shown.",
+     "<b>Every phase</b>: preparation, sighting, loading, shooting, stop; not just the shooting time.",
+     "<b>The unexpected</b>: pause, resume with the time left, next step, step back, reset.",
+     "<b>A trial mode</b>: a fast version to discover the sequence before using it."
+    ]
+   ],
+   [
+    "How you use it",
+    "ergonomie",
+    [
+     "<b>Readable from a distance</b>: the time and the phase can be read from three metres, without shooting glasses or zoom.",
+     "<b>Little on the screen</b>: the current phase, the time left, what comes next. Settings are hidden while shooting.",
+     "<b>Ready in two taps</b>: choose the event, start. Your last settings are remembered.",
+     "<b>Large buttons</b>: easy to tap and well apart; “Reset” is not right next to “Pause”.",
+     "<b>Never colour alone</b>: red or green, the word is written too, for people who have trouble telling colours apart."
+    ]
+   ],
+   [
+    "What you hear",
+    "son",
+    [
+     "<b>Voice and signals kept separate</b>: each can be turned off and adjusted on its own.",
+     "<b>Distinct signals</b>: you recognise the start, the warning and the end by ear.",
+     "<b>The exact words</b>: those of the range officer in your discipline, always in the same order.",
+     "<b>Everything is written</b>: each announcement is also shown, for anyone wearing ear defenders or hard of hearing.",
+     "<b>A test button</b>: to set the volume before shooting, with a speaker if needed."
+    ]
+   ],
+   [
+    "How it is built",
+    "technique",
+    [
+     "<b>Accurate time</b>: the time left is worked out from the device’s clock. A counter that takes off a little time at each step ends up drifting.",
+     "<b>A screen that stays on</b>: with the screen locked or another app open, a timer can slow down or go silent. It must prevent sleep and catch up when you return.",
+     "<b>No network needed</b>: many ranges have no connection; once opened, it must work without one.",
+     "<b>On every device</b>: iPhone, Android, tablet and computer, upright or sideways.",
+     "<b>Discreet</b>: no compulsory account, no advertising; the microphone is used only if you turn it on."
+    ]
+   ],
+   [
+    "What keeps people safe",
+    "securite",
+    [
+     "<b>“Cease fire” always visible</b>: one tap stops the time, the voice and the signals.",
+     "<b>No automatic restart</b>: after a stop, a person starts it again.",
+     "<b>A stated limit</b>: the timer is a training aid. At the range, only the orders of the referee or range officer count."
+    ]
+   ]
+  ],
+  "test": "Check it in ten minutes",
+  "tests": [
+   "Run a series and compare it with a watch: there should be no visible difference at the end.",
+   "Pause, wait, resume: the time left has not changed.",
+   "Lock the screen for thirty seconds, then come back: the time shown is correct.",
+   "Switch to flight mode and reopen it: it starts.",
+   "Put the phone three metres away: you can read the phase and the time.",
+   "Turn the sound off: you can follow everything on screen. Close your eyes: you can follow everything by ear.",
+   "Let someone try it without explaining anything: they can start it on their own."
+  ],
+  "haut": "Back to top"
+ },
+ "de": {
+  "saut": "Woran erkennt man einen guten Timer?",
+  "titre": "Woran man einen guten Timer erkennt",
+  "sous": "Ein guter Timer gibt das richtige Signal im richtigen Moment, ohne dass Sie ihn beim Schießen ansehen oder berühren müssen. Das sollten Sie prüfen, wenn Sie einen Timer auswählen oder selbst entwickeln.",
+  "s": [
+   [
+    "Was er kann",
+    "fonctions",
+    [
+     "<b>Ein klarer Zweck</b>: ganzer Wettkampf, Serie, Übung oder Trainingseinheit. Ein Timer, der alles können will, ist schwer einzustellen.",
+     "<b>Die echten Zeiten</b>: die der Regeln Ihrer Disziplin, schon eingestellt, mit Angabe des Regeljahres.",
+     "<b>Alle Phasen</b>: Vorbereitung, Probeschießen, Laden, Schießen, Stopp; nicht nur die Schießzeit.",
+     "<b>Das Unerwartete</b>: Pause, Fortsetzen mit der Restzeit, nächster Schritt, Schritt zurück, Zurücksetzen.",
+     "<b>Ein Probemodus</b>: eine schnelle Fassung, um den Ablauf vorher kennenzulernen."
+    ]
+   ],
+   [
+    "Wie man ihn bedient",
+    "ergonomie",
+    [
+     "<b>Aus der Entfernung lesbar</b>: Zeit und Phase sind aus drei Metern lesbar, ohne Schießbrille und ohne Zoom.",
+     "<b>Wenig auf dem Bildschirm</b>: die laufende Phase, die Restzeit, der nächste Schritt. Die Einstellungen sind beim Schießen ausgeblendet.",
+     "<b>Mit zweimal Tippen bereit</b>: Disziplin wählen, starten. Ihre letzten Einstellungen bleiben erhalten.",
+     "<b>Große Tasten</b>: leicht zu treffen und mit Abstand; „Zurücksetzen“ liegt nicht direkt neben „Pause“.",
+     "<b>Nie nur Farbe</b>: Ob Rot oder Grün, das Wort steht immer dabei, für Menschen, die Farben schlecht unterscheiden."
+    ]
+   ],
+   [
+    "Was man hört",
+    "son",
+    [
+     "<b>Stimme und Signale getrennt</b>: Beides lässt sich einzeln ausschalten und einstellen.",
+     "<b>Unterschiedliche Signale</b>: Beginn, Warnung und Ende erkennt man am Klang.",
+     "<b>Der genaue Wortlaut</b>: die Kommandos Ihrer Disziplin, immer in derselben Reihenfolge.",
+     "<b>Alles steht auch da</b>: Jede Ansage wird angezeigt, für alle, die Gehörschutz tragen oder schlecht hören.",
+     "<b>Eine Testtaste</b>: um die Lautstärke vor dem Schießen einzustellen, bei Bedarf mit Lautsprecher."
+    ]
+   ],
+   [
+    "Wie er gebaut ist",
+    "technique",
+    [
+     "<b>Genaue Zeit</b>: Die Restzeit wird aus der Uhr des Geräts berechnet. Ein Zähler, der bei jedem Schritt etwas Zeit abzieht, geht mit der Zeit falsch.",
+     "<b>Ein Bildschirm, der an bleibt</b>: Bei gesperrtem Bildschirm oder einer anderen App kann ein Timer langsamer werden oder verstummen. Er muss den Ruhezustand verhindern und danach wieder die richtige Zeit zeigen.",
+     "<b>Ohne Netz</b>: Viele Schießstände haben keine Verbindung; einmal geöffnet, muss er auch so laufen.",
+     "<b>Auf allen Geräten</b>: iPhone, Android, Tablet und Computer, im Hoch- und im Querformat.",
+     "<b>Zurückhaltend</b>: kein Pflichtkonto, keine Werbung; das Mikrofon wird nur benutzt, wenn Sie es einschalten."
+    ]
+   ],
+   [
+    "Was schützt",
+    "securite",
+    [
+     "<b>„Feuer einstellen“ immer sichtbar</b>: Ein Tippen stoppt Zeit, Stimme und Signale.",
+     "<b>Kein selbsttätiger Neustart</b>: Nach einem Stopp startet ein Mensch wieder.",
+     "<b>Eine klare Grenze</b>: Der Timer ist eine Trainingshilfe. Auf dem Stand gelten nur die Anweisungen des Kampfrichters oder der Schießleitung."
+    ]
+   ]
+  ],
+  "test": "In zehn Minuten geprüft",
+  "tests": [
+   "Starten Sie eine Serie und vergleichen Sie mit einer Uhr: Am Ende darf kein Unterschied zu sehen sein.",
+   "Pause drücken, warten, fortsetzen: Die Restzeit ist gleich geblieben.",
+   "Sperren Sie den Bildschirm dreißig Sekunden lang und kehren Sie zurück: Die angezeigte Zeit stimmt.",
+   "Schalten Sie den Flugmodus ein und öffnen Sie ihn neu: Er startet.",
+   "Legen Sie das Telefon drei Meter entfernt hin: Sie können Phase und Zeit lesen.",
+   "Schalten Sie den Ton aus: Sie können allem am Bildschirm folgen. Schließen Sie die Augen: Sie können allem nach Gehör folgen.",
+   "Lassen Sie jemanden ohne Erklärung probieren: Die Person kann ihn allein starten."
+  ],
+  "haut": "Nach oben"
+ },
+ "es": {
+  "saut": "¿Cómo reconocer un buen temporizador?",
+  "titre": "Cómo reconocer un buen temporizador",
+  "sous": "Un buen temporizador da la señal correcta en el momento justo, sin que tenga que mirarlo ni tocarlo mientras tira. Estos son los puntos que conviene comprobar, para elegir uno o para crearlo.",
+  "s": [
+   [
+    "Lo que hace",
+    "fonctions",
+    [
+     "<b>Un uso claro</b>: competición completa, serie, ejercicio o sesión. Un temporizador que quiere hacerlo todo es difícil de ajustar.",
+     "<b>Los tiempos reales</b>: los del reglamento de su prueba, ya ajustados, con el año del reglamento indicado.",
+     "<b>Todas las fases</b>: preparación, ensayos, carga, tiro, parada; no solo el tiempo de tiro.",
+     "<b>Los imprevistos</b>: pausa, reanudación con el tiempo restante, paso siguiente, paso anterior, puesta a cero.",
+     "<b>Un modo de prueba</b>: una versión rápida para descubrir el desarrollo antes de usarlo."
+    ]
+   ],
+   [
+    "Cómo se usa",
+    "ergonomie",
+    [
+     "<b>Legible de lejos</b>: el tiempo y la fase se leen a tres metros, sin gafas de tiro ni zoom.",
+     "<b>Pocas cosas en pantalla</b>: la fase actual, el tiempo restante y lo que viene después. Los ajustes se ocultan durante el tiro.",
+     "<b>Listo en dos toques</b>: elegir la prueba y empezar. Se recuperan sus últimos ajustes.",
+     "<b>Botones grandes</b>: fáciles de tocar y separados; «Poner a cero» no está pegado a «Pausa».",
+     "<b>Nunca solo el color</b>: rojo o verde, la palabra también está escrita, para quienes distinguen mal los colores."
+    ]
+   ],
+   [
+    "Lo que se oye",
+    "son",
+    [
+     "<b>Voz y señales separadas</b>: cada una se apaga y se ajusta por su cuenta.",
+     "<b>Señales distintas</b>: el inicio, el aviso y el final se reconocen de oído.",
+     "<b>Las palabras exactas</b>: las del árbitro de su disciplina, siempre en el mismo orden.",
+     "<b>Todo está escrito</b>: cada anuncio se muestra también, para quien lleva protección auditiva u oye mal.",
+     "<b>Un botón de prueba</b>: para ajustar el volumen antes de tirar, con un altavoz si hace falta."
+    ]
+   ],
+   [
+    "Cómo está hecho",
+    "technique",
+    [
+     "<b>Un tiempo exacto</b>: el tiempo restante se calcula con el reloj del dispositivo. Un contador que resta un poco de tiempo en cada paso acaba desfasándose.",
+     "<b>Una pantalla que no se apaga</b>: con la pantalla bloqueada u otra aplicación abierta, un temporizador puede ralentizarse o callarse. Debe evitar el reposo y volver a la hora correcta al regresar.",
+     "<b>Sin red</b>: muchos campos de tiro no tienen conexión; una vez abierto, debe funcionar sin ella.",
+     "<b>En todos los dispositivos</b>: iPhone, Android, tableta y ordenador, en vertical y en horizontal.",
+     "<b>Discreto</b>: sin cuenta obligatoria ni publicidad; el micrófono solo se usa si usted lo activa."
+    ]
+   ],
+   [
+    "Lo que protege",
+    "securite",
+    [
+     "<b>«Alto el fuego» siempre visible</b>: un solo toque detiene el tiempo, la voz y las señales.",
+     "<b>Nunca se reanuda solo</b>: tras una parada, es una persona quien lo pone en marcha.",
+     "<b>Un límite claro</b>: el temporizador ayuda a entrenar. En el campo de tiro solo cuentan las órdenes del árbitro o del director de tiro."
+    ]
+   ]
+  ],
+  "test": "Comprobarlo en diez minutos",
+  "tests": [
+   "Inicie una serie y compare con un reloj: al final no debe verse ninguna diferencia.",
+   "Ponga en pausa, espere y reanude: el tiempo restante no ha cambiado.",
+   "Bloquee la pantalla treinta segundos y vuelva: el tiempo mostrado es correcto.",
+   "Active el modo avión y vuelva a abrirlo: arranca.",
+   "Ponga el teléfono a tres metros: puede leer la fase y el tiempo.",
+   "Quite el sonido: puede seguirlo todo en pantalla. Cierre los ojos: puede seguirlo todo de oído.",
+   "Deje que alguien lo pruebe sin explicarle nada: puede ponerlo en marcha sin ayuda."
+  ],
+  "haut": "Volver arriba"
+ },
+ "it": {
+  "saut": "Come riconoscere un buon timer?",
+  "titre": "Come riconoscere un buon timer",
+  "sous": "Un buon timer dà il segnale giusto al momento giusto, senza che tu debba guardarlo o toccarlo mentre tiri. Ecco i punti da verificare, per sceglierne uno o per crearlo.",
+  "s": [
+   [
+    "Che cosa fa",
+    "fonctions",
+    [
+     "<b>Un uso chiaro</b>: gara completa, serie, esercizio o seduta. Un timer che vuole fare tutto è difficile da regolare.",
+     "<b>I tempi veri</b>: quelli del regolamento della tua specialità, già impostati, con l’anno del regolamento indicato.",
+     "<b>Tutte le fasi</b>: preparazione, prove, caricamento, tiro, stop; non solo il tempo di tiro.",
+     "<b>Gli imprevisti</b>: pausa, ripresa con il tempo rimasto, passo successivo, passo precedente, azzeramento.",
+     "<b>Una modalità di prova</b>: una versione veloce per scoprire lo svolgimento prima di usarlo."
+    ]
+   ],
+   [
+    "Come si usa",
+    "ergonomie",
+    [
+     "<b>Leggibile da lontano</b>: il tempo e la fase si leggono a tre metri, senza occhiali da tiro né zoom.",
+     "<b>Poche cose sullo schermo</b>: la fase in corso, il tempo rimasto, che cosa viene dopo. Le impostazioni sono nascoste durante il tiro.",
+     "<b>Pronto in due tocchi</b>: scegli la specialità e avvia. Le ultime impostazioni vengono ritrovate.",
+     "<b>Pulsanti grandi</b>: facili da toccare e distanziati; «Azzera» non è attaccato a «Pausa».",
+     "<b>Mai solo il colore</b>: rosso o verde, anche la parola è scritta, per chi distingue male i colori."
+    ]
+   ],
+   [
+    "Che cosa si sente",
+    "son",
+    [
+     "<b>Voce e segnali separati</b>: ognuno si spegne e si regola da solo.",
+     "<b>Segnali diversi</b>: inizio, avviso e fine si riconoscono a orecchio.",
+     "<b>Le parole esatte</b>: quelle dell’arbitro della tua disciplina, sempre nello stesso ordine.",
+     "<b>Tutto è scritto</b>: ogni annuncio compare anche sullo schermo, per chi porta le cuffie antirumore o sente male.",
+     "<b>Un pulsante di prova</b>: per regolare il volume prima di tirare, con un altoparlante se serve."
+    ]
+   ],
+   [
+    "Come è fatto",
+    "technique",
+    [
+     "<b>Un tempo esatto</b>: il tempo rimasto si calcola con l’orologio del dispositivo. Un contatore che toglie un po’ di tempo a ogni passo finisce per sfasarsi.",
+     "<b>Uno schermo che resta acceso</b>: con lo schermo bloccato o un’altra app aperta, un timer può rallentare o tacere. Deve impedire lo standby e riallinearsi al ritorno.",
+     "<b>Senza rete</b>: molti poligoni non hanno connessione; una volta aperto, deve funzionare anche così.",
+     "<b>Su tutti i dispositivi</b>: iPhone, Android, tablet e computer, in verticale e in orizzontale.",
+     "<b>Discreto</b>: nessun account obbligatorio, nessuna pubblicità; il microfono serve solo se lo attivi."
+    ]
+   ],
+   [
+    "Che cosa protegge",
+    "securite",
+    [
+     "<b>«Cessate il fuoco» sempre visibile</b>: un solo tocco ferma il tempo, la voce e i segnali.",
+     "<b>Nessuna ripresa automatica</b>: dopo uno stop, è una persona a farlo ripartire.",
+     "<b>Un limite dichiarato</b>: il timer aiuta ad allenarsi. Al poligono contano solo gli ordini dell’arbitro o del direttore di tiro."
+    ]
+   ]
+  ],
+  "test": "Verificarlo in dieci minuti",
+  "tests": [
+   "Avvia una serie e confronta con un orologio: alla fine non si deve vedere alcuna differenza.",
+   "Metti in pausa, aspetta, riprendi: il tempo rimasto non è cambiato.",
+   "Blocca lo schermo per trenta secondi, poi torna: il tempo mostrato è giusto.",
+   "Attiva la modalità aereo e riaprilo: parte.",
+   "Metti il telefono a tre metri: riesci a leggere la fase e il tempo.",
+   "Togli l’audio: riesci a seguire tutto sullo schermo. Chiudi gli occhi: riesci a seguire tutto a orecchio.",
+   "Fallo provare a qualcuno senza spiegare nulla: riesce ad avviarlo senza aiuto."
+  ],
+  "haut": "Torna su"
+ },
+ "pt": {
+  "saut": "Como reconhecer um bom temporizador?",
+  "titre": "Como reconhecer um bom temporizador",
+  "sous": "Um bom temporizador dá o sinal certo no momento certo, sem que tenha de olhar para ele ou de lhe tocar enquanto atira. Eis os pontos a verificar, para escolher um ou para o criar.",
+  "s": [
+   [
+    "O que faz",
+    "fonctions",
+    [
+     "<b>Uma utilização clara</b>: prova completa, série, exercício ou sessão. Um temporizador que quer fazer tudo é difícil de regular.",
+     "<b>Os tempos reais</b>: os do regulamento da sua prova, já definidos, com o ano do regulamento indicado.",
+     "<b>Todas as fases</b>: preparação, ensaios, carregamento, tiro, paragem; não apenas o tempo de tiro.",
+     "<b>Os imprevistos</b>: pausa, retoma com o tempo restante, passo seguinte, passo anterior, reposição a zero.",
+     "<b>Um modo de experiência</b>: uma versão rápida para descobrir a sequência antes de o usar."
+    ]
+   ],
+   [
+    "Como se usa",
+    "ergonomie",
+    [
+     "<b>Legível ao longe</b>: o tempo e a fase leem-se a três metros, sem óculos de tiro nem zoom.",
+     "<b>Pouca coisa no ecrã</b>: a fase atual, o tempo restante e o que vem a seguir. As definições ficam ocultas durante o tiro.",
+     "<b>Pronto em dois toques</b>: escolher a prova e iniciar. As suas últimas definições são recuperadas.",
+     "<b>Botões grandes</b>: fáceis de tocar e afastados; «Repor a zero» não está colado a «Pausa».",
+     "<b>Nunca só a cor</b>: vermelho ou verde, a palavra também está escrita, para quem distingue mal as cores."
+    ]
+   ],
+   [
+    "O que se ouve",
+    "son",
+    [
+     "<b>Voz e sinais separados</b>: cada um desliga-se e regula-se à parte.",
+     "<b>Sinais diferentes</b>: o início, o aviso e o fim reconhecem-se pelo ouvido.",
+     "<b>As palavras exatas</b>: as do árbitro da sua disciplina, sempre pela mesma ordem.",
+     "<b>Tudo está escrito</b>: cada anúncio também aparece no ecrã, para quem usa proteção auditiva ou ouve mal.",
+     "<b>Um botão de teste</b>: para regular o volume antes de atirar, com uma coluna se for preciso."
+    ]
+   ],
+   [
+    "Como é feito",
+    "technique",
+    [
+     "<b>Um tempo certo</b>: o tempo restante calcula-se pelo relógio do dispositivo. Um contador que retira um pouco de tempo a cada passo acaba por se desfasar.",
+     "<b>Um ecrã que fica ligado</b>: com o ecrã bloqueado ou outra aplicação aberta, um temporizador pode abrandar ou calar-se. Deve impedir a suspensão e voltar ao tempo certo no regresso.",
+     "<b>Sem rede</b>: muitas carreiras de tiro não têm ligação; depois de aberto, deve funcionar sem ela.",
+     "<b>Em todos os dispositivos</b>: iPhone, Android, tablet e computador, na vertical e na horizontal.",
+     "<b>Discreto</b>: sem conta obrigatória nem publicidade; o microfone só é usado se o ativar."
+    ]
+   ],
+   [
+    "O que protege",
+    "securite",
+    [
+     "<b>«Cessar fogo» sempre visível</b>: um só toque para o tempo, a voz e os sinais.",
+     "<b>Nunca recomeça sozinho</b>: após uma paragem, é uma pessoa que o relança.",
+     "<b>Um limite claro</b>: o temporizador ajuda a treinar. Na carreira de tiro só contam as ordens do árbitro ou do diretor de tiro."
+    ]
+   ]
+  ],
+  "test": "Verificar em dez minutos",
+  "tests": [
+   "Inicie uma série e compare com um relógio: no fim não se deve ver qualquer diferença.",
+   "Faça pausa, espere e retome: o tempo restante não mudou.",
+   "Bloqueie o ecrã durante trinta segundos e volte: o tempo mostrado está certo.",
+   "Ative o modo de avião e volte a abri-lo: arranca.",
+   "Ponha o telefone a três metros: consegue ler a fase e o tempo.",
+   "Desligue o som: consegue seguir tudo no ecrã. Feche os olhos: consegue seguir tudo de ouvido.",
+   "Deixe alguém experimentar sem explicar nada: consegue iniciá-lo sem ajuda."
+  ],
+  "haut": "Voltar ao topo"
+ }
+}

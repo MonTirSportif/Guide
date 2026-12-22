@@ -271,3 +271,15 @@ body.cherche .accueil{display:none}
 /* Accueil : astuce favoris sous les chiffres */
 .fav-astuce{max-width:40rem;margin:.8rem auto 0;padding:.6rem .9rem;border:1px dashed var(--line);border-radius:12px;background:var(--card);font-size:.95rem;text-align:center}
 .fav-astuce a{font-weight:700;white-space:nowrap}
+/* texte rédigé sous un dossier (timer.html) */
+.gt-saut{font-weight:600}
+.guide-txt{scroll-margin-top:5rem}
+.gt-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.7rem}
+.gt-carte{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;scroll-margin-top:5rem}
+.gt-carte h3{margin:0 0 .5rem;font-size:1.08rem}
+.gt-carte ul,.gt-carte ol{margin:0;padding-left:1.15rem}
+.gt-carte li{margin:.45rem 0;overflow-wrap:break-word}
+.gt-test{border-left:5px solid var(--acc)}
+.gt-haut{margin:1rem 0 0}
+/* fil d’Ariane : sur les plus petits écrans, l’avant-dernier niveau (« Themenmappen ») se raccourcit aussi */
+@media(max-width:360px){.fil li:nth-last-child(2):not(.fil-site){flex:0 1 auto;min-width:0;overflow:hidden}.fil li:nth-last-child(2):not(.fil-site)>a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}

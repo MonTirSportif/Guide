@@ -18,6 +18,10 @@ chaque nuit, `outils/construire.py` trouve la version traduite de chaque page et
 (`data/dossiers-XX.json`). Pour un nouveau dossier : l'ajouter à `dossiers.json` et copier
 `annonce.html` sous le nouveau nom, en changeant `data-dossier` et les textes de l'en-tête.
 
+`timer.html` a en plus un texte rédigé (« Comment reconnaître un bon timer ») : il se modifie dans
+`outils/contenus/timer.json` (6 langues), puis `python3 outils/langues.py` l'écrit dans chaque page.
+`"descriptions": true` dans `dossiers.json` affiche la description de chaque page sous son lien.
+
 ## Une adresse par langue
 
 Les pages /en/, /de/, /es/, /it/ et /pt/ sont fabriquées à partir des pages françaises de la racine

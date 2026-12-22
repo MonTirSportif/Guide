@@ -164,6 +164,8 @@ if os.path.exists(chemin_dossiers):
                     e = {"s": site, "u": url, "t": sec or page}
                     if sec and page:
                         e["p"] = page
+                    elif d.get("descriptions") and not sec:  # dossier avec une phrase sous chaque lien (ex. timer)
+                        e["p"] = description_html(fichier)
                     if lg != "fr" and not local.startswith(lg + "/"):
                         e["fr"] = 1
                     liens.append(e)

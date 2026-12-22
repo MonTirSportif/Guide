@@ -932,6 +932,121 @@
   ]
  },
  {
+  "id": "timer",
+  "descriptions": true,
+  "titre": [
+   "Les timers",
+   "Timers",
+   "Die Timer",
+   "Los temporizadores",
+   "I timer",
+   "Os temporizadores"
+  ],
+  "intro": [
+   "Tous les timers des sites MonTirSportif, par usage : le match complet, la série, l’école de tir ; et comment reconnaître un bon timer.",
+   "Every timer on the MonTirSportif sites, by use: full match, series, shooting school; and what makes a good timer.",
+   "Alle Timer der MonTirSportif-Websites, nach Zweck geordnet: ganzer Wettkampf, Serie, Schießschule; und woran man einen guten Timer erkennt.",
+   "Todos los temporizadores de los sitios MonTirSportif, según su uso: competición completa, serie, escuela de tiro; y cómo reconocer uno bueno.",
+   "Tutti i timer dei siti MonTirSportif, secondo l’uso: gara completa, serie, scuola di tiro; e come riconoscere un buon timer.",
+   "Todos os temporizadores dos sites MonTirSportif, por utilização: prova completa, série, escola de tiro; e como reconhecer um bom temporizador."
+  ],
+  "groupes": [
+   {
+    "titre": [
+     "Le match complet",
+     "The full match",
+     "Der ganze Wettkampf",
+     "La competición completa",
+     "La gara completa",
+     "A prova completa"
+    ],
+    "sous": [
+     "Tout s’enchaîne comme au stand, commandement par commandement.",
+     "Everything runs as at the range, command by command.",
+     "Alles läuft wie auf dem Stand ab, Kommando für Kommando.",
+     "Todo se encadena como en el campo de tiro, orden por orden.",
+     "Tutto si svolge come al poligono, comando dopo comando.",
+     "Tudo se encadeia como na carreira de tiro, comando a comando."
+    ],
+    "liens": [
+     "pistol/timer-match.html",
+     "rifle/timer-match.html",
+     "tar/sequenceur.html",
+     "iau/outils/commandements.html"
+    ]
+   },
+   {
+    "titre": [
+     "Une série, une volée ou un parcours",
+     "A series, an end or a stage",
+     "Eine Serie, eine Passe oder ein Parcours",
+     "Una serie, una tanda o un recorrido",
+     "Una serie, una volée o un percorso",
+     "Uma série, uma salva ou um percurso"
+    ],
+    "sous": [
+     "Pour répéter un temps précis.",
+     "To practise one specific time.",
+     "Um eine bestimmte Zeit zu üben.",
+     "Para repetir un tiempo concreto.",
+     "Per ripetere un tempo preciso.",
+     "Para repetir um tempo preciso."
+    ],
+    "liens": [
+     "pistol/minuteries-de-tir.html",
+     "mlaic/minuterie.html",
+     "iau/outils/minuterie.html",
+     "pistol/chrono-tsv.html"
+    ]
+   },
+   {
+    "titre": [
+     "À l’école de tir",
+     "At the shooting school",
+     "In der Schießschule",
+     "En la escuela de tiro",
+     "Alla scuola di tiro",
+     "Na escola de tiro"
+    ],
+    "sous": [
+     "Pour l’encadrant : faire tirer aux commandements et animer la séance.",
+     "For coaches: shooting on command and running the session.",
+     "Für Betreuer: Schießen auf Kommando und Leiten der Einheit.",
+     "Para el monitor: tirar a las órdenes y dirigir la sesión.",
+     "Per l’istruttore: far tirare a comando e condurre la seduta.",
+     "Para o monitor: atirar aos comandos e conduzir a sessão."
+    ],
+    "liens": [
+     "edt/timer-de-tir.html",
+     "edt/timer-de-seance.html"
+    ]
+   },
+   {
+    "titre": [
+     "Pour compléter",
+     "To go with them",
+     "Zur Ergänzung",
+     "Para completar",
+     "Per completare",
+     "Para completar"
+    ],
+    "sous": [
+     "Ce ne sont pas des timers : apprendre les commandements et réagir au signal.",
+     "These are not timers: learning the commands and reacting to the signal.",
+     "Das sind keine Timer: Kommandos lernen und auf das Signal reagieren.",
+     "No son temporizadores: aprender las órdenes y reaccionar a la señal.",
+     "Non sono timer: imparare i comandi e reagire al segnale.",
+     "Não são temporizadores: aprender os comandos e reagir ao sinal."
+    ],
+    "liens": [
+     "tar/commandements.html",
+     "mlaic/commandements.html",
+     "pistol/test-reactivite.html"
+    ]
+   }
+  ]
+ },
+ {
   "id": "mental",
   "titre": [
    "Le mental en match",

@@ -44,6 +44,7 @@ const SORTES = {
 function sorte(page, src) {
   if (page === 'index') return 'accueil';
   if (page === 'toutes-les-pages') return 'themes';
+  if (page === 'reperes-ecran') return null;  /* page rédigée, en français seulement */
   if (/<body[^>]*\sdata-dossier="/.test(src)) return 'dossier';
   return null;
 }

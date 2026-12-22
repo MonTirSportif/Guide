@@ -16,9 +16,9 @@
     rifle: ['Carabine', 'Rifle', 'Gewehr', 'Carabina', 'Carabina', 'Carabina'], edt: ['École de tir', 'Shooting school', 'Schießschule', 'Escuela de tiro', 'Scuola di tiro', 'Escola de tiro'],
     sq: ['SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air', 'SQ Air'], tar: ['TAR', 'TAR', 'TAR', 'TAR', 'TAR', 'TAR'],
     handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'], juge: ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem'], club: ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'], iau: ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta'], prov: ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov'],
-    actu: ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias'], thot: ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']
+    mlaic: ['Armes anciennes', 'Muzzle-loading', 'Vorderlader', 'Avancarga', 'Avancarica', 'Antecarga'], actu: ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias'], thot: ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']
   };
-  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#c00d1e', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a' };
+  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#c00d1e', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', mlaic: '#556b2f', actu: '#8a5f00', thot: '#44546a' };
   function $(s) { return document.querySelector(s); }
   function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -62,7 +62,9 @@
     }).catch(function () { $('#etat').textContent = t[2]; });
   }
   $('#langues').addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-l]'); if (!a) return; e.preventDefault();
+    var a = e.target.closest('a[data-l]'); if (!a) return;
+    if (document.querySelector('.guide-txt')) { lsSet('mts-guide-lang', a.dataset.l); return; }  /* texte écrit dans la page : on ouvre l’adresse de la langue */
+    e.preventDefault();
     lang = a.dataset.l; lsSet('mts-guide-lang', lang);
     var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); rendre();
   });
