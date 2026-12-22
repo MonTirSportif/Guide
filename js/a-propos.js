@@ -114,7 +114,7 @@
     var liens = ORDRE.map(function (s) {
       var tr = TRAD.indexOf(s) >= 0;
       return '<a href="https://' + s + '.montirsportif.com/' + (tr ? p : '') + '" target="_blank" rel="noopener"><b>' + SITE[li].replace('{}', NOM[s][li]) + '</b><small>' + s + '.montirsportif.com' + (tr || !li ? '' : ENFR[li]) + ' ↗</small></a>';
-    }).concat(HIST.map(function (h) { return '<a href="' + h[0].replace('{p}', p) + '" target="_blank" rel="noopener"><b>' + h[1] + '</b><small>' + h[2][li] + ' ↗</small></a>'; })).join('');
+    }).concat(HIST.filter(function (h) { return lang === 'fr' || h[0].indexOf('bensport') < 0; }).map(function (h) { return '<a href="' + h[0].replace('{p}', p) + '" target="_blank" rel="noopener"><b>' + h[1] + '</b><small>' + h[2][li] + ' ↗</small></a>'; })).join('');
     var h = somm +
       sec(t, 0, '<p>' + t.site + '</p>' ) +
       sec(t, 1, '<p>' + DON[lang] + '</p>') +
