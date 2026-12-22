@@ -57,7 +57,7 @@ def epreuves_du_site(site, langue):
         rel = os.path.relpath(f, dossier).replace(os.sep, "/")
         if re.match(r"(en|de|es|it|pt)/", rel):
             continue
-        h = lire(f)
+        h = re.sub(r'<a class="ep-guide".*?</a>', "", lire(f))  # lien de la page vers cette liste du guide
         m = NUM.search(h)
         num = propre(m.group(2)) if m else ""
         if not re.search(r"\d", num):
