@@ -38,6 +38,7 @@
     retiree: ['Retirée de vos favoris', 'Removed from your favourites', 'Aus Ihren Favoriten entfernt', 'Quitada de sus favoritos', 'Rimossa dai tuoi preferiti', 'Retirada dos seus favoritos'],
     voir: ['Voir', 'See', 'Ansehen', 'Ver', 'Vedi', 'Ver'],
     toutVoir: ['Tout voir et ranger →', 'See all and organise →', 'Alle ansehen und ordnen →', 'Ver todo y ordenar →', 'Vedi tutto e ordina →', 'Ver tudo e organizar →'],
+    accueil: ['Accueil du site', 'Home', 'Startseite', 'Inicio', 'Home', 'Início'],
     cettePage: ['Cette page', 'This page', 'Diese Seite', 'Esta página', 'Questa pagina', 'Esta página'],
     enregistrer: ['☆ Enregistrer cette page dans mes favoris', '☆ Save this page to my favourites', '☆ Diese Seite in meinen Favoriten speichern', '☆ Guardar esta página en mis favoritos', '☆ Salva questa pagina nei miei preferiti', '☆ Guardar esta página nos meus favoritos'],
     deja: ['★ Enregistrée dans vos favoris', '★ Saved in your favourites', '★ In Ihren Favoriten gespeichert', '★ Guardada en sus favoritos', '★ Salvata nei tuoi preferiti', '★ Guardada nos seus favoritos'],
@@ -59,6 +60,11 @@
   var can = document.querySelector('link[rel="canonical"]');
   var ICI = norm(can && can.href && new URL(can.href).hostname === location.hostname ? can.href : location.href);
   function titrePage() {
+    /* page d'accueil d'un site (ou de sa version dans une langue) : le titre du haut de page est souvent une accroche */
+    try {
+      var p = new URL(ICI).pathname;
+      if (/^\/((en|de|es|it|pt)\/)?$/.test(p)) { var s = siteDe(ICI); var nm = N[s] || s; return li ? 'MonTirSportif ' + nm + ' – ' + T.accueil[li] : T.accueil[li] + ' ' + nm; }
+    } catch (e) {}
     var h = document.querySelector('.theme-head h1') || document.querySelector('main h1') || document.querySelector('h1');
     var t = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
     return t || document.title.split(/ [–|-] /)[0].trim() || ICI;
