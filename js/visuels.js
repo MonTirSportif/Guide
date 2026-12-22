@@ -19,6 +19,10 @@
     rifle: '<path d="M2.5 13.5h11l2.5-2h5.5v3h-4l-2 2.5h-3.5l-1-1.5H2.5z"/><path d="M8 13.5V11h4v2.5M21.5 11.5v-2"/>',
     prep: '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M5 12.5h3.2l1.5-2.5 2.3 5 1.6-2.5H19"/>',
     thot: '<path d="M4 5.5c3-1 5.5-.8 8 1 2.5-1.8 5-2 8-1V19c-3-1-5.5-.8-8 1-2.5-1.8-5-2-8-1z"/><path d="M12 6.5V20"/>',
+    iau: '<path d="M3 12h15"/><path d="M7 4.5c3 2.5 3 12.5 0 15"/><path d="M7 4.5 16 12 7 19.5"/><path d="m18 12 3-1.6v3.2z"/>',
+    handi: '<circle cx="11" cy="4.5" r="1.8"/><path d="M11 7.5V13h5l2 5.5"/><path d="M11 10h4"/><path d="M8.2 10.8a5.5 5.5 0 1 0 7.6 6.6"/>',
+    tar: '<circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="10" r="3"/><circle cx="12" cy="10" r=".8" fill="currentColor"/><path d="m8 21 2-4.8M16 21l-2-4.8"/>',
+    mlaic: '<path d="M3 9.5h12.5l3-2v4.2l-3 1.3H10l-1 1.5H7l-1.5 5.5h-3L4.5 13H3z"/><path d="M15.5 9.5V7l2-1.2"/>',
     /* thèmes */
     decouvrir: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
     technique: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',

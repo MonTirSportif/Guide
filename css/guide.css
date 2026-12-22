@@ -283,3 +283,14 @@ body.cherche .accueil{display:none}
 .gt-haut{margin:1rem 0 0}
 /* fil d’Ariane : sur les plus petits écrans, l’avant-dernier niveau (« Themenmappen ») se raccourcit aussi */
 @media(max-width:360px){.fil li:nth-last-child(2):not(.fil-site){flex:0 1 auto;min-width:0;overflow:hidden}.fil li:nth-last-child(2):not(.fil-site)>a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}
+/* Toutes les épreuves (epreuves.html) */
+.ep .pg-l{display:flex;gap:.8rem;align-items:flex-start}
+.ep-n{flex:none;min-width:3.6rem;text-align:center;font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.35rem .4rem;line-height:1.15;color:var(--txt)}
+.ep-n i{display:block;font-style:normal;font-size:.62rem;font-weight:600;color:var(--mut)}
+.ep-code{border-style:dashed}
+.ep-t{flex:1;min-width:0}
+.ep-c{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 .3rem;margin-right:.4rem;vertical-align:2px}
+.ep-vues{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 0}
+.ep-v{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:99px;padding:.3rem .9rem;cursor:pointer}
+.ep-v[aria-pressed="true"]{background:var(--txt);color:var(--card);border-color:var(--txt)}
+.ep-note{font-size:.85rem;color:var(--mut);margin:.6rem 0 0;max-width:46rem}

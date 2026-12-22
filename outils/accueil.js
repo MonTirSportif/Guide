@@ -4,7 +4,8 @@
    - l'accueil : textes de la langue, chiffres, date de mise à jour, dossiers, bloc « Rejoindre MonTirSportif »,
      parcours, sites, nouveautés et sommaire ;
    - chaque dossier (annonce.html, lacher.html…) : titre, présentation, schéma et listes de liens ;
-   - « Toutes les pages, par thème » : sommaire et pages rangées par thème.
+   - « Toutes les pages, par thème » : sommaire et pages rangées par thème ;
+   - « Toutes les épreuves » : sommaire et épreuves rangées par discipline, avec leur numéro.
    La page s'affiche ainsi complète et ne bouge plus à l'ouverture ; les scripts ne réécrivent un bloc que si son contenu a changé.
 
    Fait tourner les vrais scripts de la page (js/visuels.js, js/guide.js ou js/dossier.js ou js/themes.js, js/favoris.js…) dans jsdom,
@@ -26,7 +27,7 @@ const SORTES = {
     scripts: ['js/visuels.js', 'js/guide.js', 'js/favoris.js', 'js/sommaire.js'],
     blocs: ['chiffres', 'dossiers-liste', 'compte-bloc', 'parcours-liste', 'sites-liste', 'nouv-liste', 'somm-auto'],
     balises: ['nouveautes'],
-    textes: ['h-titre', 'h-accroche', 'etat', 'lien-themes', 'h-fav-t', 'h-fav-l', 't-dossiers', 't-dossiers-sous', 't-parcours', 't-parcours-sous',
+    textes: ['h-titre', 'h-accroche', 'etat', 'lien-themes', 'lien-epreuves', 'h-fav-t', 'h-fav-l', 't-dossiers', 't-dossiers-sous', 't-parcours', 't-parcours-sous',
       't-sites', 't-sites-sous', 't-nouv', 't-nouv-sous', 'effacer'],
     vides: ['q', 'logo'], avant: {}, verif: '#sites-liste'
   },
@@ -34,6 +35,11 @@ const SORTES = {
     scripts: ['js/visuels.js', 'js/dossier.js', 'js/favoris.js'],
     blocs: ['d-titre', 'd-schema', 'd-groupes'], balises: [],
     textes: ['retour', 'd-intro', 'etat'], vides: ['logo'], avant: { 'd-schema': 'd-groupes' }, verif: '#d-groupes'
+  },
+  epreuves: {
+    scripts: ['js/visuels.js', 'js/epreuves.js', 'js/favoris.js'],
+    blocs: ['p-somm', 'p-liste'], balises: [],
+    textes: ['retour', 'p-titre', 'p-intro', 'p-note', 'etat', 'v-disc', 'v-num'], vides: ['logo', 'filtre'], avant: {}, verif: '#p-liste'
   },
   themes: {
     scripts: ['js/visuels.js', 'js/themes.js', 'js/favoris.js'],
@@ -45,6 +51,7 @@ function sorte(page, src) {
   if (page === 'index') return 'accueil';
   if (page === 'toutes-les-pages') return 'themes';
   if (page === 'reperes-ecran') return null;  /* page rédigée, en français seulement */
+  if (page === 'epreuves') return 'epreuves';
   if (/<body[^>]*\sdata-dossier="/.test(src)) return 'dossier';
   return null;
 }
@@ -131,11 +138,15 @@ async function rendre(page, lang) {
 (async () => {
   const pages = fs.readdirSync(RACINE).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5))
     .filter((p) => sorte(p, fs.readFileSync(path.join(RACINE, p + '.html'), 'utf8')));
+  let ratees = 0;
   for (const p of pages) {
-    for (const l of LANGS) {
-      if (l !== 'fr' && !fs.existsSync(path.join(RACINE, l, p + '.html'))) continue;
-      await rendre(p, l);
-    }
-    console.log(p, ': écrit d’avance dans les 6 langues');
+    try {  /* une page en défaut n'empêche pas d'écrire les autres */
+      for (const l of LANGS) {
+        if (l !== 'fr' && !fs.existsSync(path.join(RACINE, l, p + '.html'))) continue;
+        await rendre(p, l);
+      }
+      console.log(p, ': écrit d’avance dans les 6 langues');
+    } catch (e) { ratees++; console.error(p, ': non écrite d’avance :', e.message || e); }
   }
+  if (ratees) process.exitCode = 1;
 })().catch((e) => { console.error(e.message || e); process.exit(1); });
