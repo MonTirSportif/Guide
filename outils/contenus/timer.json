@@ -12,7 +12,8 @@
      "<b>Les vraies durées</b> : celles du règlement de votre épreuve, déjà réglées, avec l’année du règlement indiquée.",
      "<b>Toutes les phases</b> : préparation, essais, chargement, tir, arrêt ; pas seulement le temps de tir.",
      "<b>Les imprévus</b> : pause, reprise au temps restant, étape suivante, retour en arrière, remise à zéro.",
-     "<b>Un mode d’essai</b> : une version rapide pour découvrir le déroulement avant de s’en servir."
+     "<b>Un mode d’essai</b> : une version rapide pour découvrir le déroulement avant de s’en servir.",
+     "<b>Des feux clairs</b> : bleu pour se préparer, rouge pour ne pas tirer, vert pour tirer, jaune pour la fin proche."
     ]
    ],
    [
@@ -23,7 +24,8 @@
      "<b>Peu de choses à l’écran</b> : la phase en cours, le temps restant, ce qui vient ensuite. Les réglages se cachent pendant le tir.",
      "<b>Prêt en deux gestes</b> : choisir l’épreuve, démarrer. Vos derniers réglages sont retrouvés.",
      "<b>De gros boutons</b> : faciles à toucher, éloignés les uns des autres ; « Remettre à zéro » n’est pas collé à « Pause ».",
-     "<b>Jamais la couleur seule</b> : rouge ou vert, le mot est écrit aussi, pour les personnes qui distinguent mal les couleurs."
+     "<b>Jamais la couleur seule</b> : rouge ou vert, le mot est écrit aussi, pour les personnes qui distinguent mal les couleurs.",
+     "<b>Un plein écran</b> : de très gros chiffres, un fond noir au choix, et les commandes toujours sous la main."
     ]
    ],
    [
@@ -34,7 +36,8 @@
      "<b>Des signaux différents</b> : on reconnaît à l’oreille le début, l’alerte et la fin.",
      "<b>Des mots exacts</b> : ceux de l’arbitre de votre discipline, toujours dans le même ordre.",
      "<b>Tout est écrit</b> : chaque annonce s’affiche aussi, pour qui porte un casque antibruit ou entend mal.",
-     "<b>Un bouton d’essai</b> : pour régler le volume avant de tirer, avec une enceinte si besoin."
+     "<b>Un bouton d’essai</b> : pour régler le volume avant de tirer, avec une enceinte si besoin.",
+     "<b>Discret sur demande</b> : un seul geste coupe tout le son, sans arrêter le temps."
     ]
    ],
    [
@@ -45,7 +48,8 @@
      "<b>Un écran qui reste allumé</b> : écran verrouillé ou autre application ouverte, un timer peut ralentir ou se taire. Il doit empêcher la mise en veille et se recaler au retour.",
      "<b>Sans réseau</b> : beaucoup de stands n’ont pas de connexion ; une fois ouvert, il doit marcher sans.",
      "<b>Sur tous les appareils</b> : iPhone, Android, tablette et ordinateur, en hauteur comme en largeur.",
-     "<b>Discret</b> : sans compte obligatoire, sans publicité ; le micro ne sert que si vous l’activez."
+     "<b>Discret</b> : sans compte obligatoire, sans publicité ; le micro ne sert que si vous l’activez.",
+     "<b>Économe</b> : l’écran ne reste allumé que pendant la marche, le fond noir ménage la batterie."
     ]
    ],
    [
@@ -83,7 +87,8 @@
      "<b>The real times</b>: those of the rules for your event, already set, with the year of the rules shown.",
      "<b>Every phase</b>: preparation, sighting, loading, shooting, stop; not just the shooting time.",
      "<b>The unexpected</b>: pause, resume with the time left, next step, step back, reset.",
-     "<b>A trial mode</b>: a fast version to discover the sequence before using it."
+     "<b>A trial mode</b>: a fast version to discover the sequence before using it.",
+     "<b>Clear lights</b>: blue to prepare, red for no shooting, green to shoot, yellow when the end is near."
     ]
    ],
    [
@@ -94,7 +99,8 @@
      "<b>Little on the screen</b>: the current phase, the time left, what comes next. Settings are hidden while shooting.",
      "<b>Ready in two taps</b>: choose the event, start. Your last settings are remembered.",
      "<b>Large buttons</b>: easy to tap and well apart; “Reset” is not right next to “Pause”.",
-     "<b>Never colour alone</b>: red or green, the word is written too, for people who have trouble telling colours apart."
+     "<b>Never colour alone</b>: red or green, the word is written too, for people who have trouble telling colours apart.",
+     "<b>A full-screen mode</b>: very large figures, an optional black background, and the controls always at hand."
     ]
    ],
    [
@@ -105,7 +111,8 @@
      "<b>Distinct signals</b>: you recognise the start, the warning and the end by ear.",
      "<b>The exact words</b>: those of the range officer in your discipline, always in the same order.",
      "<b>Everything is written</b>: each announcement is also shown, for anyone wearing ear defenders or hard of hearing.",
-     "<b>A test button</b>: to set the volume before shooting, with a speaker if needed."
+     "<b>A test button</b>: to set the volume before shooting, with a speaker if needed.",
+     "<b>Quiet on demand</b>: one tap turns off all sound without stopping the time."
     ]
    ],
    [
@@ -116,7 +123,8 @@
      "<b>A screen that stays on</b>: with the screen locked or another app open, a timer can slow down or go silent. It must prevent sleep and catch up when you return.",
      "<b>No network needed</b>: many ranges have no connection; once opened, it must work without one.",
      "<b>On every device</b>: iPhone, Android, tablet and computer, upright or sideways.",
-     "<b>Discreet</b>: no compulsory account, no advertising; the microphone is used only if you turn it on."
+     "<b>Discreet</b>: no compulsory account, no advertising; the microphone is used only if you turn it on.",
+     "<b>Easy on the battery</b>: the screen stays on only while running, and the black background saves power."
     ]
    ],
    [
@@ -154,7 +162,8 @@
      "<b>Die echten Zeiten</b>: die der Regeln Ihrer Disziplin, schon eingestellt, mit Angabe des Regeljahres.",
      "<b>Alle Phasen</b>: Vorbereitung, Probeschießen, Laden, Schießen, Stopp; nicht nur die Schießzeit.",
      "<b>Das Unerwartete</b>: Pause, Fortsetzen mit der Restzeit, nächster Schritt, Schritt zurück, Zurücksetzen.",
-     "<b>Ein Probemodus</b>: eine schnelle Fassung, um den Ablauf vorher kennenzulernen."
+     "<b>Ein Probemodus</b>: eine schnelle Fassung, um den Ablauf vorher kennenzulernen.",
+     "<b>Klare Lichter</b>: Blau zum Vorbereiten, Rot für „nicht schießen“, Grün zum Schießen, Gelb kurz vor dem Ende."
     ]
    ],
    [
@@ -165,7 +174,8 @@
      "<b>Wenig auf dem Bildschirm</b>: die laufende Phase, die Restzeit, der nächste Schritt. Die Einstellungen sind beim Schießen ausgeblendet.",
      "<b>Mit zweimal Tippen bereit</b>: Disziplin wählen, starten. Ihre letzten Einstellungen bleiben erhalten.",
      "<b>Große Tasten</b>: leicht zu treffen und mit Abstand; „Zurücksetzen“ liegt nicht direkt neben „Pause“.",
-     "<b>Nie nur Farbe</b>: Ob Rot oder Grün, das Wort steht immer dabei, für Menschen, die Farben schlecht unterscheiden."
+     "<b>Nie nur Farbe</b>: Ob Rot oder Grün, das Wort steht immer dabei, für Menschen, die Farben schlecht unterscheiden.",
+     "<b>Ein Vollbildmodus</b>: sehr große Ziffern, auf Wunsch schwarzer Hintergrund, die Tasten immer griffbereit."
     ]
    ],
    [
@@ -176,7 +186,8 @@
      "<b>Unterschiedliche Signale</b>: Beginn, Warnung und Ende erkennt man am Klang.",
      "<b>Der genaue Wortlaut</b>: die Kommandos Ihrer Disziplin, immer in derselben Reihenfolge.",
      "<b>Alles steht auch da</b>: Jede Ansage wird angezeigt, für alle, die Gehörschutz tragen oder schlecht hören.",
-     "<b>Eine Testtaste</b>: um die Lautstärke vor dem Schießen einzustellen, bei Bedarf mit Lautsprecher."
+     "<b>Eine Testtaste</b>: um die Lautstärke vor dem Schießen einzustellen, bei Bedarf mit Lautsprecher.",
+     "<b>Auf Wunsch leise</b>: Ein Tippen schaltet den ganzen Ton aus, ohne die Zeit anzuhalten."
     ]
    ],
    [
@@ -187,7 +198,8 @@
      "<b>Ein Bildschirm, der an bleibt</b>: Bei gesperrtem Bildschirm oder einer anderen App kann ein Timer langsamer werden oder verstummen. Er muss den Ruhezustand verhindern und danach wieder die richtige Zeit zeigen.",
      "<b>Ohne Netz</b>: Viele Schießstände haben keine Verbindung; einmal geöffnet, muss er auch so laufen.",
      "<b>Auf allen Geräten</b>: iPhone, Android, Tablet und Computer, im Hoch- und im Querformat.",
-     "<b>Zurückhaltend</b>: kein Pflichtkonto, keine Werbung; das Mikrofon wird nur benutzt, wenn Sie es einschalten."
+     "<b>Zurückhaltend</b>: kein Pflichtkonto, keine Werbung; das Mikrofon wird nur benutzt, wenn Sie es einschalten.",
+     "<b>Sparsam</b>: Der Bildschirm bleibt nur an, solange der Timer läuft; der schwarze Hintergrund schont den Akku."
     ]
    ],
    [
@@ -225,7 +237,8 @@
      "<b>Los tiempos reales</b>: los del reglamento de su prueba, ya ajustados, con el año del reglamento indicado.",
      "<b>Todas las fases</b>: preparación, ensayos, carga, tiro, parada; no solo el tiempo de tiro.",
      "<b>Los imprevistos</b>: pausa, reanudación con el tiempo restante, paso siguiente, paso anterior, puesta a cero.",
-     "<b>Un modo de prueba</b>: una versión rápida para descubrir el desarrollo antes de usarlo."
+     "<b>Un modo de prueba</b>: una versión rápida para descubrir el desarrollo antes de usarlo.",
+     "<b>Luces claras</b>: azul para prepararse, rojo para no tirar, verde para tirar, amarillo cuando se acerca el final."
     ]
    ],
    [
@@ -236,7 +249,8 @@
      "<b>Pocas cosas en pantalla</b>: la fase actual, el tiempo restante y lo que viene después. Los ajustes se ocultan durante el tiro.",
      "<b>Listo en dos toques</b>: elegir la prueba y empezar. Se recuperan sus últimos ajustes.",
      "<b>Botones grandes</b>: fáciles de tocar y separados; «Poner a cero» no está pegado a «Pausa».",
-     "<b>Nunca solo el color</b>: rojo o verde, la palabra también está escrita, para quienes distinguen mal los colores."
+     "<b>Nunca solo el color</b>: rojo o verde, la palabra también está escrita, para quienes distinguen mal los colores.",
+     "<b>Pantalla completa</b>: cifras muy grandes, fondo negro opcional y los mandos siempre a mano."
     ]
    ],
    [
@@ -247,7 +261,8 @@
      "<b>Señales distintas</b>: el inicio, el aviso y el final se reconocen de oído.",
      "<b>Las palabras exactas</b>: las del árbitro de su disciplina, siempre en el mismo orden.",
      "<b>Todo está escrito</b>: cada anuncio se muestra también, para quien lleva protección auditiva u oye mal.",
-     "<b>Un botón de prueba</b>: para ajustar el volumen antes de tirar, con un altavoz si hace falta."
+     "<b>Un botón de prueba</b>: para ajustar el volumen antes de tirar, con un altavoz si hace falta.",
+     "<b>Discreto si se quiere</b>: un solo toque apaga todo el sonido sin detener el tiempo."
     ]
    ],
    [
@@ -258,7 +273,8 @@
      "<b>Una pantalla que no se apaga</b>: con la pantalla bloqueada u otra aplicación abierta, un temporizador puede ralentizarse o callarse. Debe evitar el reposo y volver a la hora correcta al regresar.",
      "<b>Sin red</b>: muchos campos de tiro no tienen conexión; una vez abierto, debe funcionar sin ella.",
      "<b>En todos los dispositivos</b>: iPhone, Android, tableta y ordenador, en vertical y en horizontal.",
-     "<b>Discreto</b>: sin cuenta obligatoria ni publicidad; el micrófono solo se usa si usted lo activa."
+     "<b>Discreto</b>: sin cuenta obligatoria ni publicidad; el micrófono solo se usa si usted lo activa.",
+     "<b>Ahorra batería</b>: la pantalla solo sigue encendida mientras funciona y el fondo negro reduce el consumo."
     ]
    ],
    [
@@ -296,7 +312,8 @@
      "<b>I tempi veri</b>: quelli del regolamento della tua specialità, già impostati, con l’anno del regolamento indicato.",
      "<b>Tutte le fasi</b>: preparazione, prove, caricamento, tiro, stop; non solo il tempo di tiro.",
      "<b>Gli imprevisti</b>: pausa, ripresa con il tempo rimasto, passo successivo, passo precedente, azzeramento.",
-     "<b>Una modalità di prova</b>: una versione veloce per scoprire lo svolgimento prima di usarlo."
+     "<b>Una modalità di prova</b>: una versione veloce per scoprire lo svolgimento prima di usarlo.",
+     "<b>Luci chiare</b>: blu per prepararsi, rosso per non tirare, verde per tirare, giallo quando la fine è vicina."
     ]
    ],
    [
@@ -307,7 +324,8 @@
      "<b>Poche cose sullo schermo</b>: la fase in corso, il tempo rimasto, che cosa viene dopo. Le impostazioni sono nascoste durante il tiro.",
      "<b>Pronto in due tocchi</b>: scegli la specialità e avvia. Le ultime impostazioni vengono ritrovate.",
      "<b>Pulsanti grandi</b>: facili da toccare e distanziati; «Azzera» non è attaccato a «Pausa».",
-     "<b>Mai solo il colore</b>: rosso o verde, anche la parola è scritta, per chi distingue male i colori."
+     "<b>Mai solo il colore</b>: rosso o verde, anche la parola è scritta, per chi distingue male i colori.",
+     "<b>Schermo intero</b>: cifre molto grandi, sfondo nero a scelta e i comandi sempre a portata di mano."
     ]
    ],
    [
@@ -318,7 +336,8 @@
      "<b>Segnali diversi</b>: inizio, avviso e fine si riconoscono a orecchio.",
      "<b>Le parole esatte</b>: quelle dell’arbitro della tua disciplina, sempre nello stesso ordine.",
      "<b>Tutto è scritto</b>: ogni annuncio compare anche sullo schermo, per chi porta le cuffie antirumore o sente male.",
-     "<b>Un pulsante di prova</b>: per regolare il volume prima di tirare, con un altoparlante se serve."
+     "<b>Un pulsante di prova</b>: per regolare il volume prima di tirare, con un altoparlante se serve.",
+     "<b>Silenzioso a richiesta</b>: un solo tocco spegne tutto l’audio senza fermare il tempo."
     ]
    ],
    [
@@ -329,7 +348,8 @@
      "<b>Uno schermo che resta acceso</b>: con lo schermo bloccato o un’altra app aperta, un timer può rallentare o tacere. Deve impedire lo standby e riallinearsi al ritorno.",
      "<b>Senza rete</b>: molti poligoni non hanno connessione; una volta aperto, deve funzionare anche così.",
      "<b>Su tutti i dispositivi</b>: iPhone, Android, tablet e computer, in verticale e in orizzontale.",
-     "<b>Discreto</b>: nessun account obbligatorio, nessuna pubblicità; il microfono serve solo se lo attivi."
+     "<b>Discreto</b>: nessun account obbligatorio, nessuna pubblicità; il microfono serve solo se lo attivi.",
+     "<b>Risparmia batteria</b>: lo schermo resta acceso solo mentre il timer è in funzione e lo sfondo nero consuma meno."
     ]
    ],
    [
@@ -367,7 +387,8 @@
      "<b>Os tempos reais</b>: os do regulamento da sua prova, já definidos, com o ano do regulamento indicado.",
      "<b>Todas as fases</b>: preparação, ensaios, carregamento, tiro, paragem; não apenas o tempo de tiro.",
      "<b>Os imprevistos</b>: pausa, retoma com o tempo restante, passo seguinte, passo anterior, reposição a zero.",
-     "<b>Um modo de experiência</b>: uma versão rápida para descobrir a sequência antes de o usar."
+     "<b>Um modo de experiência</b>: uma versão rápida para descobrir a sequência antes de o usar.",
+     "<b>Luzes claras</b>: azul para se preparar, vermelho para não atirar, verde para atirar, amarelo quando o fim está próximo."
     ]
    ],
    [
@@ -378,7 +399,8 @@
      "<b>Pouca coisa no ecrã</b>: a fase atual, o tempo restante e o que vem a seguir. As definições ficam ocultas durante o tiro.",
      "<b>Pronto em dois toques</b>: escolher a prova e iniciar. As suas últimas definições são recuperadas.",
      "<b>Botões grandes</b>: fáceis de tocar e afastados; «Repor a zero» não está colado a «Pausa».",
-     "<b>Nunca só a cor</b>: vermelho ou verde, a palavra também está escrita, para quem distingue mal as cores."
+     "<b>Nunca só a cor</b>: vermelho ou verde, a palavra também está escrita, para quem distingue mal as cores.",
+     "<b>Ecrã inteiro</b>: algarismos muito grandes, fundo preto opcional e os comandos sempre à mão."
     ]
    ],
    [
@@ -389,7 +411,8 @@
      "<b>Sinais diferentes</b>: o início, o aviso e o fim reconhecem-se pelo ouvido.",
      "<b>As palavras exatas</b>: as do árbitro da sua disciplina, sempre pela mesma ordem.",
      "<b>Tudo está escrito</b>: cada anúncio também aparece no ecrã, para quem usa proteção auditiva ou ouve mal.",
-     "<b>Um botão de teste</b>: para regular o volume antes de atirar, com uma coluna se for preciso."
+     "<b>Um botão de teste</b>: para regular o volume antes de atirar, com uma coluna se for preciso.",
+     "<b>Discreto quando é preciso</b>: um só toque desliga todo o som sem parar o tempo."
     ]
    ],
    [
@@ -400,7 +423,8 @@
      "<b>Um ecrã que fica ligado</b>: com o ecrã bloqueado ou outra aplicação aberta, um temporizador pode abrandar ou calar-se. Deve impedir a suspensão e voltar ao tempo certo no regresso.",
      "<b>Sem rede</b>: muitas carreiras de tiro não têm ligação; depois de aberto, deve funcionar sem ela.",
      "<b>Em todos os dispositivos</b>: iPhone, Android, tablet e computador, na vertical e na horizontal.",
-     "<b>Discreto</b>: sem conta obrigatória nem publicidade; o microfone só é usado se o ativar."
+     "<b>Discreto</b>: sem conta obrigatória nem publicidade; o microfone só é usado se o ativar.",
+     "<b>Poupa bateria</b>: o ecrã só fica ligado enquanto o temporizador funciona e o fundo preto gasta menos."
     ]
    ],
    [
