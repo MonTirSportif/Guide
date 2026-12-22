@@ -62,7 +62,7 @@
     handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'], juge: ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem'], qcm: ['QCM', 'MCQ', 'Quiz', 'Test', 'Quiz', 'Quiz'], secu: ['Sécurité', 'Safety', 'Sicherheit', 'Seguridad', 'Sicurezza', 'Segurança'], club: ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'], prov: ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov'],
     actu: ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias'], thot: ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot']
   };
-  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#a61e4d', qcm: '#0369a1', secu: '#7e6200', club: '#c4302b', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a' };
+  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#c00d1e', qcm: '#0369a1', secu: '#7e6200', club: '#c4302b', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a' };
   function $(s) { return document.querySelector(s); }
   function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }

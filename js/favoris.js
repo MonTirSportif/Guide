@@ -17,7 +17,7 @@
     www: ['MonTirSportif', 'MonTirSportif', 'MonTirSportif', 'MonTirSportif', 'MonTirSportif', 'MonTirSportif'],
     guide: ['Le guide', 'The guide', 'Wegweiser', 'La guía', 'La guida', 'O guia']
   };
-  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#a61e4d', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a', www: '#c4302b', guide: '#e0601f' };
+  var C = { pistol: '#e0601f', prep: '#7656d6', rifle: '#12938a', edt: '#e5473d', sq: '#0e7c86', tar: '#1d3f8f', handi: '#3d8f2a', juge: '#c00d1e', club: '#c4302b', iau: '#8a4b16', prov: '#7a4fa8', actu: '#8a5f00', thot: '#44546a', www: '#c4302b', guide: '#e0601f' };
   var T = {
     fr: { add: 'Ajouter aux favoris', rem: 'Retirer des favoris', mine: 'Mes favoris', espace: 'Mon espace', co: 'Connecté : ',
       j_k: 'Mon compte MonTirSportif', j_t: 'Un compte pour tous les sites', j_p: 'Gardez vos pages favorites de tous les sites et retrouvez-les sur tous vos appareils. Connexion par un lien reçu par mail, sans mot de passe.',
