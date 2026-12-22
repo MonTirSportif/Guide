@@ -1,5 +1,5 @@
 """Guide MonTirSportif : construit data/epreuves-XX.json (une par langue), la liste de toutes les épreuves
-de tous les sites avec leur numéro, lue dans les pages d'épreuve elles-mêmes.
+de tous les sites avec leur code FFTir, lue dans les pages d'épreuve elles-mêmes.
 Usage : python outils/epreuves.py DOSSIER_DES_DEPOTS (chaque site cloné dans DOSSIER/<site>).
 Lancé chaque nuit par .github/workflows/guide.yml, après outils/construire.py.
 

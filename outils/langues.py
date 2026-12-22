@@ -32,11 +32,11 @@ FIXES = {
         'pt': ('Todas as páginas, por tema – O guia MonTirSportif', 'Todas as páginas dos sites de tiro desportivo MonTirSportif organizadas por tema, com índice: descobrir, técnica, ferramentas, preparação.'),
     },
     'epreuves': {
-        'en': ('All events – The MonTirSportif guide', 'Every sport shooting event described on the MonTirSportif sites, with its number: pistol, rifle, crossbow, shooting school, para shooting, TAR, muzzle-loading.'),
-        'de': ('Alle Disziplinen – Der MonTirSportif-Wegweiser', 'Alle auf den MonTirSportif-Websites beschriebenen Disziplinen mit ihrer Nummer: Pistole, Gewehr, Armbrust, Schießschule, Para-Schießen, TAR, Vorderlader.'),
-        'es': ('Todas las pruebas – La guía MonTirSportif', 'Todas las pruebas de tiro descritas en los sitios MonTirSportif, con su número: pistola, carabina, ballesta, escuela de tiro, para-tiro, TAR, avancarga.'),
-        'it': ('Tutte le gare – La guida MonTirSportif', 'Tutte le gare di tiro descritte sui siti MonTirSportif, con il loro numero: pistola, carabina, balestra, scuola di tiro, para-tiro, TAR, avancarica.'),
-        'pt': ('Todas as provas – O guia MonTirSportif', 'Todas as provas de tiro descritas nos sites MonTirSportif, com o seu número: pistola, carabina, besta, escola de tiro, para-tiro, TAR, antecarga.'),
+        'en': ('All events – The MonTirSportif guide', 'Every sport shooting event described on the MonTirSportif sites, with its code: pistol, rifle, crossbow, shooting school, para shooting, TAR, muzzle-loading.'),
+        'de': ('Alle Disziplinen – Der MonTirSportif-Wegweiser', 'Alle auf den MonTirSportif-Websites beschriebenen Disziplinen mit ihrem Code: Pistole, Gewehr, Armbrust, Schießschule, Para-Schießen, TAR, Vorderlader.'),
+        'es': ('Todas las pruebas – La guía MonTirSportif', 'Todas las pruebas de tiro descritas en los sitios MonTirSportif, con su código: pistola, carabina, ballesta, escuela de tiro, para-tiro, TAR, avancarga.'),
+        'it': ('Tutte le gare – La guida MonTirSportif', 'Tutte le gare di tiro descritte sui siti MonTirSportif, con il loro codice: pistola, carabina, balestra, scuola di tiro, para-tiro, TAR, avancarica.'),
+        'pt': ('Todas as provas – O guia MonTirSportif', 'Todas as provas de tiro descritas nos sites MonTirSportif, com o seu código: pistola, carabina, besta, escola de tiro, para-tiro, TAR, antecarga.'),
     },
     'a-propos': {
         'en': ('About the guide – MonTirSportif', 'About the MonTirSportif guide: what it does, the MonTirSportif family of sites, contact, disclaimer, cookies and site activity. In 6 languages.'),
