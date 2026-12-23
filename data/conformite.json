@@ -1,6 +1,6 @@
 {
-"date": "2026-12-22",
-"genere": "2026-12-22T11:26:33Z",
+"date": "2026-12-23",
+"genere": "2026-12-23T11:24:23Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -202,9 +202,9 @@
 "score": 12
 },
 "liens": {
-"conformes": 24,
+"conformes": 25,
 "concernees": 25,
-"score": 96
+"score": 100
 },
 "contraste": {
 "conformes": 25,
@@ -685,11 +685,6 @@
 },
 {
 "page": "toutes-les-pages.html",
-"regle": "liens",
-"detail": "https://prov.montirsportif.com/classements.html"
-},
-{
-"page": "toutes-les-pages.html",
 "regle": "cibles",
 "detail": "12 éléments trop petits : Découvrir le tir et ses épreuv, La technique de tir, S’entraîner : outils et applic, Mental, physique, tactique et "
 },
@@ -724,7 +719,7 @@
 "detail": ""
 }
 ],
-"score": 84
+"score": 85
 },
 {
 "id": "pistol",
@@ -3031,16 +3026,16 @@
 "id": "iau",
 "nom": "Arbalète",
 "couleur": "#8a4b16",
-"pages": 31,
+"pages": 41,
 "regles": {
 "h1": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "titres": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "sommaire": {
@@ -3059,69 +3054,69 @@
 "score": 100
 },
 "fil": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "pied": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "evitement": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "liens": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "contraste": {
-"conformes": 31,
-"concernees": 31,
-"score": 100
+"conformes": 36,
+"concernees": 41,
+"score": 88
 },
 "alt": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "noms": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "aria": {
-"conformes": 31,
-"concernees": 31,
-"score": 100
+"conformes": 40,
+"concernees": 41,
+"score": 98
 },
 "largeur": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "cibles": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "sources": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "vous": {
-"conformes": 31,
-"concernees": 31,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "date": {
-"conformes": 31,
-"concernees": 31,
-"score": 100
+"conformes": 32,
+"concernees": 41,
+"score": 78
 },
 "accent": {
 "conformes": 1,
@@ -3161,12 +3156,87 @@
 },
 "defauts": [
 {
+"page": "fiches/01-en-bref.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 1 élément(s), ex. #a87400 sur #fff7e3 = 3.8:1 .tip > b"
+},
+{
+"page": "fiches/01-en-bref.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "fiches/02-epreuves.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 1 élément(s), ex. #a87400 sur #fff7e3 = 3.8:1 .tip > b"
+},
+{
+"page": "fiches/02-epreuves.html",
+"regle": "aria",
+"detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. table"
+},
+{
+"page": "fiches/02-epreuves.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "fiches/03-debuter.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 1 élément(s), ex. #12938a sur #e8f6f5 = 3.4:1 .tip > b"
+},
+{
+"page": "fiches/03-debuter.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "fiches/04-technique.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "fiches/05-outils.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "fiches/06-materiel.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #a87400 sur #fff7e3 = 3.8:1 .tip > b:nth-child(1)"
+},
+{
+"page": "fiches/06-materiel.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "fiches/07-securite.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "fiches/09-questions-frequentes.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "fiches/index.html",
+"regle": "contraste",
+"detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #12938a = 3.77:1 .tile[href$=\"05-outils.html\"][data-lf=\"fr\"] > .tnum"
+},
+{
+"page": "fiches/index.html",
+"regle": "date",
+"detail": ""
+},
+{
 "page": "index.html",
 "regle": "ancres",
 "detail": "Sans ancre : ☆ Nouveau : vos favoris"
 }
 ],
-"score": 100
+"score": 98
 },
 {
 "id": "mlaic",
@@ -3493,97 +3563,97 @@
 "id": "prov",
 "nom": "Prov",
 "couleur": "#7a4fa8",
-"pages": 15,
+"pages": 17,
 "regles": {
 "h1": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "titres": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "sommaire": {
-"conformes": 2,
-"concernees": 2,
+"conformes": 4,
+"concernees": 4,
 "score": 100
 },
 "ancres": {
 "conformes": 2,
+"concernees": 4,
+"score": 50
+},
+"haut": {
+"conformes": 2,
 "concernees": 2,
 "score": 100
 },
-"haut": {
-"conformes": 0,
-"concernees": 0,
-"score": null
-},
 "fil": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "pied": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "evitement": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "liens": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "contraste": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "alt": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "noms": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "aria": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "largeur": {
-"conformes": 14,
-"concernees": 15,
-"score": 93
+"conformes": 16,
+"concernees": 17,
+"score": 94
 },
 "cibles": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "sources": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "vous": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 17,
+"concernees": 17,
 "score": 100
 },
 "date": {
 "conformes": 15,
-"concernees": 15,
-"score": 100
+"concernees": 17,
+"score": 88
 },
 "accent": {
 "conformes": 1,
@@ -3623,12 +3693,32 @@
 },
 "defauts": [
 {
-"page": "matchs-en-provence.html",
+"page": "a-propos.html",
 "regle": "largeur",
-"detail": "Dépasse de 136 px (span)"
+"detail": "Dépasse de 136 px (a.tile-page)"
+},
+{
+"page": "index.html",
+"regle": "ancres",
+"detail": "Sans ancre : ☆ Nouveau : vos favoris"
+},
+{
+"page": "plan-du-site.html",
+"regle": "ancres",
+"detail": "Sans ancre : ☆ Nouveau : vos favoris"
+},
+{
+"page": "reglement-10m-2026-2027.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "resultats.html",
+"regle": "date",
+"detail": ""
 }
 ],
-"score": 100
+"score": 97
 },
 {
 "id": "actu",
