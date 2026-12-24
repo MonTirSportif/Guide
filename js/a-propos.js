@@ -21,7 +21,7 @@
   ];
   var T = {
     fr: { titre: 'À propos du guide', lead: 'La passion du tir et du partage : toutes les pages MonTirSportif, faciles à trouver.', somm: 'Sommaire',
-      s: [['ap-site', 'Le site', 'Le guide', 'Ce qu’il fait'], ['ap-don', 'Soutenir', 'Pour soutenir le projet MonTirSportif, vous pouvez faire un don', 'Par virement'], ['ap-famille', 'Nos sites', 'La famille MonTirSportif', 'Nos sites'], ['ap-contact', 'Nous écrire', 'Contact et réseaux', 'Nous écrire'], ['avertissement', 'À lire', 'Avertissement', 'À lire'], ['cookies', 'Vie privée', 'Cookies et données personnelles', 'Vie privée'], ['activite', 'Audience', 'L’activité des sites MonTirSportif', 'Audience']],
+      s: [['ap-site', 'Le site', 'Le guide', 'Ce qu’il fait'], ['ap-don', 'Soutenir', 'Pour soutenir le projet MonTirSportif, vous pouvez faire un don', 'Par virement'], ['ap-famille', 'Nos sites', 'La famille MonTirSportif', 'Nos sites'], ['ap-contact', 'Nous écrire', 'Contact et réseaux', 'Nous écrire'], ['avertissement', 'À lire', 'Avertissement', 'À lire'], ['cookies', 'Vie privée', 'Cookies et données personnelles', 'Vie privée'], ['activite', 'Autres', 'L’activité des sites MonTirSportif', 'Autres']],
       site: 'MonTirSportif est un projet associatif porté par un collectif de tireurs bénévoles. Le guide réunit au même endroit toutes les pages de ses sites, en 6 langues : une recherche, des parcours selon votre profil et des dossiers qui rassemblent tous les liens sur un même sujet.',
       equipe: 'Pour l’équipe, les partenaires et le soutien au projet, voir <a href="{u}">la page À propos du site Pistolet ↗</a>.',
       mail: 'Par e-mail', mailTxt: 'Une question, une erreur repérée, une page introuvable ? Écrivez-nous.', reseaux: 'Sur les réseaux',
