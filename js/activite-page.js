@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var BASE = 'https://prep.montirsportif.com/data/', FR = 'fr-FR';
-  var NOM = { pistol: 'Pistolet', prep: 'Préparation', sq: 'SQ Air', rifle: 'Carabine', edt: 'École de tir', tar: 'TAR', actu: 'Actu', thot: 'Thot', club: 'Club', handi: 'Handi', juge: 'Juge', qcm: 'QCM', secu: 'Sécurité', iau: 'Arbalète', mlaic: 'Armes anciennes', prov: 'Prov', guide: 'Guide', mtsfr: 'MonTirSportif.fr', mtscom: 'MonTirSportif.com', mtsentr: 'Entrainement.MonTirSportif.fr' };
+  var NOM = { pistol: 'Pistolet', prep: 'Préparation', sq: 'SQ Air', rifle: 'Carabine', edt: 'École de tir', tar: 'TAR', actu: 'Actu', thot: 'Thot', club: 'Club', handi: 'Handi', juge: 'Juge', qcm: 'QCM', secu: 'Sécurité', iau: 'Arbalète', mlaic: 'Armes anciennes', prov: 'Prov', tsa: 'Club TSA', guide: 'Guide', mtsfr: 'MonTirSportif.fr', mtscom: 'MonTirSportif.com', mtsentr: 'Entrainement.MonTirSportif.fr' };
   var LG = ['fr', 'en', 'de', 'es', 'it', 'pt'], JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
   var SRC = { 'Organic Search': 'Moteurs de recherche', 'Direct': 'Accès direct', 'Referral': 'Liens depuis d’autres sites', 'Organic Social': 'Réseaux sociaux', 'AI Assistant': 'Assistants d’IA', 'Organic Video': 'Vidéos' };
   var APP = { mobile: 'Téléphone', desktop: 'Ordinateur', tablet: 'Tablette' };
