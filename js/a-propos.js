@@ -124,7 +124,7 @@
       sec(t, 4, '<p>' + t.avert + '</p>') +
       sec(t, 5, '<p>' + t.cookies + '</p><p>' + t.detail + ' <a href="https://pistol.montirsportif.com/' + p + 'confidentialite.html">' + t.conf + '</a> · <a href="https://pistol.montirsportif.com/' + p + 'mentions-legales.html">' + t.ml + '</a>.</p>') +
       /* français : sous-page activite.html ; les autres langues gardent le tableau ici jusqu'à sa traduction */
-      sec(t, 6, lang === 'fr' ? '<p>Visiteurs et pages vues de tous les sites, par langue et par période : les chiffres ont leur propre page, mise à jour chaque nuit.</p><p><a class="retour" href="activite.html">Autres →</a></p>' : '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div><p id="ap-nb" class="ap-nb" hidden></p>')
+      sec(t, 6, lang === 'fr' ? '<p><a class="retour" href="activite.html">Autres →</a></p>' : '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div><p id="ap-nb" class="ap-nb" hidden></p>')
     $('#ap-corps').innerHTML = h;
     if (lang === 'fr') return;
     nbUsagers();
