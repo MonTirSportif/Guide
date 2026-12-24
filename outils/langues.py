@@ -186,8 +186,6 @@ def main():
         alt += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url('fr', page)
         for l in LANGS:
             lignes.append('  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>' % (url(l, page), jour, alt))
-    for page in ('activite',):  # pages publiques encore en français seulement
-        lignes.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (url('fr', page), jour))
     lignes.append('</urlset>')
     with open(os.path.join(RACINE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lignes) + '\n')
