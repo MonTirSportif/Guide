@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css?v=37">
-<link rel="stylesheet" href="css/activite.css?v=1">
+<link rel="stylesheet" href="css/activite.css?v=2">
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body data-parent="a-propos.html" data-parent-titre="À propos du guide">
@@ -41,36 +41,43 @@
   <section class="av-sec" id="chiffres-cles">
     <h2>Les chiffres clés</h2>
     <div class="av-tuiles" id="av-tuiles"></div>
+    <aside class="av-com" id="com-cles" aria-label="Commentaire" hidden></aside>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="douze-mois">
     <h2>Les pages vues mois par mois</h2>
     <p>Les 12 derniers mois complets, et le mois en cours.</p><div class="av-carte" id="av-courbe"></div>
+    <aside class="av-com" id="com-mois" aria-label="Commentaire" hidden></aside>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="activite">
     <h2>Site par site</h2>
     <p>Pages vues par site et par langue, sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-carte av-tab av-large" id="av-table" tabindex="0" role="region" aria-label="Tableau des pages vues par site"></div><div class="av-cartes" id="av-cartes"></div><p id="ap-nb" class="ap-nb" hidden></p>
+    <aside class="av-com" id="com-sites" aria-label="Commentaire" hidden></aside>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="pages-lues" data-detail>
     <h2>Les pages les plus lues</h2>
     <p>Classées par nombre de visiteurs, sur les <span class="av-lib">30 derniers jours</span>. Les pages d’accueil ne sont pas comptées ici, et toutes les langues d’une page sont réunies.</p><div class="av-2"><div class="av-carte"><h3>Sur les sites actuels</h3><div id="av-pages"></div></div><div class="av-carte"><h3>Sur les sites historiques</h3><div id="av-anc"></div></div></div><div class="av-carte" id="av-hausse-bloc"><h3>En hausse sur les sites actuels</h3><p class="av-note">Nombre de visiteurs : les 14 jours précédents, puis les 14 derniers jours.</p><div id="av-hausse"></div></div>
+    <aside class="av-com" id="com-pages" aria-label="Commentaire" hidden></aside>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="outils-utilises" data-detail>
     <h2>Les outils les plus utilisés</h2>
     <p>Timers, carnets, réglages, QCM : le nombre de visiteurs sur la page de chaque outil, sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-carte" id="av-outils"></div>
+    <aside class="av-com" id="com-outils" aria-label="Commentaire" hidden></aside>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="visiteurs" data-detail>
     <h2>D’où viennent les visiteurs</h2>
     <p>Tous les sites réunis, sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-2"><div class="av-carte"><h3>Comment ils arrivent</h3><div id="av-src"></div></div><div class="av-carte"><h3>Depuis quel pays</h3><div id="av-pays"></div><p class="av-note">La Chine et Singapour ne sont pas comptés : ces visites viennent presque toutes de robots. C’est aussi le cas d’une partie des visites des États-Unis, qui restent comptées.</p></div><div class="av-carte"><h3>Sur quel appareil</h3><div id="av-app"></div></div></div>
+    <aside class="av-com" id="com-visiteurs" aria-label="Commentaire" hidden></aside>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="quand" data-detail>
     <h2>Quand les sites sont lus</h2>
     <p>Tous les sites réunis, sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-carte" id="av-quand"></div>
+    <aside class="av-com" id="com-quand" aria-label="Commentaire" hidden></aside>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="lire-les-chiffres">
@@ -81,6 +88,7 @@
 <dt>Pourquoi les visiteurs ne s’additionnent pas</dt><dd>Un tireur qui lit le site Pistolet et le site Préparation est compté une fois sur chacun. Le tableau n’affiche donc pas de total des visiteurs.</dd>
 <dt>Ce qui n’est pas compté</dt><dd>Les visites avec un bloqueur de mesure, les visites de Chine et de Singapour, et une grande partie des robots connus. Il reste toujours quelques robots, et les visites de l’équipe qui prépare les sites sont comptées.</dd>
 <dt>Les sites récents</dt><dd>Un site mis en ligne depuis peu n’a pas de période précédente à comparer : la date de sa première visite mesurée remplace l’évolution.</dd>
+<dt>Les commentaires</dt><dd>Les encadrés « Ce que disent ces chiffres » sont écrits automatiquement à partir des chiffres du jour, et changent avec la période choisie. Ils donnent des pistes, pas des certitudes.</dd>
 <dt>Les listes de pages et de pays</dt><dd>Une page ou un pays apparaît à partir de 5 visiteurs. Aucune donnée personnelle n’est affichée.</dd>
 </dl><p class="av-note">Mesure : Google Analytics.</p></div>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
@@ -91,7 +99,8 @@
   <p class="foot-links ap-lien"><a href="a-propos.html">À propos du guide</a> · <a class="lien-discret" href="chartes.html">Chartes</a></p>
 </footer>
 <script src="js/usagers.js?v=1" defer></script>
-<script src="js/activite-page.js?v=2" defer></script>
+<script src="js/activite-commentaires.js?v=1" defer></script>
+<script src="js/activite-page.js?v=3" defer></script>
 <script src="js/favoris.js?v=5"></script>
 <script src="js/sites-menu.js?v=6"></script>
 <script src="js/fil.js?v=3" defer></script>

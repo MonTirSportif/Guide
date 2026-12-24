@@ -130,10 +130,19 @@
     if (!D.hausse.length) { $('av-hausse-bloc').hidden = true; return; }
     $('av-hausse').innerHTML = '<ul class="av-liste">' + D.hausse.map(function (p) { return '<li><div class="av-l"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><span>' + n(p.avant) + ' → <b>' + n(p.visiteurs) + '</b></span></div><small>' + esc(NOM[p.s] || p.s) + '</small></li>'; }).join('') + '</ul>';
   }
+  function commenter() {
+    if (!window.mtsCommentaires) return;
+    var c = {}; try { c = window.mtsCommentaires(A, D, per, { n: n, esc: esc, comparable: comparable, nom: function (s) { return NOM[s.site] || s.site; } }); } catch (e) { console.warn('Commentaires', e); }
+    Array.prototype.forEach.call(document.querySelectorAll('.av-com'), function (el) {
+      var L = c[el.id.slice(4)] || []; el.hidden = !L.length;
+      el.innerHTML = '<p class="av-com-t">Ce que disent ces chiffres</p><ul>' + L.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    });
+  }
   function tout() {
     Array.prototype.forEach.call(document.querySelectorAll('.av-per button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.per === per)); });
     Array.prototype.forEach.call(document.querySelectorAll('.av-lib'), function (e) { e.textContent = lib(); });
     tuiles(); tableau(); if (D) detail();
+    commenter();
   }
   function lire(f) { return fetch(BASE + f + '?d=' + new Date().toISOString().slice(0, 10), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
   Promise.all([lire('activite.json'), lire('activite-detail.json').catch(function () { return null; })]).then(function (r) {
