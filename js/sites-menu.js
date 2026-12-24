@@ -23,7 +23,7 @@
   var NOM = ['Le guide', 'The guide', 'Wegweiser', 'La guía', 'La guida', 'O guia'];
   var CHG = ['Changer de site MonTirSportif', 'Change MonTirSportif site', 'MonTirSportif-Website wechseln', 'Cambiar de sitio MonTirSportif', 'Cambia sito MonTirSportif', 'Mudar de site MonTirSportif'];
   var DESC = ['Toutes les pages, au même endroit', 'Every page in one place', 'Alle Seiten an einem Ort', 'Todas las páginas en un solo lugar', 'Tutte le pagine in un unico posto', 'Todas as páginas num só lugar'];
-  var FR = ['', 'in French', 'auf Französisch', 'en francés', 'in francese', 'em francês'];
+  var FR = ['', 'In French only', 'Nur auf Französisch', 'Solo en francés', 'Solo in francese', 'Só em francês'];
   /* Comme sur les autres sites : une pastille « ♥ Le guide ▾ » au début du fil d'Ariane (js/fil.js la place). */
   var vieux = document.getElementById('sites-menu'); if (vieux) vieux.remove();
   var box = document.createElement('span'); box.className = 'site-dd';
@@ -33,11 +33,13 @@
     var h = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-dd-list" title="' + CHG[li] + '">' +
       '<img class="sw-ico" src="img/coeur.png" alt="">' + NOM[li] + '<span class="caret" aria-hidden="true">▾</span></button>' +
       '<ul id="site-dd-list" hidden><li><span class="cur" aria-current="true"><img class="sw-ico" src="img/coeur.png" alt=""><span>' + NOM[li] + '<small>' + DESC[li] + '</small></span><span class="ok" aria-hidden="true">✓</span></span></li>';
-    S.forEach(function (s) {
+    /* hors français : les sites traduits d'abord, puis, sous un intertitre, ceux en français seulement */
+    var liste = li ? S.filter(function (s) { return TR.indexOf(s[0]) >= 0; }).concat(S.filter(function (s) { return TR.indexOf(s[0]) < 0; })) : S, sep = false;
+    liste.forEach(function (s) {
       var trad = TR.indexOf(s[0]) >= 0;
+      if (li && !trad && !sep) { sep = true; h += '<li class="sep">' + FR[li] + '</li>'; }
       var url = 'https://' + s[0] + '.montirsportif.com/' + (li && trad ? lg + '/' : '');
-      h += '<li><a href="' + url + '"><img class="sw-ico" src="img/sites/' + s[1] + '.png" alt=""><span>' + s[2][li] +
-        (li && !trad ? '<small>' + FR[li] + '</small>' : '') + '</span></a></li>';
+      h += '<li><a href="' + url + '"><img class="sw-ico" src="img/sites/' + s[1] + '.png" alt=""><span>' + s[2][li] + '</span></a></li>';
     });
     box.innerHTML = h + '</ul>';
     var ap = document.querySelector('.ap-lien a');

@@ -216,6 +216,7 @@ body.cherche .accueil{display:none}
 .site-dd li span.cur{background:var(--bg2);font-weight:700}
 .site-dd li small{display:block;color:var(--mut);font-size:.8em;font-weight:400}
 .site-dd li .sw-ico{width:26px;height:26px;border:1px solid var(--line)}
+.site-dd li.sep{margin-top:.4rem;padding:.55rem .6rem .25rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85em;font-weight:700}
 .site-dd li .ok{margin-left:auto;color:var(--acc)}
 .fil .fil-site{margin-right:.1rem}
 @media print{.site-dd ul{display:none!important}}
