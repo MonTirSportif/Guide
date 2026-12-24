@@ -21,7 +21,7 @@
   ];
   var T = {
     fr: { titre: 'À propos du guide', lead: 'La passion du tir et du partage : toutes les pages MonTirSportif, faciles à trouver.', somm: 'Sommaire',
-      s: [['ap-site', 'Le site', 'Le guide', 'Ce qu’il fait'], ['ap-don', 'Soutenir', 'Pour soutenir le projet MonTirSportif, vous pouvez faire un don', 'Par virement'], ['ap-famille', 'Nos sites', 'La famille MonTirSportif', 'Nos sites'], ['ap-contact', 'Nous écrire', 'Contact et réseaux', 'Nous écrire'], ['avertissement', 'À lire', 'Avertissement', 'À lire'], ['cookies', 'Vie privée', 'Cookies et données personnelles', 'Vie privée'], ['activite', 'Autres', 'L’activité des sites MonTirSportif', 'Autres']],
+      s: [['ap-site', 'Le site', 'Le guide', 'Ce qu’il fait'], ['ap-don', 'Soutenir', 'Pour soutenir le projet MonTirSportif, vous pouvez faire un don', 'Par virement'], ['ap-famille', 'Nos sites', 'La famille MonTirSportif', 'Nos sites'], ['ap-contact', 'Nous écrire', 'Contact et réseaux', 'Nous écrire'], ['avertissement', 'À lire', 'Avertissement', 'À lire'], ['cookies', 'Vie privée', 'Cookies et données personnelles', 'Vie privée'], ['activite', 'Autres', 'Autres', 'Autres']],
       site: 'MonTirSportif est un projet associatif porté par un collectif de tireurs bénévoles. Le guide réunit au même endroit toutes les pages de ses sites, en 6 langues : une recherche, des parcours selon votre profil et des dossiers qui rassemblent tous les liens sur un même sujet.',
       equipe: 'Pour l’équipe, les partenaires et le soutien au projet, voir <a href="{u}">la page À propos du site Pistolet ↗</a>.',
       mail: 'Par e-mail', mailTxt: 'Une question, une erreur repérée, une page introuvable ? Écrivez-nous.', reseaux: 'Sur les réseaux',
@@ -102,7 +102,7 @@
     it: 'Puoi fare una donazione a MonTirSportif con bonifico: IBAN <b>FR76 1009 6180 7000 0575 1110 147</b>, BIC <b>CMCIFRPP</b>, intestatario <b>MON TIR SPORTIF</b> (CIC Aix Jeanne d’Arc).',
     pt: 'Pode fazer um donativo ao MonTirSportif por transferência: IBAN <b>FR76 1009 6180 7000 0575 1110 147</b>, BIC <b>CMCIFRPP</b>, titular <b>MON TIR SPORTIF</b> (CIC Aix Jeanne d’Arc).',
   };
-  function sec(t, i, corps) { var s = t.s[i]; return '<section id="' + s[0] + '" class="bloc ap"><div class="kicker">' + s[1] + '</div><h2>' + s[2] + '</h2>' + corps + '</section>'; }
+  function sec(t, i, corps) { var s = t.s[i]; return '<section id="' + s[0] + '" class="bloc ap">' + (s[1] === s[2] ? '' : '<div class="kicker">' + s[1] + '</div>') + '<h2>' + s[2] + '</h2>' + corps + '</section>'; }
   function rendre() {
     var li = LANGS.indexOf(lang), t = T[lang], p = lang === 'fr' ? '' : lang + '/';
     document.documentElement.lang = lang;
@@ -110,7 +110,7 @@
     $('#logo').src = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp';
     $('#ap-titre').textContent = t.titre; $('#ap-lead').textContent = t.lead;
     Array.prototype.forEach.call(document.querySelectorAll('#langues a'), function (a) { a.classList.toggle('on', a.dataset.l === lang); });
-    var somm = '<nav class="somm" aria-label="' + t.somm + '"><p class="somm-t">' + t.somm + '</p><ul>' + t.s.map(function (s) { return '<li><a href="#' + s[0] + '">' + s[2] + '</a><span> — ' + s[3] + '</span></li>'; }).join('') + '</ul></nav>';
+    var somm = '<nav class="somm" aria-label="' + t.somm + '"><p class="somm-t">' + t.somm + '</p><ul>' + t.s.map(function (s) { return '<li><a href="#' + s[0] + '">' + s[2] + '</a>' + (s[3] === s[2] ? '' : '<span> — ' + s[3] + '</span>') + '</li>'; }).join('') + '</ul></nav>';
     var liens = ORDRE.map(function (s) {
       var tr = TRAD.indexOf(s) >= 0;
       return '<a href="https://' + s + '.montirsportif.com/' + (tr ? p : '') + '" target="_blank" rel="noopener"><b>' + SITE[li].replace('{}', NOM[s][li]) + '</b><small>' + s + '.montirsportif.com' + (tr || !li ? '' : ENFR[li]) + ' ↗</small></a>';
