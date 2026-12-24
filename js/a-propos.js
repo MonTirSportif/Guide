@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var LANGS = ['fr', 'en', 'de', 'es', 'it', 'pt'];
-  var TRAD = ['pistol', 'prep', 'rifle', 'sq', 'iau', 'secu'];
+  var TRAD = ['pistol', 'prep', 'rifle', 'sq', 'iau', 'secu', 'mlaic'];
   var ORDRE = ['pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge', 'qcm', 'secu', 'club', 'iau', 'mlaic', 'prov', 'actu', 'thot'];
   var NOM = {
     pistol: ['Pistolet', 'Pistol', 'Pistole', 'Pistola', 'Pistola', 'Pistola'], prep: ['Préparation', 'Preparation', 'Vorbereitung', 'Preparación', 'Preparazione', 'Preparação'],

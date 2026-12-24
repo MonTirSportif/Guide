@@ -20,7 +20,7 @@
     ['edt', ['École de tir', 'Shooting school', 'Schießschule', 'Escuela de tiro', 'Scuola di tiro', 'Escola de tiro'], 'epreuves.html', 0],
     ['handi', ['Para-tir', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'], 'epreuves.html', 0],
     ['tar', ['Tir aux armes réglementaires (TAR)', 'Service arms shooting (TAR)', 'Ordonnanzwaffen (TAR)', 'Tiro con armas reglamentarias (TAR)', 'Tiro con armi d’ordinanza (TAR)', 'Tiro com armas regulamentares (TAR)'], 'epreuves.html', 0],
-    ['mlaic', ['Armes anciennes (MLAIC)', 'Muzzle-loading (MLAIC)', 'Vorderlader (MLAIC)', 'Avancarga (MLAIC)', 'Avancarica (MLAIC)', 'Antecarga (MLAIC)'], 'epreuves.html', 0]
+    ['mlaic', ['Armes anciennes (MLAIC)', 'Muzzle-loading (MLAIC)', 'Vorderlader (MLAIC)', 'Avancarga (MLAIC)', 'Avancarica (MLAIC)', 'Antecarga (MLAIC)'], 'epreuves.html', 1]
   ];
   var C = { pistol: '#e0601f', rifle: '#12938a', iau: '#8a4b16', edt: '#e5473d', handi: '#3d8f2a', tar: '#1d3f8f', mlaic: '#556b2f' };
   function $(s) { return document.querySelector(s); }
