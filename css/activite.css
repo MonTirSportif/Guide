@@ -1,0 +1,43 @@
+/* Page « L'activité des sites » (activite.html). Couleurs : orange = sites actuels, bleu = sites historiques. */
+:root{--av-n:#eb6834;--av-h:#2a78d6}
+.av-sec{scroll-margin-top:5rem;margin-top:2.6rem}
+.av-sec h2{margin-bottom:.3rem}.av-sec h3{margin:1.4rem 0 .3rem;font-size:1.08rem}
+.av-sec>p{max-width:46rem}
+.av-carte{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-top:.8rem}
+.av-per{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:0 0 .6rem}
+.av-per button{font:inherit;font-size:.95rem;min-height:44px;padding:.3rem 1.1rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+.av-per button[aria-pressed=true]{background:var(--txt);border-color:var(--txt);color:var(--card);font-weight:600}
+.av-note{color:var(--mut);font-size:.88rem}
+.av-tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6rem;margin-top:.8rem}
+.av-tuile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.av-tuile span,.av-tuile small{display:block;color:var(--mut);font-size:.88rem}
+.av-tuile b{display:block;font-size:1.5rem;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.av-leg{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.9rem;margin:0 0 .4rem;padding:0;list-style:none}
+.av-leg i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:.45rem;vertical-align:.25em}
+.av-gr{position:relative}.av-gr svg{display:block;width:100%;height:auto;overflow:visible}
+.av-gr text{fill:var(--mut);font-size:13px}.av-gr .val{fill:var(--txt);font-weight:600}
+.av-bulle{position:absolute;top:0;pointer-events:none;background:var(--txt);color:var(--card);border-radius:8px;padding:.45rem .65rem;font-size:.84rem;line-height:1.4;white-space:nowrap;transform:translateX(-50%)}
+.av-tab{overflow-x:auto}
+.av-tab table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+.av-tab th,.av-tab td{padding:.45rem .5rem;text-align:right;border-top:1px solid var(--line);white-space:nowrap;font-weight:400}
+.av-tab thead th{border-top:0;color:var(--mut);font-weight:600;font-size:.84rem}
+.av-tab th:first-child{text-align:left}.av-tab tbody th a{font-weight:600;display:inline-block;padding:.15rem 0}
+.av-tab .grp th{padding-top:1rem;color:var(--mut);font-weight:600}.av-tab .tot,.av-tab tfoot td,.av-tab tfoot th{font-weight:700}
+.av-tab .evo{color:var(--mut);font-size:.84rem}
+.av-cartes{display:none;gap:.6rem;margin-top:.8rem}
+.av-c{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:.6rem .85rem}
+.av-c a{font-weight:700;font-size:1.05rem;display:inline-block;padding:.3rem 0}.av-c p{margin:.15rem 0;font-size:.92rem}
+.av-c .av-ch{display:flex;gap:1.4rem}.av-c .av-ch b{font-size:1.25rem}
+.av-liste{list-style:none;margin:.4rem 0 0;padding:0}
+.av-liste li{padding:.45rem 0;border-top:1px solid var(--line)}.av-liste li:first-child{border-top:0}
+.av-l{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.av-l a{font-weight:600;padding:.2rem 0}.av-l span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.av-liste small{color:var(--mut);font-size:.84rem}
+.av-b{display:block;height:8px;border-radius:0 4px 4px 0;margin-top:.25rem;min-width:3px;background:var(--c,var(--mut))}
+.av-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.8rem}
+.av-2 .av-carte{margin-top:.6rem}.av-carte>h3:first-child{margin-top:0}
+.av-heat{display:grid;grid-template-columns:2.6rem repeat(24,minmax(0,1fr));gap:2px;font-size:.78rem;color:var(--mut);align-items:center}
+.av-heat i{display:block;height:24px;border-radius:3px;background:var(--av-h)}.av-heat b{font-weight:400;grid-column:span 6;padding-top:.2rem}
+.av-det{margin-top:.7rem}.av-det summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.av-det summary::before{content:"▸";margin-right:.5rem}.av-det[open] summary::before{content:"▾"}
+.av-lire dt{font-weight:700;margin-top:.8rem}.av-lire dd{margin:.1rem 0 0;max-width:46rem}
+@media (max-width:760px){.av-large{display:none}.av-cartes{display:grid;grid-template-columns:minmax(0,1fr)}.av-c a{overflow-wrap:anywhere}.av-c .av-ch{flex-wrap:wrap;gap:0 1.2rem}}

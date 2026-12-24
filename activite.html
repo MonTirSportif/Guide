@@ -6,10 +6,10 @@
 <script>window.goatcounter={path:function(p){return location.host+p}};</script><script data-goatcounter="https://montirsportif.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L’activité des sites – Le guide MonTirSportif</title>
-<meta name="description" content="Fréquentation de tous les sites MonTirSportif : visiteurs, pages vues par site et par langue, évolution sur 30 jours, 120 jours et 12 mois. Mise à jour chaque nuit.">
+<meta name="description" content="Fréquentation de tous les sites MonTirSportif : pages vues, pages et outils les plus lus, provenance des visiteurs, jours et heures de lecture. Mise à jour chaque nuit.">
 <link rel="canonical" href="https://guide.montirsportif.com/activite.html">
 <meta property="og:title" content="L’activité des sites – Le guide MonTirSportif">
-<meta property="og:description" content="Fréquentation de tous les sites MonTirSportif : visiteurs, pages vues par site et par langue, évolution sur 30 jours, 120 jours et 12 mois. Mise à jour chaque nuit.">
+<meta property="og:description" content="Fréquentation de tous les sites MonTirSportif : pages vues, pages et outils les plus lus, provenance des visiteurs, jours et heures de lecture. Mise à jour chaque nuit.">
 <meta property="og:url" content="https://guide.montirsportif.com/activite.html">
 <meta property="og:image" content="https://guide.montirsportif.com/img/partage-accueil.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,22 +21,69 @@
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css?v=37">
+<link rel="stylesheet" href="css/activite.css?v=1">
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body data-parent="a-propos.html" data-parent-titre="À propos du guide">
+<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="logo" href="./"><img id="logo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
 </header>
-<main>
+<main id="contenu">
   <section class="hero">
     <h1>L’activité des sites MonTirSportif</h1>
-    <p class="lead">Combien de visiteurs, combien de pages vues, sur quel site et dans quelle langue.</p>
+    <p class="lead">Combien de pages vues, lesquelles, et par qui : les chiffres de tous les sites, refaits chaque nuit.</p>
+    <div class="av-per" role="group" aria-label="Période"><button type="button" data-per="30" aria-pressed="true">30 jours</button><button type="button" data-per="120" aria-pressed="false">120 jours</button><button type="button" data-per="365" aria-pressed="false">12 mois</button></div>
+    <p class="av-note" id="av-maj" aria-live="polite">Chargement des chiffres…</p>
+    <noscript><p>Cette page a besoin de JavaScript pour afficher les chiffres.</p></noscript>
   </section>
-  <section class="bloc ap" id="activite">
-    <h2>Les pages vues, site par site</h2>
-    <div data-mts-activite data-sans-titre data-historiques data-complet hidden></div>
-    <p id="ap-nb" class="ap-nb" hidden></p>
-    <noscript><p>Le tableau a besoin de JavaScript pour s’afficher.</p></noscript>
+  <nav class="p-somm" aria-labelledby="av-somm"><p class="somm-t" id="av-somm">Sommaire</p><ol><li><a href="#chiffres-cles">Les chiffres clés</a></li><li><a href="#douze-mois">Les pages vues mois par mois</a></li><li><a href="#activite">Site par site</a></li><li data-detail><a href="#pages-lues">Les pages les plus lues</a></li><li data-detail><a href="#outils-utilises">Les outils les plus utilisés</a></li><li data-detail><a href="#visiteurs">D’où viennent les visiteurs</a></li><li data-detail><a href="#quand">Quand les sites sont lus</a></li><li><a href="#lire-les-chiffres">Comment lire ces chiffres</a></li></ol></nav>
+  <section class="av-sec" id="chiffres-cles">
+    <h2>Les chiffres clés</h2>
+    <div class="av-tuiles" id="av-tuiles"></div>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="douze-mois">
+    <h2>Les pages vues mois par mois</h2>
+    <p>Les 12 derniers mois complets, et le mois en cours.</p><div class="av-carte" id="av-courbe"></div>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="activite">
+    <h2>Site par site</h2>
+    <p>Pages vues par site et par langue, sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-carte av-tab av-large" id="av-table" tabindex="0" role="region" aria-label="Tableau des pages vues par site"></div><div class="av-cartes" id="av-cartes"></div><p id="ap-nb" class="ap-nb" hidden></p>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="pages-lues" data-detail>
+    <h2>Les pages les plus lues</h2>
+    <p>Classées par nombre de visiteurs, sur les <span class="av-lib">30 derniers jours</span>. Les pages d’accueil ne sont pas comptées ici, et toutes les langues d’une page sont réunies.</p><div class="av-2"><div class="av-carte"><h3>Sur les sites actuels</h3><div id="av-pages"></div></div><div class="av-carte"><h3>Sur les sites historiques</h3><div id="av-anc"></div></div></div><div class="av-carte" id="av-hausse-bloc"><h3>En hausse sur les sites actuels</h3><p class="av-note">Nombre de visiteurs : les 14 jours précédents, puis les 14 derniers jours.</p><div id="av-hausse"></div></div>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="outils-utilises" data-detail>
+    <h2>Les outils les plus utilisés</h2>
+    <p>Timers, carnets, réglages, QCM : le nombre de visiteurs sur la page de chaque outil, sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-carte" id="av-outils"></div>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="visiteurs" data-detail>
+    <h2>D’où viennent les visiteurs</h2>
+    <p>Tous les sites réunis, sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-2"><div class="av-carte"><h3>Comment ils arrivent</h3><div id="av-src"></div></div><div class="av-carte"><h3>Depuis quel pays</h3><div id="av-pays"></div><p class="av-note">Les visites de pays lointains, comme la Chine, Singapour ou une partie des États-Unis, sont souvent des robots et non des lecteurs.</p></div><div class="av-carte"><h3>Sur quel appareil</h3><div id="av-app"></div></div></div>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="quand" data-detail>
+    <h2>Quand les sites sont lus</h2>
+    <p>Tous les sites réunis, sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-carte" id="av-quand"></div>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="lire-les-chiffres">
+    <h2>Comment lire ces chiffres</h2>
+    <div class="av-carte"><dl class="av-lire">
+<dt>Une page vue</dt><dd>Une page ouverte. Si vous ouvrez deux fois la même page, elle compte deux fois.</dd>
+<dt>Un visiteur</dt><dd>Un navigateur sur un appareil. La même personne sur son téléphone puis sur son ordinateur compte pour deux visiteurs.</dd>
+<dt>Pourquoi les visiteurs ne s’additionnent pas</dt><dd>Un tireur qui lit le site Pistolet et le site Préparation est compté une fois sur chacun. Le tableau n’affiche donc pas de total des visiteurs.</dd>
+<dt>Ce qui n’est pas compté</dt><dd>Les visites avec un bloqueur de mesure et une grande partie des robots connus. Il reste toujours quelques robots, et les visites de l’équipe qui prépare les sites sont comptées.</dd>
+<dt>Les sites récents</dt><dd>Un site mis en ligne depuis peu n’a pas de période précédente à comparer : la date de sa première visite mesurée remplace l’évolution.</dd>
+<dt>Les listes de pages et de pays</dt><dd>Une page ou un pays apparaît à partir de 5 visiteurs. Aucune donnée personnelle n’est affichée.</dd>
+</dl><p class="av-note">Mesure : Google Analytics.</p></div>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
 </main>
 <footer class="pied">
@@ -44,7 +91,7 @@
   <p class="foot-links ap-lien"><a href="a-propos.html">À propos du guide</a> · <a class="lien-discret" href="chartes.html">Chartes</a></p>
 </footer>
 <script src="js/usagers.js?v=1" defer></script>
-<script src="https://prep.montirsportif.com/js/activite.js?v=10" defer></script>
+<script src="js/activite-page.js?v=1" defer></script>
 <script src="js/favoris.js?v=5"></script>
 <script src="js/sites-menu.js?v=6"></script>
 <script src="js/fil.js?v=3" defer></script>
