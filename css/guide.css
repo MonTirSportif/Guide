@@ -295,3 +295,5 @@ body.cherche .accueil{display:none}
 .ep-v{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:99px;padding:.3rem .9rem;cursor:pointer}
 .ep-v[aria-pressed="true"]{background:var(--txt);color:var(--card);border-color:var(--txt)}
 .ep-note{font-size:.85rem;color:var(--mut);margin:.6rem 0 0;max-width:46rem}
+
+.ap-act{text-align:right;margin:1.6rem 0 0;scroll-margin-top:5rem}.ap-act a{display:inline-block;padding:.7rem 0;font-size:.8rem;color:var(--mut)}

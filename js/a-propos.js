@@ -110,7 +110,7 @@
     $('#logo').src = 'img/logo' + (lang === 'fr' ? '' : '-' + lang) + '.webp';
     $('#ap-titre').textContent = t.titre; $('#ap-lead').textContent = t.lead;
     Array.prototype.forEach.call(document.querySelectorAll('#langues a'), function (a) { a.classList.toggle('on', a.dataset.l === lang); });
-    var somm = '<nav class="somm" aria-label="' + t.somm + '"><p class="somm-t">' + t.somm + '</p><ul>' + t.s.map(function (s) { return '<li><a href="#' + s[0] + '">' + s[2] + '</a>' + (s[3] === s[2] ? '' : '<span> — ' + s[3] + '</span>') + '</li>'; }).join('') + '</ul></nav>';
+    var somm = '<nav class="somm" aria-label="' + t.somm + '"><p class="somm-t">' + t.somm + '</p><ul>' + t.s.filter(function (s) { return lang !== 'fr' || s[0] !== 'activite'; }).map(function (s) { return '<li><a href="#' + s[0] + '">' + s[2] + '</a>' + (s[3] === s[2] ? '' : '<span> — ' + s[3] + '</span>') + '</li>'; }).join('') + '</ul></nav>';
     var liens = ORDRE.map(function (s) {
       var tr = TRAD.indexOf(s) >= 0;
       return '<a href="https://' + s + '.montirsportif.com/' + (tr ? p : '') + '" target="_blank" rel="noopener"><b>' + SITE[li].replace('{}', NOM[s][li]) + '</b><small>' + s + '.montirsportif.com' + (tr || !li ? '' : ENFR[li]) + ' ↗</small></a>';
@@ -123,8 +123,8 @@
         '<div class="pg"><b>' + t.reseaux + '</b><p><a href="https://www.youtube.com/@montirsportif" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://www.facebook.com/montirsportif" target="_blank" rel="noopener">Facebook ↗</a> · <a href="https://www.instagram.com/montirsportif/" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.tiktok.com/@montirsportif" target="_blank" rel="noopener">TikTok ↗</a></p></div></div>') +
       sec(t, 4, '<p>' + t.avert + '</p>') +
       sec(t, 5, '<p>' + t.cookies + '</p><p>' + t.detail + ' <a href="https://pistol.montirsportif.com/' + p + 'confidentialite.html">' + t.conf + '</a> · <a href="https://pistol.montirsportif.com/' + p + 'mentions-legales.html">' + t.ml + '</a>.</p>') +
-      /* français : sous-page activite.html ; les autres langues gardent le tableau ici jusqu'à sa traduction */
-      sec(t, 6, lang === 'fr' ? '<p><a class="retour" href="activite.html">Autres →</a></p>' : '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div><p id="ap-nb" class="ap-nb" hidden></p>')
+      /* français : lien discret vers la sous-page activite.html ; les autres langues gardent le tableau ici jusqu'à sa traduction */
+      (lang === 'fr' ? '<p id="activite" class="ap-act"><a class="lien-discret" href="activite.html">Activité des sites</a></p>' : sec(t, 6, '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div><p id="ap-nb" class="ap-nb" hidden></p>'))
     $('#ap-corps').innerHTML = h;
     if (lang === 'fr') return;
     nbUsagers();
