@@ -123,8 +123,8 @@
         '<div class="pg"><b>' + t.reseaux + '</b><p><a href="https://www.youtube.com/@montirsportif" target="_blank" rel="noopener">YouTube ↗</a> · <a href="https://www.facebook.com/montirsportif" target="_blank" rel="noopener">Facebook ↗</a> · <a href="https://www.instagram.com/montirsportif/" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.tiktok.com/@montirsportif" target="_blank" rel="noopener">TikTok ↗</a></p></div></div>') +
       sec(t, 4, '<p>' + t.avert + '</p>') +
       sec(t, 5, '<p>' + t.cookies + '</p><p>' + t.detail + ' <a href="https://pistol.montirsportif.com/' + p + 'confidentialite.html">' + t.conf + '</a> · <a href="https://pistol.montirsportif.com/' + p + 'mentions-legales.html">' + t.ml + '</a>.</p>') +
-      /* français : lien discret vers la sous-page activite.html ; les autres langues gardent le tableau ici jusqu'à sa traduction */
-      (lang === 'fr' ? '<p id="activite" class="ap-act"><a class="lien-discret" href="activite.html">Activité des sites</a></p>' : sec(t, 6, '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div><p id="ap-nb" class="ap-nb" hidden></p>'))
+      /* français : ni tableau ni lien, les chiffres sont sur activite.html ; les autres langues gardent le tableau ici jusqu'à sa traduction */
+      (lang === 'fr' ? '' : sec(t, 6, '<div data-mts-activite data-sans-titre data-historiques data-complet hidden></div><p id="ap-nb" class="ap-nb" hidden></p>'))
     $('#ap-corps').innerHTML = h;
     if (lang === 'fr') return;
     nbUsagers();
