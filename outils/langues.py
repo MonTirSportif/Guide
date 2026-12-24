@@ -148,7 +148,7 @@ def contenu(src, lang):
 
 def main():
     dos = dossiers()
-    pages = sorted(f[:-5] for f in os.listdir(RACINE) if f.endswith('.html') and f not in ('404.html', 'chartes.html', 'donnees-pont.html', 'chartes-conformite.html', 'chartes-performance.html', 'reperes-ecran.html'))  # chartes, donnees-pont : pages internes, en français seulement
+    pages = sorted(f[:-5] for f in os.listdir(RACINE) if f.endswith('.html') and f not in ('404.html', 'chartes.html', 'donnees-pont.html', 'chartes-conformite.html', 'chartes-performance.html', 'reperes-ecran.html', 'activite.html'))  # chartes, donnees-pont : pages internes, en français seulement
     with open(os.path.join(RACINE, 'data', 'dossiers-fr.json'), encoding='utf-8') as f:
         jour = json.load(f).get('maj') or datetime.date.today().isoformat()  # date des données : pas de modification chaque nuit pour rien
     plan = []
@@ -186,6 +186,8 @@ def main():
         alt += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url('fr', page)
         for l in LANGS:
             lignes.append('  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>' % (url(l, page), jour, alt))
+    for page in ('activite',):  # pages publiques encore en français seulement
+        lignes.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (url('fr', page), jour))
     lignes.append('</urlset>')
     with open(os.path.join(RACINE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lignes) + '\n')

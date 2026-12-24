@@ -33,6 +33,8 @@
     else {
       items.push([t.accueil, './' + q]);
       if (dossier) items.push([t.dossiers, './' + q + '#t-dossiers']);
+      var par = document.body.getAttribute('data-parent');  /* sous-page : sa page mère */
+      if (par) items.push([document.body.getAttribute('data-parent-titre') || par, par]);
       items.push([titre, '']);
     }
     var cle = l + '|' + titre;
