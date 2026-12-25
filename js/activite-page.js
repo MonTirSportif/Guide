@@ -106,6 +106,13 @@
       return '<li><div class="av-l"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><span>' + n(p.visiteurs) + '</span></div><small>' + esc(NOM[p.s] || p.s) + ' · ' + n(p.vues) + ' pages vues</small><i class="av-b" style="--c:' + c + ';width:' + 100 * p.visiteurs / m + '%"></i></li>';
     }).join('') + '</ol>';
   }
+  /* Les 30 pages les plus lues des trois anciens sites réunis ; la section reste cachée tant que le relevé ne les contient pas. */
+  function historiques(L) {
+    var vide = !L || !L.length;
+    $('pages-anciens-sites').hidden = $('av-somm-hist').hidden = vide; if (vide) return;
+    $('av-hist').innerHTML = '<table><thead><tr><th scope="col">Rang</th><th scope="col">Page</th><th scope="col">Visiteurs</th><th scope="col">Pages vues</th></tr></thead><tbody>' +
+      L.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><th scope="row"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><small>' + esc(NOM[p.s] || p.s) + '</small></th><td class="tot">' + n(p.visiteurs) + '</td><td>' + n(p.vues) + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
   function barres(id, L) {
     var t = L.reduce(function (a, x) { return a + x[1]; }, 0), m = Math.max.apply(null, L.map(function (x) { return x[1]; }));
     $(id).innerHTML = '<ul class="av-liste">' + L.map(function (x) { return '<li title="' + n(x[1]) + '"><div class="av-l">' + '<span>' + esc(x[0]) + '</span><span>' + pct(x[1], t) + '</span></div><i class="av-b" style="width:' + 100 * x[1] / m + '%"></i></li>'; }).join('') + '</ul>';
@@ -113,6 +120,7 @@
   function detail() {
     var p = D.periodes[per], pays = null; try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
     liste('av-pages', p.pages, 'var(--av-n)'); liste('av-anc', p.anciennes, 'var(--av-h)'); $('av-entr-bloc').hidden = !p.entrainement; if (p.entrainement) liste('av-entr', p.entrainement, 'var(--av-h)');
+    historiques(p.historiques);
     liste('av-outils', p.outils, 'var(--av-n)');
     var s = {}; Object.keys(p.sources).forEach(function (k) { var l = SRC[k] || 'Autres'; s[l] = (s[l] || 0) + p.sources[k]; });
     var aut = s.Autres || 0; delete s.Autres; s = Object.keys(s).map(function (k) { return [k, s[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); if (aut) s.push(['Autres', aut]);

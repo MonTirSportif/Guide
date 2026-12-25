@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css?v=37">
-<link rel="stylesheet" href="css/activite.css?v=4">
+<link rel="stylesheet" href="css/activite.css?v=5">
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body data-parent="a-propos.html" data-parent-titre="À propos du guide">
@@ -41,7 +41,7 @@
     <p class="av-note" id="av-etat" role="status"></p>
     <noscript><p>Cette page a besoin de JavaScript pour afficher les chiffres.</p></noscript>
   </section>
-  <nav class="p-somm" aria-labelledby="av-somm"><p class="somm-t" id="av-somm">Sommaire</p><ol><li><a href="#chiffres-cles">Les chiffres clés</a></li><li><a href="#douze-mois">Les pages vues mois par mois</a></li><li><a href="#activite">Site par site</a></li><li data-detail><a href="#pages-lues">Les pages les plus lues</a></li><li data-detail><a href="#outils-utilises">Les outils les plus utilisés</a></li><li data-detail><a href="#visiteurs">D’où viennent les visiteurs</a></li><li data-detail><a href="#quand">Quand les sites sont lus</a></li><li><a href="#lire-les-chiffres">Comment lire ces chiffres</a></li></ol></nav>
+  <nav class="p-somm" aria-labelledby="av-somm"><p class="somm-t" id="av-somm">Sommaire</p><ol><li><a href="#chiffres-cles">Les chiffres clés</a></li><li><a href="#douze-mois">Les pages vues mois par mois</a></li><li><a href="#activite">Site par site</a></li><li data-detail><a href="#pages-lues">Les pages les plus lues</a></li><li id="av-somm-hist" hidden><a href="#pages-anciens-sites">Les 30 pages les plus lues des anciens sites</a></li><li data-detail><a href="#outils-utilises">Les outils les plus utilisés</a></li><li data-detail><a href="#visiteurs">D’où viennent les visiteurs</a></li><li data-detail><a href="#quand">Quand les sites sont lus</a></li><li><a href="#lire-les-chiffres">Comment lire ces chiffres</a></li></ol></nav>
   <section class="av-sec" id="chiffres-cles">
     <h2>Les chiffres clés</h2>
     <div class="av-tuiles" id="av-tuiles"></div>
@@ -64,6 +64,12 @@
     <h2>Les pages les plus lues</h2>
     <p>Classées par nombre de visiteurs, sur les <span class="av-lib">30 derniers jours</span>. Les pages d’accueil ne sont pas comptées ici, et toutes les langues d’une page sont réunies.</p><div class="av-2"><div class="av-carte"><h3>Sur les sites actuels</h3><div id="av-pages"></div></div><div class="av-carte"><h3>Sur les sites historiques</h3><div id="av-anc"></div></div></div><div class="av-carte" id="av-entr-bloc" hidden><h3>Sur Entrainement.MonTirSportif.fr</h3><p class="av-note">Les 20 pages les plus lues de ce site au plus, à partir de 5 visiteurs.</p><div id="av-entr"></div></div><div class="av-carte" id="av-hausse-bloc"><h3>En hausse sur les sites actuels</h3><p class="av-note">Nombre de visiteurs : les 14 jours précédents, puis les 14 derniers jours.</p><div id="av-hausse"></div></div>
     <aside class="av-com" id="com-pages" aria-label="Commentaire" hidden></aside>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="pages-anciens-sites" hidden>
+    <h2>Les 30 pages les plus lues des anciens sites</h2>
+    <p>MonTirSportif.fr, MonTirSportif.com et Entrainement.MonTirSportif.fr réunis, sur les <span class="av-lib">30 derniers jours</span>. Classées par nombre de visiteurs, sans les pages d’accueil.</p>
+    <div class="av-carte av-tab av-hist" id="av-hist" tabindex="0" role="region" aria-label="Tableau des 30 pages les plus lues des anciens sites"></div>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="outils-utilises" data-detail>
@@ -104,7 +110,7 @@
 </footer>
 <script src="js/usagers.js?v=1" defer></script>
 <script src="js/activite-commentaires.js?v=1" defer></script>
-<script src="js/activite-page.js?v=6" defer></script>
+<script src="js/activite-page.js?v=7" defer></script>
 <script src="js/favoris.js?v=5"></script>
 <script src="js/sites-menu.js?v=6"></script>
 <script src="js/fil.js?v=3" defer></script>
