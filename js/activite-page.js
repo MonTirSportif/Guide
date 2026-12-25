@@ -160,8 +160,8 @@
   }).catch(function () { $('av-maj').textContent = 'Les chiffres ne sont pas disponibles pour le moment. Réessayez un peu plus tard.'; });
 
   /* ---------- « Mettre à jour maintenant » ----------
-     La tâche GitHub qui refait les chiffres (prep, activite.yml) se lance sur GitHub, par une personne qui a accès au dépôt :
-     aucune clé n'est donc écrite ici. La page suit la tâche (adresse publique, sans clé, 60 demandes par heure), puis recharge les chiffres. */
+     La tâche GitHub qui refait les chiffres (prep, activite.yml) est lancée par le service maj-activite pour un administrateur connecté,
+     sinon à la main sur GitHub : aucune clé secrète n'est écrite ici. La page suit la tâche (adresse publique, sans clé, 60 demandes par heure), puis recharge les chiffres. */
   var API = 'https://api.github.com/repos/MonTirSportif/prep/actions/workflows/activite.yml/runs?per_page=1';
   var bt = $('av-go'), et = $('av-etat'), aide = $('av-aide'), minut = 0, depart = null, limite = 0;
   function dit(x) { et.textContent = x; }
@@ -188,13 +188,41 @@
       dit('Relevé terminé, les nouveaux chiffres arrivent…'); recharger(run, avant, 12);
     }).catch(function () { finir('Le suivi n’est pas disponible pour le moment. La mise à jour continue peut-être : rechargez la page dans 5 minutes.'); });
   }
+  /* Gestionnaire connecté à son compte : le service maj-activite (Supabase) lance la tâche, la clé GitHub reste chez lui.
+     Rend l'état : lancee, en-cours, recent, connexion, reserve, cle-absente… ou '' sans session. */
+  var SB = 'https://usubspvspiuqirugdurj.supabase.co', CLE = 'sb_publishable_7ebnCy3RhxWwxb75Jo8YBw_7hDN-Fkw', sb = null;
+  function connecte() { try { return !!localStorage.getItem('sb-usubspvspiuqirugdurj-auth-token'); } catch (e) { return false; } }
+  function lancer() {
+    if (!connecte()) return Promise.resolve('');
+    return new Promise(function (ok) {
+      if (window.supabase) { ok(); return; }
+      var s = document.createElement('script'); s.src = 'js/vendor/supabase-2.120.0.js'; s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s);
+    }).then(function () {
+      sb = sb || window.supabase.createClient(SB, CLE, { auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+      return sb.auth.getSession();
+    }).then(function (r) {
+      var s = r.data && r.data.session; if (!s) return '';
+      return fetch(SB + '/functions/v1/maj-activite', { method: 'POST', headers: { apikey: CLE, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}' })
+        .then(function (x) { return x.json(); }).then(function (j) { return j.etat || ''; });
+    }).catch(function () { return 'service'; });
+  }
   if (bt) bt.addEventListener('click', function () {
-    bt.disabled = true; dit('Vérification…');
-    Promise.all([derniere(), version()]).then(function (r) {
-      var run = r[0]; limite = Date.now() + 10 * 6e4;
-      if (run.status !== 'completed') { depart = null; suivre(r[1]); return; }
-      depart = run.id; aide.hidden = false; dit('Dernier relevé : le ' + jour(run.updated_at.slice(0, 10), { day: 'numeric', month: 'long' }) + ' à ' + heure(run.updated_at) + '. En attente du lancement sur GitHub…');
-      plusTard(function () { suivre(r[1]); }, 20);
-    }).catch(function () { aide.hidden = false; bt.disabled = false; dit('Le suivi n’est pas disponible pour le moment : après le lancement, rechargez la page dans 5 minutes.'); });
+    bt.disabled = true; aide.hidden = true; dit('Vérification…');
+    Promise.all([derniere().catch(function () { return null; }), version()]).then(function (r) {
+      var run = r[0], avant = r[1]; limite = Date.now() + 10 * 6e4;
+      if (run && run.status !== 'completed') { depart = null; suivre(avant); return; }
+      return lancer().then(function (etat) {
+        if (etat === 'recent') { finir('Une mise à jour vient de se terminer. Attendez 10 minutes avant d’en lancer une autre.'); return; }
+        if (etat === 'lancee' || etat === 'en-cours') {
+          if (!run) { finir('Mise à jour lancée. Rechargez la page dans 5 minutes.'); return; }
+          depart = etat === 'lancee' ? run.id : null; dit('Mise à jour lancée…'); plusTard(function () { suivre(avant); }, 20); return;
+        }
+        aide.hidden = false;
+        var x = { reserve: 'Ce compte ne peut pas lancer la mise à jour d’ici. ', connexion: 'Votre session a expiré : reconnectez-vous. ', 'cle-absente': 'La clé GitHub n’est pas encore enregistrée. ', 'cle-refusee': 'GitHub refuse la clé : elle est périmée ou incomplète. ', service: 'Le lancement direct ne répond pas. ', github: 'GitHub ne répond pas. ', verification: 'Le compte n’a pas pu être vérifié. ' }[etat] || '';
+        if (!run) { bt.disabled = false; dit(x + 'Le suivi n’est pas disponible pour le moment : après le lancement, rechargez la page dans 5 minutes.'); return; }
+        depart = run.id; dit(x + 'Dernier relevé : le ' + jour(run.updated_at.slice(0, 10), { day: 'numeric', month: 'long' }) + ' à ' + heure(run.updated_at) + '. En attente du lancement sur GitHub…');
+        plusTard(function () { suivre(avant); }, 20);
+      });
+    });
   });
 })();
