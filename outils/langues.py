@@ -148,7 +148,7 @@ def contenu(src, lang):
 
 def main():
     dos = dossiers()
-    pages = sorted(f[:-5] for f in os.listdir(RACINE) if f.endswith('.html') and f not in ('404.html', 'chartes.html', 'donnees-pont.html', 'chartes-conformite.html', 'chartes-performance.html', 'reperes-ecran.html', 'activite.html'))  # chartes, donnees-pont : pages internes, en français seulement
+    pages = sorted(f[:-5] for f in os.listdir(RACINE) if f.endswith('.html') and f not in ('404.html', 'chartes.html', 'donnees-pont.html', 'chartes-conformite.html', 'chartes-performance.html', 'reperes-ecran.html', 'activite.html', 'pages-entrainement.html'))  # chartes, donnees-pont : pages internes, en français seulement
     with open(os.path.join(RACINE, 'data', 'dossiers-fr.json'), encoding='utf-8') as f:
         jour = json.load(f).get('maj') or datetime.date.today().isoformat()  # date des données : pas de modification chaque nuit pour rien
     plan = []

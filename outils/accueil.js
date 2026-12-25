@@ -50,7 +50,7 @@ const SORTES = {
 function sorte(page, src) {
   if (page === 'index') return 'accueil';
   if (page === 'toutes-les-pages') return 'themes';
-  if (page === 'reperes-ecran' || page === 'activite') return null;  /* page rédigée, en français seulement */
+  if (page === 'reperes-ecran' || page === 'activite' || page === 'pages-entrainement') return null;  /* page rédigée, en français seulement */
   if (page === 'epreuves') return 'epreuves';
   if (/<body[^>]*\sdata-dossier="/.test(src)) return 'dossier';
   return null;
