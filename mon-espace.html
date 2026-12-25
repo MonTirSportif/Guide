@@ -38,6 +38,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css?v=37">
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
+<style>.mi{align-items:flex-start}.mi p{margin:.2rem 0}.mi .me-fi>a{text-decoration:underline}.me .mi button{min-height:44px;flex:none}</style>
 </head>
 <body data-page="espace">
 <header class="top">
@@ -69,6 +70,12 @@
       <div class="me-links"><a id="g-lien" href="https://sq.montirsportif.com/groupe-utilisateurs.html"><b>Rejoindre le groupe</b><small>Ce qu’on y fait, comment s’inscrire, les règles →</small></a></div>
     </section>
   </div>
+  <section class="bloc" id="inscriptions" data-mts-prive hidden>
+    <h2>Mes inscriptions</h2>
+    <p class="sous">Vos prochains matchs, inscrits avec l’e-mail de ce compte.</p>
+    <div class="mi-liste"></div>
+    <p class="me-msg" aria-live="polite"></p>
+  </section>
   <section class="bloc" id="favoris">
     <h2><span id="f-t">Mes favoris</span> <small id="f-n" class="me-n"></small></h2>
     <p id="f-s" class="sous">Touchez ☆ à côté d’une page du guide pour l’ajouter ici.</p>
@@ -89,6 +96,7 @@
 <script src="js/vendor/supabase-2.120.0.js"></script>
 <script src="js/mes-series.js?v=1p"></script>
 <script src="js/mes-arbalete.js?v=1"></script>
+<script src="js/mes-inscriptions.js?v=1"></script>
 <script src="js/mon-espace.js?v=7"></script>
 <script src="js/sites-menu.js?v=6"></script>
 <script defer src="js/fil.js?v=2"></script>
