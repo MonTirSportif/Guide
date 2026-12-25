@@ -112,7 +112,8 @@
   }
   function detail() {
     var p = D.periodes[per], pays = null; try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
-    liste('av-pages', p.pages, 'var(--av-n)'); liste('av-anc', p.anciennes, 'var(--av-h)'); liste('av-outils', p.outils, 'var(--av-n)');
+    liste('av-pages', p.pages, 'var(--av-n)'); liste('av-anc', p.anciennes, 'var(--av-h)'); $('av-entr-bloc').hidden = !p.entrainement; if (p.entrainement) liste('av-entr', p.entrainement, 'var(--av-h)');
+    liste('av-outils', p.outils, 'var(--av-n)');
     var s = {}; Object.keys(p.sources).forEach(function (k) { var l = SRC[k] || 'Autres'; s[l] = (s[l] || 0) + p.sources[k]; });
     var aut = s.Autres || 0; delete s.Autres; s = Object.keys(s).map(function (k) { return [k, s[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); if (aut) s.push(['Autres', aut]);
     barres('av-src', s);
