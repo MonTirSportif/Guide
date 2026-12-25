@@ -8,6 +8,7 @@
   var LG = ['fr', 'en', 'de', 'es', 'it', 'pt'], JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
   var SRC = { 'Organic Search': 'Moteurs de recherche', 'Direct': 'Accès direct', 'Referral': 'Liens depuis d’autres sites', 'Organic Social': 'Réseaux sociaux', 'AI Assistant': 'Assistants d’IA', 'Organic Video': 'Vidéos' };
   var APP = { mobile: 'Téléphone', desktop: 'Ordinateur', tablet: 'Tablette' };
+  var EQ = {};   /* page d'un ancien site -> version à jour (data/equivalences.json) ; null : pas d'équivalent */
   var A, D, per = '30', frais = '';
   function $(i) { return document.getElementById(i); }
   function n(x) { return Number(x || 0).toLocaleString(FR); }
@@ -107,11 +108,18 @@
     }).join('') + '</ol>';
   }
   /* Les 30 pages les plus lues des trois anciens sites réunis ; la section reste cachée tant que le relevé ne les contient pas. */
+  function aJour(p) {
+    var k = p.u; try { k = decodeURI(k); } catch (e) {} k = k.replace(/\/$/, '');
+    if (!(k in EQ)) return '<span class="av-non">À compléter</span>';
+    var e = EQ[k]; if (!e) return '<span class="av-non">Pas encore d’équivalent</span>';
+    var s = (e.u.match(/\/\/([a-z]+)\./) || [])[1];
+    return '<a href="' + esc(e.u) + '">' + esc(e.t) + '</a><small>' + esc(NOM[s] || s) + (e.proche ? ' · page la plus proche' : '') + '</small>';
+  }
   function historiques(L) {
     var vide = !L || !L.length;
     $('pages-anciens-sites').hidden = $('av-somm-hist').hidden = vide; if (vide) return;
-    $('av-hist').innerHTML = '<table><thead><tr><th scope="col">Rang</th><th scope="col">Page</th><th scope="col">Visiteurs</th><th scope="col">Pages vues</th></tr></thead><tbody>' +
-      L.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><th scope="row"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><small>' + esc(NOM[p.s] || p.s) + '</small></th><td class="tot">' + n(p.visiteurs) + '</td><td>' + n(p.vues) + '</td></tr>'; }).join('') + '</tbody></table>';
+    $('av-hist').innerHTML = '<table><thead><tr><th scope="col">Rang</th><th scope="col">Page</th><th scope="col">Visiteurs</th><th scope="col">Pages vues</th><th scope="col" class="av-eq">Version à jour</th></tr></thead><tbody>' +
+      L.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><th scope="row"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><small>' + esc(NOM[p.s] || p.s) + '</small><div class="av-eq-tel"><b>Version à jour</b>' + aJour(p) + '</div></th><td class="tot">' + n(p.visiteurs) + '</td><td>' + n(p.vues) + '</td><td class="av-eq">' + aJour(p) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
   function barres(id, L) {
     var t = L.reduce(function (a, x) { return a + x[1]; }, 0), m = Math.max.apply(null, L.map(function (x) { return x[1]; }));
@@ -156,8 +164,9 @@
   function lire(f) { return fetch(BASE + f + '?d=' + (frais || new Date().toISOString().slice(0, 10)), { cache: frais ? 'no-store' : 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
   
   function charger() {
-    return Promise.all([lire('activite.json'), lire('activite-detail.json').catch(function () { return null; })]).then(function (r) {
-      A = r[0]; D = r[1];
+    return Promise.all([lire('activite.json'), lire('activite-detail.json').catch(function () { return null; }),
+      fetch('data/equivalences.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })]).then(function (r) {
+      A = r[0]; D = r[1]; EQ = r[2];
       $('av-maj').textContent = 'Mis à jour le ' + jour(A.maj) + '. Les chiffres s’arrêtent à la veille.';
       tout(); courbe(); if (D) hausse(); Array.prototype.forEach.call(document.querySelectorAll('[data-detail]'), function (e) { e.hidden = !D; });
     });
