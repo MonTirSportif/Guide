@@ -21,7 +21,7 @@
   function rendre(l) {
     liste.innerHTML = l.length ? '<ul class="me-fl">' + l.map(function (i) {
       var qui = i.prenom + ' ' + i.nom;
-      return '<li class="me-f mi"><div class="me-fi"><a href="' + MATCH + encodeURIComponent(i.match) + '"><b>' + esc(i.titre) + '</b></a><p><b>' + esc(jour(i.jour)) + ', ' + h(i.debut) + ' – ' + h(i.fin) + '</b></p><p>' +
+      return '<li class="me-f mi"><div class="me-fi"><a href="' + MATCH + encodeURIComponent(i.match) + '"><b>' + esc(i.titre) + '</b></a><p><b>' + esc(jour(i.jour)) + ', ' + h(i.debut) + (i.fin ? ' – ' + h(i.fin) : '') + '</b></p>' + (i.entree ? '<p>Entrée sur le pas de tir : ' + h(i.entree) + '</p>' : '') + '<p>' +
         esc([i.lieu, i.ville].filter(Boolean).join(', ')) + '</p><p>' + esc(qui) + ' · ' + esc(i.epreuve) + ', ' + esc(i.categorie) + '</p><p>Contact : ' + esc(i.contact) + '</p></div>' +
         '<button type="button" class="me-danger" data-id="' + esc(i.id) + '" data-qui="' + esc(qui) + '" aria-label="Désinscrire ' + esc(qui) + ' du match ' + esc(i.titre) + '">Se désinscrire</button></li>';
     }).join('') + '</ul>' : '<p class="me-vide">Aucun match à venir.</p>';
