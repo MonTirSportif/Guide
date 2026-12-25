@@ -1,6 +1,6 @@
 {
-"date": "2026-12-24",
-"genere": "2026-12-24T11:24:24Z",
+"date": "2026-12-25",
+"genere": "2026-12-25T11:28:14Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -159,97 +159,97 @@
 "id": "guide",
 "nom": "Le guide",
 "couleur": "#2b2f36",
-"pages": 25,
+"pages": 26,
 "regles": {
 "h1": {
-"conformes": 24,
-"concernees": 25,
+"conformes": 25,
+"concernees": 26,
 "score": 96
 },
 "titres": {
-"conformes": 25,
-"concernees": 25,
+"conformes": 26,
+"concernees": 26,
 "score": 100
 },
 "sommaire": {
-"conformes": 10,
-"concernees": 23,
-"score": 43
+"conformes": 11,
+"concernees": 24,
+"score": 46
 },
 "ancres": {
-"conformes": 10,
-"concernees": 23,
-"score": 43
+"conformes": 11,
+"concernees": 24,
+"score": 46
 },
 "haut": {
-"conformes": 3,
+"conformes": 4,
 "concernees": 5,
-"score": 60
+"score": 80
 },
 "fil": {
-"conformes": 24,
-"concernees": 25,
+"conformes": 25,
+"concernees": 26,
 "score": 96
 },
 "pied": {
-"conformes": 24,
-"concernees": 25,
+"conformes": 25,
+"concernees": 26,
 "score": 96
 },
 "evitement": {
-"conformes": 3,
-"concernees": 25,
-"score": 12
+"conformes": 4,
+"concernees": 26,
+"score": 15
 },
 "liens": {
-"conformes": 25,
-"concernees": 25,
+"conformes": 26,
+"concernees": 26,
 "score": 100
 },
 "contraste": {
-"conformes": 25,
-"concernees": 25,
+"conformes": 26,
+"concernees": 26,
 "score": 100
 },
 "alt": {
-"conformes": 25,
-"concernees": 25,
+"conformes": 26,
+"concernees": 26,
 "score": 100
 },
 "noms": {
-"conformes": 25,
-"concernees": 25,
+"conformes": 26,
+"concernees": 26,
 "score": 100
 },
 "aria": {
-"conformes": 24,
-"concernees": 25,
+"conformes": 25,
+"concernees": 26,
 "score": 96
 },
 "largeur": {
-"conformes": 25,
-"concernees": 25,
+"conformes": 26,
+"concernees": 26,
 "score": 100
 },
 "cibles": {
 "conformes": 16,
-"concernees": 25,
-"score": 64
+"concernees": 26,
+"score": 62
 },
 "sources": {
-"conformes": 23,
-"concernees": 25,
+"conformes": 24,
+"concernees": 26,
 "score": 92
 },
 "vous": {
 "conformes": 24,
-"concernees": 25,
-"score": 96
+"concernees": 26,
+"score": 92
 },
 "date": {
 "conformes": 5,
-"concernees": 25,
-"score": 20
+"concernees": 26,
+"score": 19
 },
 "accent": {
 "conformes": 1,
@@ -290,18 +290,23 @@
 "defauts": [
 {
 "page": "a-propos.html",
-"regle": "haut",
-"detail": "7 sections, pas de lien « Haut de page »"
-},
-{
-"page": "a-propos.html",
 "regle": "evitement",
 "detail": ""
 },
 {
 "page": "a-propos.html",
 "regle": "cibles",
-"detail": "6 éléments trop petits : Le guide, La famille MonTirSportif, Contact et réseaux, Avertissement"
+"detail": "5 éléments trop petits : Le guide, La famille MonTirSportif, Contact et réseaux, Avertissement"
+},
+{
+"page": "a-propos.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "activite.html",
+"regle": "cibles",
+"detail": "8 éléments trop petits : Les chiffres clés, Les pages vues mois par mois, Site par site, Les pages les plus lues"
 },
 {
 "page": "annonce.html",
@@ -351,7 +356,12 @@
 {
 "page": "chartes.html",
 "regle": "cibles",
-"detail": "15 éléments trop petits : Objet et principes directeurs, Profils lecteurs, Carte de l'écosystème, Hiérarchie de l'information"
+"detail": "16 éléments trop petits : Objet et principes directeurs, Profils lecteurs, Carte de l'écosystème, Hiérarchie de l'information"
+},
+{
+"page": "chartes.html",
+"regle": "vous",
+"detail": "3 formes de tutoiement (ton)"
 },
 {
 "page": "competition.html",
@@ -691,7 +701,7 @@
 {
 "page": "toutes-les-pages.html",
 "regle": "sources",
-"detail": "Trouvé : d'après"
+"detail": "Trouvé : d'après, d’après"
 },
 {
 "page": "toutes-les-pages.html",
@@ -725,96 +735,96 @@
 "id": "pistol",
 "nom": "Pistolet",
 "couleur": "#e0601f",
-"pages": 58,
+"pages": 78,
 "regles": {
 "h1": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "titres": {
-"conformes": 52,
-"concernees": 58,
+"conformes": 70,
+"concernees": 78,
 "score": 90
 },
 "sommaire": {
-"conformes": 37,
-"concernees": 37,
+"conformes": 48,
+"concernees": 48,
 "score": 100
 },
 "ancres": {
-"conformes": 30,
-"concernees": 37,
-"score": 81
+"conformes": 41,
+"concernees": 48,
+"score": 85
 },
 "haut": {
-"conformes": 18,
-"concernees": 19,
+"conformes": 19,
+"concernees": 20,
 "score": 95
 },
 "fil": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "pied": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "evitement": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "liens": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "contraste": {
-"conformes": 55,
-"concernees": 58,
-"score": 95
+"conformes": 75,
+"concernees": 78,
+"score": 96
 },
 "alt": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "noms": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "aria": {
-"conformes": 46,
-"concernees": 58,
-"score": 79
+"conformes": 68,
+"concernees": 78,
+"score": 87
 },
 "largeur": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "cibles": {
-"conformes": 50,
-"concernees": 58,
-"score": 86
+"conformes": 72,
+"concernees": 78,
+"score": 92
 },
 "sources": {
-"conformes": 58,
-"concernees": 58,
-"score": 100
+"conformes": 77,
+"concernees": 78,
+"score": 99
 },
 "vous": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "date": {
-"conformes": 58,
-"concernees": 58,
+"conformes": 78,
+"concernees": 78,
 "score": 100
 },
 "accent": {
@@ -863,6 +873,11 @@
 "page": "arbitrage.html",
 "regle": "aria",
 "detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. #arb-25m > table"
+},
+{
+"page": "c-est-nouveau.html",
+"regle": "sources",
+"detail": "Trouvé : d’après"
 },
 {
 "page": "carnet-de-seance.html",
@@ -930,6 +945,11 @@
 "detail": "H1 puis H3 (« Technique gestuelle »)"
 },
 {
+"page": "feinwerkbau-reglages.html",
+"regle": "titres",
+"detail": "H2 puis H4 (« Le tutoriel animé, avec la voix »)"
+},
+{
 "page": "feuille-de-match.html",
 "regle": "cibles",
 "detail": "43 éléments trop petits : Pistolet 10 m Pistolet vitesse, Poussin (école de tir) Benjami, Non préciséEntraînementQualifi, ?"
@@ -951,18 +971,8 @@
 },
 {
 "page": "marque-pardini.html",
-"regle": "aria",
-"detail": "Zone défilante inaccessible au clavier : 2 élément(s), ex. .card:nth-child(5) > .tbl-wrap > table"
-},
-{
-"page": "marque-pardini.html",
-"regle": "cibles",
-"detail": "16 éléments trop petits : !, 1, 2, 3"
-},
-{
-"page": "marque-steyr.html",
-"regle": "aria",
-"detail": "Zone défilante inaccessible au clavier : 1 élément(s), ex. table"
+"regle": "titres",
+"detail": "H2 puis H4 (« Voir et écouter la présentation »)"
 },
 {
 "page": "mon-plan-de-saison.html",
@@ -1005,11 +1015,6 @@
 "detail": "H2 puis H4 (« Des zones aux clics, en 5 étapes »)"
 },
 {
-"page": "reglage-clics.html",
-"regle": "cibles",
-"detail": "6 éléments trop petits : !, 1, 2, 3"
-},
-{
 "page": "sequence-de-tir.html",
 "regle": "aria",
 "detail": "Certain ARIA roles must contain particular children : 1 élément(s), ex. #sq-tabs"
@@ -1040,22 +1045,22 @@
 "detail": "H1 puis H3 (« 1. Le capteur »)"
 }
 ],
-"score": 97
+"score": 98
 },
 {
 "id": "prep",
 "nom": "Préparation",
 "couleur": "#7656d6",
-"pages": 84,
+"pages": 87,
 "regles": {
 "h1": {
-"conformes": 84,
-"concernees": 84,
+"conformes": 87,
+"concernees": 87,
 "score": 100
 },
 "titres": {
-"conformes": 82,
-"concernees": 84,
+"conformes": 85,
+"concernees": 87,
 "score": 98
 },
 "sommaire": {
@@ -1074,68 +1079,68 @@
 "score": 100
 },
 "fil": {
-"conformes": 84,
-"concernees": 84,
+"conformes": 87,
+"concernees": 87,
 "score": 100
 },
 "pied": {
-"conformes": 84,
-"concernees": 84,
+"conformes": 87,
+"concernees": 87,
 "score": 100
 },
 "evitement": {
-"conformes": 84,
-"concernees": 84,
+"conformes": 87,
+"concernees": 87,
 "score": 100
 },
 "liens": {
-"conformes": 84,
-"concernees": 84,
+"conformes": 87,
+"concernees": 87,
 "score": 100
 },
 "contraste": {
-"conformes": 83,
-"concernees": 84,
+"conformes": 86,
+"concernees": 87,
 "score": 99
 },
 "alt": {
-"conformes": 84,
-"concernees": 84,
+"conformes": 87,
+"concernees": 87,
 "score": 100
 },
 "noms": {
-"conformes": 84,
-"concernees": 84,
+"conformes": 87,
+"concernees": 87,
 "score": 100
 },
 "aria": {
-"conformes": 78,
-"concernees": 84,
+"conformes": 81,
+"concernees": 87,
 "score": 93
 },
 "largeur": {
-"conformes": 84,
-"concernees": 84,
+"conformes": 87,
+"concernees": 87,
 "score": 100
 },
 "cibles": {
-"conformes": 79,
-"concernees": 84,
-"score": 94
+"conformes": 83,
+"concernees": 87,
+"score": 95
 },
 "sources": {
-"conformes": 77,
-"concernees": 84,
+"conformes": 80,
+"concernees": 87,
 "score": 92
 },
 "vous": {
-"conformes": 83,
-"concernees": 84,
+"conformes": 86,
+"concernees": 87,
 "score": 99
 },
 "date": {
-"conformes": 83,
-"concernees": 84,
+"conformes": 86,
+"concernees": 87,
 "score": 99
 },
 "accent": {
@@ -1224,11 +1229,6 @@
 "page": "materiel-arme-detente.html",
 "regle": "titres",
 "detail": "H2 puis H4 (« Le tutoriel animé, avec la voix »)"
-},
-{
-"page": "materiel-arme-detente.html",
-"regle": "cibles",
-"detail": "8 éléments trop petits : !, 1, 2, 3"
 },
 {
 "page": "materiel-arme-detente.html",
@@ -2548,27 +2548,27 @@
 "id": "qcm",
 "nom": "QCM",
 "couleur": "#0369a1",
-"pages": 6,
+"pages": 7,
 "regles": {
 "h1": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "titres": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "sommaire": {
-"conformes": 4,
-"concernees": 4,
+"conformes": 5,
+"concernees": 5,
 "score": 100
 },
 "ancres": {
 "conformes": 3,
-"concernees": 4,
-"score": 75
+"concernees": 5,
+"score": 60
 },
 "haut": {
 "conformes": 1,
@@ -2576,68 +2576,68 @@
 "score": 100
 },
 "fil": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "pied": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "evitement": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "liens": {
-"conformes": 0,
-"concernees": 6,
-"score": 0
+"conformes": 7,
+"concernees": 7,
+"score": 100
 },
 "contraste": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "alt": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "noms": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "aria": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "largeur": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "cibles": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "sources": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "vous": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "date": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 7,
+"concernees": 7,
 "score": 100
 },
 "accent": {
@@ -2678,42 +2678,17 @@
 },
 "defauts": [
 {
-"page": "a-propos.html",
-"regle": "liens",
-"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
-},
-{
-"page": "encadrants.html",
-"regle": "liens",
-"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
-},
-{
 "page": "index.html",
 "regle": "ancres",
 "detail": "Sans ancre : ☆ Nouveau : vos favoris"
 },
 {
-"page": "index.html",
-"regle": "liens",
-"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
-},
-{
-"page": "qcm-fftir-papier.html",
-"regle": "liens",
-"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
-},
-{
-"page": "qcm-fftir.html",
-"regle": "liens",
-"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
-},
-{
-"page": "statistiques.html",
-"regle": "liens",
-"detail": "https://qcm.montirsportif.com/c-est-nouveau.html, https://qcm.montirsportif.com/plan-du-site.html"
+"page": "plan-du-site.html",
+"regle": "ancres",
+"detail": "Sans ancre : ☆ Nouveau : vos favoris"
 }
 ],
-"score": 95
+"score": 98
 },
 {
 "id": "secu",
@@ -2934,18 +2909,18 @@
 },
 "sommaire": {
 "conformes": 9,
-"concernees": 9,
-"score": 100
+"concernees": 10,
+"score": 90
 },
 "ancres": {
 "conformes": 9,
-"concernees": 9,
-"score": 100
+"concernees": 10,
+"score": 90
 },
 "haut": {
-"conformes": 0,
-"concernees": 0,
-"score": null
+"conformes": 1,
+"concernees": 1,
+"score": 100
 },
 "fil": {
 "conformes": 18,
@@ -3050,12 +3025,22 @@
 },
 "defauts": [
 {
+"page": "index.html",
+"regle": "sommaire",
+"detail": "4 intertitres H2, pas de sommaire"
+},
+{
+"page": "index.html",
+"regle": "ancres",
+"detail": "Sans ancre : ☆ Nouveau : vos favoris"
+},
+{
 "page": "qu-est-ce-qu-on-fait-la.html",
 "regle": "contraste",
 "detail": "Contraste insuffisant : 2 élément(s), ex. #ffffff sur #0284c7 = 4.09:1 .mc-n[href$=\"qcm.montirsportif.com/\"][data-lf=\"fr\"] > b"
 }
 ],
-"score": 100
+"score": 99
 },
 {
 "id": "iau",
@@ -3624,27 +3609,27 @@
 "id": "actu",
 "nom": "Actu",
 "couleur": "#8a5f00",
-"pages": 14,
+"pages": 15,
 "regles": {
 "h1": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "titres": {
 "conformes": 14,
-"concernees": 14,
-"score": 100
+"concernees": 15,
+"score": 93
 },
 "sommaire": {
-"conformes": 6,
-"concernees": 8,
-"score": 75
+"conformes": 7,
+"concernees": 10,
+"score": 70
 },
 "ancres": {
-"conformes": 8,
-"concernees": 8,
-"score": 100
+"conformes": 9,
+"concernees": 10,
+"score": 90
 },
 "haut": {
 "conformes": 3,
@@ -3652,69 +3637,69 @@
 "score": 100
 },
 "fil": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "pied": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "evitement": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "liens": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "contraste": {
-"conformes": 13,
-"concernees": 14,
+"conformes": 14,
+"concernees": 15,
 "score": 93
 },
 "alt": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "noms": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "aria": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "largeur": {
 "conformes": 14,
-"concernees": 14,
-"score": 100
+"concernees": 15,
+"score": 93
 },
 "cibles": {
 "conformes": 4,
-"concernees": 14,
-"score": 29
+"concernees": 15,
+"score": 27
 },
 "sources": {
-"conformes": 12,
-"concernees": 14,
-"score": 86
+"conformes": 13,
+"concernees": 15,
+"score": 87
 },
 "vous": {
-"conformes": 14,
-"concernees": 14,
+"conformes": 15,
+"concernees": 15,
 "score": 100
 },
 "date": {
 "conformes": 11,
-"concernees": 14,
-"score": 79
+"concernees": 15,
+"score": 73
 },
 "accent": {
 "conformes": 1,
@@ -3815,13 +3800,43 @@
 },
 {
 "page": "calendrier-fftir-2026-2027.html",
+"regle": "largeur",
+"detail": "Dépasse de 25 px (span)"
+},
+{
+"page": "calendrier-fftir-2026-2027.html",
 "regle": "cibles",
-"detail": "1 éléments trop petits : Calendrier sportif FFTir 2026-"
+"detail": "3 éléments trop petits : Toutes les compétitions, S’abonner au calendrier, Le calendrier de la FFTir"
+},
+{
+"page": "calendrier-fftir-2026-2027.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "index.html",
+"regle": "sommaire",
+"detail": "4 intertitres H2, pas de sommaire"
+},
+{
+"page": "index.html",
+"regle": "ancres",
+"detail": "Sans ancre : ☆ Nouveau : vos favoris"
 },
 {
 "page": "index.html",
 "regle": "cibles",
 "detail": "3 éléments trop petits : 49e Championnat de France 10/1, 22e Championnat de France des , 41e Championnat de France des "
+},
+{
+"page": "mode-d-emploi-calendrier.html",
+"regle": "titres",
+"detail": "H2 puis H4 (« Le tutoriel animé, avec la voix »)"
+},
+{
+"page": "mode-d-emploi-calendrier.html",
+"regle": "cibles",
+"detail": "3 éléments trop petits : Le tutoriel animé, Les étapes en texte, Vos questions"
 },
 {
 "page": "plan-du-site.html",
@@ -3844,7 +3859,7 @@
 "detail": "3 éléments trop petits : L’essentiel en une minute, Lire un créneau, Chercher vos séries"
 }
 ],
-"score": 94
+"score": 93
 },
 {
 "id": "thot",
@@ -3928,9 +3943,9 @@
 "score": 100
 },
 "sources": {
-"conformes": 8,
+"conformes": 7,
 "concernees": 8,
-"score": 100
+"score": 88
 },
 "vous": {
 "conformes": 8,
@@ -3983,6 +3998,11 @@
 "page": "index.html",
 "regle": "ancres",
 "detail": "Sans ancre : ☆ Nouveau : vos favoris"
+},
+{
+"page": "index.html",
+"regle": "sources",
+"detail": "Trouvé : D’après"
 },
 {
 "page": "navigation.html",
