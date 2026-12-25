@@ -8,7 +8,7 @@
   var LG = ['fr', 'en', 'de', 'es', 'it', 'pt'], JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
   var SRC = { 'Organic Search': 'Moteurs de recherche', 'Direct': 'Accès direct', 'Referral': 'Liens depuis d’autres sites', 'Organic Social': 'Réseaux sociaux', 'AI Assistant': 'Assistants d’IA', 'Organic Video': 'Vidéos' };
   var APP = { mobile: 'Téléphone', desktop: 'Ordinateur', tablet: 'Tablette' };
-  var A, D, per = '30';
+  var A, D, per = '30', frais = '';
   function $(i) { return document.getElementById(i); }
   function n(x) { return Number(x || 0).toLocaleString(FR); }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -144,13 +144,57 @@
     tuiles(); tableau(); if (D) detail();
     commenter();
   }
-  function lire(f) { return fetch(BASE + f + '?d=' + new Date().toISOString().slice(0, 10), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
-  Promise.all([lire('activite.json'), lire('activite-detail.json').catch(function () { return null; })]).then(function (r) {
-    A = r[0]; D = r[1];
-    $('av-maj').textContent = 'Mis à jour le ' + jour(A.maj) + '. Les chiffres s’arrêtent à la veille.';
-    tout(); courbe(); if (D) hausse(); else Array.prototype.forEach.call(document.querySelectorAll('[data-detail]'), function (e) { e.hidden = true; });
+  function lire(f) { return fetch(BASE + f + '?d=' + (frais || new Date().toISOString().slice(0, 10)), { cache: frais ? 'no-store' : 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+  
+  function charger() {
+    return Promise.all([lire('activite.json'), lire('activite-detail.json').catch(function () { return null; })]).then(function (r) {
+      A = r[0]; D = r[1];
+      $('av-maj').textContent = 'Mis à jour le ' + jour(A.maj) + '. Les chiffres s’arrêtent à la veille.';
+      tout(); courbe(); if (D) hausse(); Array.prototype.forEach.call(document.querySelectorAll('[data-detail]'), function (e) { e.hidden = !D; });
+    });
+  }
+  charger().then(function () {
     var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; courbe(); } });
     document.querySelector('.av-per').addEventListener('click', function (e) { var b = e.target.closest('button[data-per]'); if (b) { per = b.dataset.per; tout(); } });
     if (location.hash.length > 1) { var c = $(location.hash.slice(1)); if (c) c.scrollIntoView(); }
   }).catch(function () { $('av-maj').textContent = 'Les chiffres ne sont pas disponibles pour le moment. Réessayez un peu plus tard.'; });
+
+  /* ---------- « Mettre à jour maintenant » ----------
+     La tâche GitHub qui refait les chiffres (prep, activite.yml) se lance sur GitHub, par une personne qui a accès au dépôt :
+     aucune clé n'est donc écrite ici. La page suit la tâche (adresse publique, sans clé, 60 demandes par heure), puis recharge les chiffres. */
+  var API = 'https://api.github.com/repos/MonTirSportif/prep/actions/workflows/activite.yml/runs?per_page=1';
+  var bt = $('av-go'), et = $('av-etat'), aide = $('av-aide'), minut = 0, depart = null, limite = 0;
+  function dit(x) { et.textContent = x; }
+  function heure(d) { return new Date(d).toLocaleTimeString(FR, { hour: '2-digit', minute: '2-digit' }).replace(':', ' h '); }
+  function derniere() { return fetch(API, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { return j.workflow_runs[0]; }); }
+  function finir(x) { clearTimeout(minut); minut = 0; bt.disabled = false; aide.hidden = true; dit(x); }
+  function plusTard(f, s) { clearTimeout(minut); minut = setTimeout(f, s * 1000); }
+  function version() { return fetch(BASE + 'activite.json?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.headers.get('last-modified') || ''; }).catch(function () { return ''; }); }
+  function recharger(run, avant, essais) {   /* le site publie les nouveaux chiffres une minute environ après la fin de la tâche */
+    version().then(function (v) {
+      if (v === avant && essais > 0) { plusTard(function () { recharger(run, avant, essais - 1); }, 15); return; }
+      frais = String(Date.now());
+      charger().then(function () { finir('C’est à jour : relevé terminé à ' + heure(run.updated_at) + '.'); }, function () { finir('Le relevé est terminé, mais les chiffres n’ont pas pu être rechargés. Rechargez la page.'); });
+    });
+  }
+  function suivre(avant) {
+    derniere().then(function (run) {
+      if (run.id === depart) {
+        if (Date.now() > limite) { finir('Aucune mise à jour n’a été lancée. Touchez de nouveau le bouton pour recommencer.'); return; }
+        plusTard(function () { suivre(avant); }, 20); return;
+      }
+      if (run.status !== 'completed') { aide.hidden = true; dit('Mise à jour en cours, 2 à 5 minutes. Vous pouvez laisser cette page ouverte.'); plusTard(function () { suivre(avant); }, 20); return; }
+      if (run.conclusion !== 'success') { finir('La mise à jour a échoué. Les chiffres précédents restent affichés.'); return; }
+      dit('Relevé terminé, les nouveaux chiffres arrivent…'); recharger(run, avant, 12);
+    }).catch(function () { finir('Le suivi n’est pas disponible pour le moment. La mise à jour continue peut-être : rechargez la page dans 5 minutes.'); });
+  }
+  if (bt) bt.addEventListener('click', function () {
+    bt.disabled = true; dit('Vérification…');
+    Promise.all([derniere(), version()]).then(function (r) {
+      var run = r[0]; limite = Date.now() + 10 * 6e4;
+      if (run.status !== 'completed') { depart = null; suivre(r[1]); return; }
+      depart = run.id; aide.hidden = false; dit('Dernier relevé : le ' + jour(run.updated_at.slice(0, 10), { day: 'numeric', month: 'long' }) + ' à ' + heure(run.updated_at) + '. En attente du lancement sur GitHub…');
+      plusTard(function () { suivre(r[1]); }, 20);
+    }).catch(function () { aide.hidden = false; bt.disabled = false; dit('Le suivi n’est pas disponible pour le moment : après le lancement, rechargez la page dans 5 minutes.'); });
+  });
 })();

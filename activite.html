@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css?v=37">
-<link rel="stylesheet" href="css/activite.css?v=2">
+<link rel="stylesheet" href="css/activite.css?v=3">
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body data-parent="a-propos.html" data-parent-titre="À propos du guide">
@@ -36,6 +36,9 @@
     <p class="lead">Combien de pages vues, lesquelles, et par qui : les chiffres de tous les sites, refaits chaque nuit.</p>
     <div class="av-per" role="group" aria-label="Période"><button type="button" data-per="30" aria-pressed="true">30 jours</button><button type="button" data-per="120" aria-pressed="false">120 jours</button><button type="button" data-per="365" aria-pressed="false">12 mois</button></div>
     <p class="av-note" id="av-maj" aria-live="polite">Chargement des chiffres…</p>
+    <p class="av-maj-b"><button type="button" id="av-go">↻ Mettre à jour maintenant</button></p>
+    <div class="av-aide" id="av-aide" hidden><p>Réservé aux personnes qui gèrent les sites :</p><ol><li><a href="https://github.com/MonTirSportif/prep/actions/workflows/activite.yml" target="_blank" rel="noopener">Ouvrez la tâche sur GitHub ↗</a></li><li>Touchez « Run workflow », puis le bouton vert « Run workflow ».</li><li>Revenez ici : la page suit la mise à jour et recharge les chiffres.</li></ol></div>
+    <p class="av-note" id="av-etat" role="status"></p>
     <noscript><p>Cette page a besoin de JavaScript pour afficher les chiffres.</p></noscript>
   </section>
   <nav class="p-somm" aria-labelledby="av-somm"><p class="somm-t" id="av-somm">Sommaire</p><ol><li><a href="#chiffres-cles">Les chiffres clés</a></li><li><a href="#douze-mois">Les pages vues mois par mois</a></li><li><a href="#activite">Site par site</a></li><li data-detail><a href="#pages-lues">Les pages les plus lues</a></li><li data-detail><a href="#outils-utilises">Les outils les plus utilisés</a></li><li data-detail><a href="#visiteurs">D’où viennent les visiteurs</a></li><li data-detail><a href="#quand">Quand les sites sont lus</a></li><li><a href="#lire-les-chiffres">Comment lire ces chiffres</a></li></ol></nav>
@@ -101,7 +104,7 @@
 </footer>
 <script src="js/usagers.js?v=1" defer></script>
 <script src="js/activite-commentaires.js?v=1" defer></script>
-<script src="js/activite-page.js?v=3" defer></script>
+<script src="js/activite-page.js?v=4" defer></script>
 <script src="js/favoris.js?v=5"></script>
 <script src="js/sites-menu.js?v=6"></script>
 <script src="js/fil.js?v=3" defer></script>
