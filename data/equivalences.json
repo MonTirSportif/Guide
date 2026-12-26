@@ -138,5 +138,57 @@
   "u": "https://prep.montirsportif.com/technique-lacher.html",
   "t": "Le lâcher"
  },
- "https://www.montirsportif.fr/nos-partenaires/gef-cibles-de-tir": null
+ "https://www.montirsportif.fr/nos-partenaires/gef-cibles-de-tir": null,
+ "https://www.montirsportif.com/quiz-interactif-montirsportif": {
+  "u": "https://qcm.montirsportif.com/quiz-disciplines.html",
+  "t": "Le quiz par discipline"
+ },
+ "https://www.montirsportif.com/quiz-interactif-montirsportif/quiz-interactif-carabine-50m": {
+  "u": "https://qcm.montirsportif.com/quiz-disciplines.html#carabine-50m",
+  "t": "Quiz : la carabine 50 m"
+ },
+ "https://www.montirsportif.com/quiz-interactif-montirsportif/quiz-interactif-pistolet-10m-precision": {
+  "u": "https://qcm.montirsportif.com/quiz-disciplines.html#pistolet-10m",
+  "t": "Quiz : le pistolet 10 m"
+ },
+ "https://www.montirsportif.com/quiz-interactif-montirsportif/quiz-interactif-pistolet-25m-et-pistolet-libre-50m": {
+  "u": "https://qcm.montirsportif.com/quiz-disciplines.html#pistolet-25-50m",
+  "t": "Quiz : pistolet 25 m et 50 m"
+ },
+ "https://www.montirsportif.com/quiz-interactif-montirsportif/quiz-interactif-pistolet-vitesse-25m": {
+  "u": "https://qcm.montirsportif.com/quiz-disciplines.html#vitesse-olympique",
+  "t": "Quiz : la vitesse olympique"
+ },
+ "https://www.montirsportif.com/quiz-interactif-montirsportif/8-quiz-interactif-installations-de-tir": {
+  "u": "https://qcm.montirsportif.com/quiz-disciplines.html#installations",
+  "t": "Quiz : le stand"
+ },
+ "https://www.montirsportif.com/quiz-interactif-montirsportif/7-quiz-interactif-le-lacher-au-tir-sportif-principes-generaux": {
+  "u": "https://prep.montirsportif.com/quiz-lacher.html",
+  "t": "Quiz : le lâcher"
+ },
+ "https://www.montirsportif.com/motivation-questionnaire": {
+  "u": "https://prep.montirsportif.com/questionnaire-motivation.html",
+  "t": "Mon questionnaire de motivation"
+ },
+ "https://www.montirsportif.com/precision-rifle-pr": {
+  "u": "https://rifle.montirsportif.com/precision-rifle.html",
+  "t": "Le Precision Rifle"
+ },
+ "https://www.montirsportif.com/mon-arbalete": {
+  "u": "https://iau.montirsportif.com/debuter.html",
+  "t": "Débuter à l’arbalète"
+ },
+ "https://www.montirsportif.fr/pratique-du-tir/fftir/les-clubs/logiciel-bureautique-pour-le-club": {
+  "u": "https://club.montirsportif.com/logiciels-du-club.html",
+  "t": "Les logiciels du club"
+ },
+ "https://www.montirsportif.fr/pratique-du-tir/fftir/les-clubs/logiciel-comptabilite-pour-le-club": {
+  "u": "https://club.montirsportif.com/logiciels-du-club.html#lo-compta",
+  "t": "Les logiciels de comptabilité"
+ },
+ "https://www.montirsportif.fr/pratique-du-tir/fftir/les-clubs/projet-associatif-du-club-de-tir": {
+  "u": "https://club.montirsportif.com/projet-associatif.html",
+  "t": "Le projet associatif du club"
+ }
 }
