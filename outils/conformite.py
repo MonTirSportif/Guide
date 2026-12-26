@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGUES = {'en', 'de', 'es', 'it', 'pt'}
-EXCLUES = {'404.html', 'offline.html', 'fav-pont.html', 'donnees-pont.html', 'gtm.html'}  # pages techniques, jamais lues par un visiteur
+EXCLUES = {'404.html', 'offline.html', 'fav-pont.html', 'donnees-pont.html', 'admin-pont.html', 'gtm.html'}  # pages techniques, jamais lues par un visiteur
 CITENT = {'chartes.html', 'chartes-conformite.html'}  # pages du guide qui citent les formules interdites pour les expliquer
 
 # Sites et couleur d'identité (charte graphique, proposition A retenue)
