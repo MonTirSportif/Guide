@@ -4,7 +4,7 @@
     python3 outils/controle_mensuel.py DOSSIER_DES_SITES [RAPPORT_MD] [--sans-externes]
 
 Lecture seule. DOSSIER_DES_SITES contient un dossier par site, en minuscules ; le guide est ce dépôt.
-- Liens internes : toutes les pages, traductions et site tsa compris (le contrôle de nuit ne lit que le français).
+- Liens internes : toutes les pages, traductions et sites tsa et ctslv compris (le contrôle de nuit ne lit que le français).
 - Liens externes : chaque adresse est essayée deux fois. « Cassé » = page absente (404, 410) ou site introuvable.
   Un refus (403, 429…), une erreur du serveur ou une lenteur n'est pas un lien cassé : c'est « à vérifier ».
 - Traductions : sites déjà traduits seulement ; pages françaises sans traduction, ou plus récentes que leur traduction.
@@ -15,7 +15,7 @@ from urllib.parse import urldefrag, urljoin, urlparse, unquote, quote
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGUES = ['en', 'de', 'es', 'it', 'pt']
-SITES = ['guide', 'pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge', 'qcm', 'secu', 'club', 'iau', 'mlaic', 'prov', 'actu', 'thot', 'tsa']
+SITES = ['guide', 'pistol', 'prep', 'rifle', 'edt', 'sq', 'tar', 'handi', 'juge', 'qcm', 'secu', 'club', 'iau', 'mlaic', 'prov', 'actu', 'thot', 'tsa', 'ctslv']
 JAMAIS_TRADUITES = {'bensport'}  # seulement dans les sites en français (règle du 22 décembre 2026)
 EXCLUES = {'404.html', 'offline.html'}
 AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 MonTirSportif-controle'
