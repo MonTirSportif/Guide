@@ -73,4 +73,4 @@
 @media (prefers-reduced-motion:reduce){.sl-bar{transition:none}}@media print{.sl-bar,.sl-prog{display:none}}
 /* Choix du site dans « D'où viennent les visiteurs » */
 .av-qui-b label{font-weight:600;margin-right:.4rem}.av-qui-b select{font:inherit;font-size:1rem;min-height:44px;max-width:100%;padding:.3rem .8rem;border:1px solid var(--mut);border-radius:12px;background:var(--card);color:var(--txt)}
-.av-cache{display:none}#av-qui-n:empty,#av-qui2-n:empty{display:none}
+#av-qui-n:empty,#av-qui2-n:empty{display:none}

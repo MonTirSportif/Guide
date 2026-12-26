@@ -130,8 +130,9 @@
     }).join('') + '</ol>';
   }
   /* Les 30 pages les plus lues des trois anciens sites réunis ; la section reste cachée tant que le relevé ne les contient pas. */
+  function cleEq(p) { var k = p.u; try { k = decodeURI(k); } catch (e) {} return k.replace(/\/$/, ''); }
   function aJour(p) {
-    var k = p.u; try { k = decodeURI(k); } catch (e) {} k = k.replace(/\/$/, '');
+    var k = cleEq(p);
     if (!(k in EQ)) return '<span class="av-non">À compléter</span>';
     var e = EQ[k]; if (!e) return '<span class="av-non">Pas encore d’équivalent</span>';
     var s = (e.u.match(/\/\/([a-z]+)\./) || [])[1];
@@ -173,7 +174,6 @@
     barres('av-src', s, compare);
     barres('av-pays', p.pays.map(function (x) { return [pays ? pays.of(x[0]) : x[0], x[1], q.pays[x[0]]]; }).concat(p.pays_autres && p.pays.length ? [['Autres pays', p.pays_autres, q.pays_autres]] : []), compare);
     barres('av-app', Object.keys(p.appareils).filter(function (k) { return APP[k]; }).map(function (k) { return [APP[k], p.appareils[k], q.appareils[k]]; }), compare);
-    ['com-visiteurs', 'com-quand'].forEach(function (i) { $(i).classList.toggle('av-cache', !!qui); });   /* ces commentaires portent sur tous les sites réunis */
   }
   function quand() {
     var P = D.periodes[per], p = qui && P.par_site[qui].heures ? P.par_site[qui] : P, site = qui && A.sites.find(function (s) { return s.site === qui; });
@@ -193,7 +193,10 @@
   }
   function commenter() {
     if (!window.mtsCommentaires) return;
-    var c = {}; try { c = window.mtsCommentaires(A, D, per, { n: n, esc: esc, comparable: comparable, nom: function (s) { return NOM[s.site] || s.site; } }); } catch (e) { console.warn('Commentaires', e); }
+    var c = {}, site = qui && A.sites.find(function (s) { return s.site === qui; });
+    try { var o = { n: n, esc: esc, comparable: comparable, nom: function (s) { return NOM[s.site] || s.site; }, ensemble: ensemble(), equivalent: function (p) { return EQ[cleEq(p)]; } };
+      c = window.mtsCommentaires(A, D, per, o);
+      if (site) { var x = window.mtsCommentairesSite(A, D, per, site, o); c.visiteurs = x.visiteurs; c.quand = x.quand; } } catch (e) { console.warn('Commentaires', e); }
     Array.prototype.forEach.call(document.querySelectorAll('.av-com'), function (el) {
       var L = c[el.id.slice(4)] || []; el.hidden = !L.length;
       el.innerHTML = '<p class="av-com-t">Ce que disent ces chiffres</p><ul>' + L.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
@@ -216,7 +219,7 @@
       tout(); courbe(); if (D) hausse(); Array.prototype.forEach.call(document.querySelectorAll('[data-detail]'), function (e) { e.hidden = !D; });
     });
   }
-  ['av-qui', 'av-qui2'].forEach(function (i) { $(i).addEventListener('change', function () { qui = this.value; parSite(); }); });
+  ['av-qui', 'av-qui2'].forEach(function (i) { $(i).addEventListener('change', function () { qui = this.value; parSite(); commenter(); }); });
   charger().then(function () {
     var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; courbe(); } });
     document.querySelector('.av-per').addEventListener('click', function (e) { var b = e.target.closest('button[data-per]'); if (b) { per = b.dataset.per; tout(); } });

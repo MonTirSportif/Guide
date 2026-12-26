@@ -4,7 +4,7 @@
    Chaque commentaire = un constat (les chiffres) puis une lecture prudente (« peut », « sans doute »). */
 window.mtsCommentaires = function (A, D, per, o) {
   'use strict';
-  var C = { cles: [], mois: [], sites: [], pages: [], outils: [], visiteurs: [], quand: [] };
+  var C = { cles: [], mois: [], sites: [], pages: [], outils: [], visiteurs: [], quand: [], hist: [] };
   var n = o.n, nom = o.nom, comparable = o.comparable;
   var N = A.sites.filter(function (s) { return s.groupe !== 'historique' && s.periodes[per].vues > 0; }), H = A.sites.filter(function (s) { return s.groupe === 'historique' && s.periodes[per].vues > 0; });
   var som = function (l, f) { return l.reduce(function (a, x) { return a + f(x); }, 0); };
@@ -94,6 +94,21 @@ window.mtsCommentaires = function (A, D, per, o) {
     if (pays.FR) C.visiteurs.push('La ' + b('France') + ' représente ' + pc(pays.FR) + ' des visiteurs.' + (pays.US > .07 ? ' Les États-Unis (' + pc(pays.US) + ') sont trop présents pour des sites surtout lus en français : une bonne part vient sans doute de robots.' : ''));
     var ta = som(Object.keys(T.appareils), function (k) { return T.appareils[k]; }) || 1, mob = (T.appareils.mobile || 0) / ta;
     C.visiteurs.push(mob > .55 ? 'Le ' + b('téléphone') + ' domine (' + pc(mob) + ') : chaque page doit d’abord être agréable sur un petit écran.' : mob > .45 ? 'Téléphone et ordinateur sont presque ' + b('à égalité') + ' : les pages doivent être aussi bonnes sur les deux.' : 'L’' + b('ordinateur') + ' reste devant : le téléphone ne fait que ' + pc(mob) + ' des visiteurs.');
+    if (o.ensemble) { var ch = window.mtsMouvement(T.sources, T.prec && T.prec.sources, o, true); if (ch) C.visiteurs.push(ch); }
+    /* Les 30 pages les plus lues des anciens sites */
+    var P30 = T.historiques || [];
+    if (P30.length >= 10) {
+      var tv30 = som(P30, function (x) { return x.vues; });
+      C.hist.push('Ces ' + P30.length + ' pages font ' + b(pc(tv30 / th)) + ' des pages vues des anciens sites. ' + (tv30 / th > .5 ? 'Ce sont elles qu’il faut soigner en priorité dans la migration.' : 'Le reste se partage entre un grand nombre de pages peu lues.'));
+      var sans = P30.filter(function (x) { return !o.equivalent(x); });
+      C.hist.push(sans.length ? b(sans.length + (sans.length > 1 ? ' pages n’ont' : ' page n’a')) + ' pas encore de version à jour. La plus lue est « ' + o.esc(sans[0].t) + ' » (' + n(sans[0].visiteurs) + ' visiteurs) : c’est la première à examiner.' : 'Elles ont ' + b('toutes une version à jour') + ' : un lien bien visible en haut des anciennes pages suffit pour y amener les lecteurs.');
+      var cmp = P30.filter(function (x) { var s = A.sites.filter(function (y) { return y.site === x.s; })[0]; return s && comparable(s) && x.visiteurs_prec >= 20; }).map(function (x) { return [x, x.visiteurs / x.visiteurs_prec - 1]; }).sort(function (a, c) { return c[1] - a[1]; });
+      if (cmp.length >= 5) {
+        var hau = cmp[0], bai = cmp[cmp.length - 1], q1 = function (x) { return b('« ' + o.esc(x[0].t) + ' »') + ' (' + evo(x[1]) + ')'; };
+        var nb = cmp.filter(function (x) { return x[1] < 0; }).length;
+        C.hist.push((nb === cmp.length ? 'Toutes celles que l’on peut comparer reculent (' + nb + '). ' : nb > cmp.length * .6 ? 'La plupart reculent (' + nb + ' sur ' + cmp.length + ' comparables). ' : '') + (hau[1] > .1 ? 'La plus forte hausse : ' + q1(hau) + '. ' : '') + (bai[1] < -.1 ? 'La plus forte baisse : ' + q1(bai) + '.' : ''));
+      }
+    }
     /* Quand */
     var J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], jt = T.heures.map(function (l) { return som(l, function (x) { return x; }); }), tt = som(jt, function (x) { return x; });
     if (tt >= 200) {
@@ -103,5 +118,67 @@ window.mtsCommentaires = function (A, D, per, o) {
       if (nuit > .06) C.quand.push('Entre minuit et 6 h, il reste ' + pc(nuit) + ' des visites : des lecteurs d’autres fuseaux horaires, et sans doute des robots.');
     }
   }
+  return C;
+};
+
+/* La provenance qui explique le plus la hausse ou la baisse des visites ; '' si le changement est faible ou les nombres trop petits. */
+window.mtsMouvement = function (S, P, o, tous) {
+  'use strict';
+  if (!P) return '';
+  var L = { 'Organic Search': 'les moteurs de recherche', 'Direct': 'l’accès direct', 'Referral': 'les liens depuis d’autres sites', 'Organic Social': 'les réseaux sociaux', 'AI Assistant': 'les assistants d’IA', 'Organic Video': 'les vidéos' };
+  var s = function (x) { return Object.keys(x).reduce(function (a, k) { return a + x[k]; }, 0); }, a = s(S), p = s(P); if (p < 50) return '';
+  var e = a / p - 1; if (Math.abs(e) < .05) return 'Le nombre de visites est <b>stable</b> par rapport à la période précédente (' + o.n(p) + ' puis ' + o.n(a) + ').';
+  var m = Object.keys(L).map(function (k) { return [k, (S[k] || 0) - (P[k] || 0)]; }).sort(function (x, y) { return e > 0 ? y[1] - x[1] : x[1] - y[1]; })[0];
+  return 'Les visites sont en <b>' + (e > 0 ? 'hausse' : 'baisse') + ' de ' + Math.round(Math.abs(100 * e)) + ' %</b> par rapport à la période précédente' + (tous ? ', nouveaux sites compris' : '') + '. ' + 'Le plus gros changement : ' + L[m[0]] + ', de ' + o.n(P[m[0]] || 0) + ' à ' + o.n(S[m[0]] || 0) + ' visites.';
+};
+
+/* Commentaires d'un seul site, choisi dans la liste : provenance et moments de lecture. */
+window.mtsCommentairesSite = function (A, D, per, site, o) {
+  'use strict';
+  var C = { visiteurs: [], quand: [] }, P = D.periodes[per], T = P.par_site[site.site], hist = site.groupe === 'historique', N = '<b>' + o.esc(o.nom(site)) + '</b>';
+  var som = function (l) { return l.reduce(function (a, x) { return a + x; }, 0); }, tot = function (x) { return som(Object.keys(x).map(function (k) { return x[k]; })) || 1; };
+  var pc = function (x) { return x < .01 ? 'moins de 1 %' : Math.round(100 * x) + ' %'; }, b = function (x) { return '<b>' + x + '</b>'; };
+  var S = T.sources, ts = tot(S), f = function (k) { return (S[k] || 0) / ts; };
+  if (ts < 40) {
+    C.visiteurs.push(N + ' n’a que ' + o.n(ts) + ' visites sur cette durée : c’est trop peu pour en tirer une conclusion. Choisissez une période plus longue, ou revenez dans quelques semaines.');
+    return C;
+  }
+  /* Provenance dominante */
+  var tete = ['Organic Search', 'Direct', 'Organic Social', 'Referral'].sort(function (x, y) { return f(y) - f(x); })[0], v = b(pc(f(tete)));
+  C.visiteurs.push({
+    'Organic Search': 'On arrive sur ' + N + ' surtout par une ' + b('recherche') + ' (' + pc(f(tete)) + ' des visites), donc avec une question précise. Un titre clair et une réponse dès le début de la page comptent plus que tout.',
+    'Direct': 'L’accès direct vient en tête sur ' + N + ' (' + v + ') : des habitués, des liens reçus par message, une partie des robots et sans doute l’équipe.',
+    'Organic Social': 'Sur ' + N + ', les ' + b('réseaux sociaux') + ' amènent la plus grande part des visites (' + v + '). ' + (f(tete) > .5 ? 'Le site dépend des publications : sans elles, la fréquentation risque de retomber vite.' : 'Les publications y font venir du monde.'),
+    'Referral': 'On arrive sur ' + N + ' surtout par un ' + b('lien') + ' placé sur un autre site (' + pc(f(tete)) + ') : ces liens sont à garder et à tenir à jour.'
+  }[tete]);
+  /* Moteurs de recherche encore faibles sur un site actuel */
+  if (!hist && f('Organic Search') < .15) {
+    var rh = 0, th = 0; A.sites.forEach(function (s) { var x = s.groupe === 'historique' && P.par_site[s.site]; if (x) { rh += x.sources['Organic Search'] || 0; th += tot(x.sources); } });
+    C.visiteurs.push('Les ' + b('moteurs de recherche') + (f('Organic Search') < .01 ? ' n’amènent presque personne' : ' n’amènent que ' + pc(f('Organic Search')) + ' des visites') + (th ? ', contre ' + pc(rh / th) + ' des visites sur les sites historiques' : '') + '. C’est courant pour un site récent ; c’est aussi sa principale réserve de progression.');
+  } else if (!hist && f('Organic Search') >= .15 && tete !== 'Organic Search') C.visiteurs.push('Les ' + b('moteurs de recherche') + ' amènent déjà ' + pc(f('Organic Search')) + ' des visites : le site commence à être trouvé.');
+  if (o.comparable(site)) { var m = window.mtsMouvement(S, T.prec && T.prec.sources, o); if (m) C.visiteurs.push(m); }
+  /* Appareil : seulement si le site s'écarte de l'ensemble */
+  var mob = (T.appareils.mobile || 0) / tot(T.appareils), mobE = (P.appareils.mobile || 0) / tot(P.appareils);
+  if (mob - mobE >= .1) C.visiteurs.push('On le lit bien plus au ' + b('téléphone') + ' que les autres sites (' + pc(mob) + ', contre ' + pc(mobE) + ' en moyenne) : c’est là qu’il faut vérifier les pages en premier.');
+  else if (mobE - mob >= .1) C.visiteurs.push('Le ' + b('téléphone') + ' y compte moins qu’ailleurs (' + pc(mob) + ', contre ' + pc(mobE) + ' en moyenne) : on le consulte plus souvent à l’ordinateur.');
+  /* Pays */
+  var tp = som(T.pays.map(function (x) { return x[1]; })) + T.pays_autres || 1, part = function (c) { var x = T.pays.filter(function (y) { return y[0] === c; })[0]; return x ? x[1] / tp : 0; };
+  if (part('US') >= .15) C.visiteurs.push('Les ' + b('États-Unis') + ' font ' + pc(part('US')) + ' des visiteurs : sans doute en bonne partie des robots. Le nombre réel de lecteurs est donc plus bas qu’affiché.');
+  else if (part('FR') >= .85) C.visiteurs.push('Le public est presque entièrement en ' + b('France') + ' (' + pc(part('FR')) + ').');
+
+  /* Jours et heures */
+  var H = T.heures, nb = H ? som(H.map(som)) : 0;
+  if (nb < 200) return C;
+  var J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], j = H.map(som), h = H[0].map(function (_, i) { return som(H.map(function (l) { return l[i]; })); });
+  var mj = j.indexOf(Math.max.apply(null, j)), pj = j[mj] / nb, we = (j[5] + j[6]) / nb;
+  var sem = per === '7', conseil = !sem && !hist;   /* une seule semaine, ou un ancien site : pas de conseil de publication */
+  C.quand.push(sem ? 'Le ' + b(J[mj]) + ' a été le jour le plus lu de la semaine (' + pc(pj) + ' des visites). Une seule semaine ne dit pas si c’est une habitude : voyez sur 30 ou 120 jours.' : pj >= .22 ? 'Le ' + b(J[mj]) + ' se détache nettement (' + pc(pj) + ' des visites, contre 14 % si les jours étaient égaux). C’est souvent l’effet d’une publication ou d’un événement précis, pas forcément une habitude.' : pj >= .165 ? 'Le ' + b(J[mj]) + ' est un peu au-dessus des autres jours (' + pc(pj) + ')' + (conseil ? ' : ce peut être un bon jour pour y publier une nouveauté.' : '.') : 'Sur ' + N + ', aucun jour ne se détache vraiment : on vient toute la semaine.');
+  var d = 0, best = -1; for (var i = 6; i <= 21; i++) { var x = h[i] + h[i + 1] + h[i + 2]; if (x > best) { best = x; d = i; } }
+  C.quand.push('Le meilleur créneau de trois heures est ' + b(d + ' h – ' + (d + 3 === 24 ? 'minuit' : (d + 3) + ' h')) + ' (' + pc(best / nb) + ' des visites).' + (conseil ? ' Une publication faite juste avant a plus de chances d’être vue.' : ''));
+  if (sem) return C;
+  if (pj < .22 && we >= .34) C.quand.push('Le ' + b('week-end') + ' pèse lourd (' + pc(we) + ' des visites pour deux jours sur sept).');
+  else if (pj < .22 && we <= .23) C.quand.push('Le ' + b('week-end') + ' est calme (' + pc(we) + ' des visites) : ce site se lit surtout en semaine.');
+  var nuit = som(h.slice(0, 6)) / nb;
+  if (nuit >= .1) C.quand.push('Entre minuit et 6 h, il reste ' + pc(nuit) + ' des visites : des lecteurs d’autres fuseaux horaires, et sans doute des robots.');
   return C;
 };
