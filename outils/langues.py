@@ -165,6 +165,12 @@ def reperes(s, lang):
         int(m.group(4)), MOIS[lang].split()[int(m.group(3)) - 1], m.group(2)) + m.group(5), s)
 
 
+def hors_index(s):
+    """Traductions hors de Google (décision du 26 décembre 2026) : elles restent en ligne, mais portent « noindex » et n'entrent pas dans sitemap.xml."""
+    if re.search(r'<meta[^>]*name="robots"', s): return s
+    return re.sub(r'(<meta charset="?[^>]*>)', r'\1<meta name="robots" content="noindex, follow">', s, count=1, flags=re.I)
+
+
 def main():
     dos = dossiers()
     pages = sorted(f[:-5] for f in os.listdir(RACINE) if f.endswith('.html') and f not in ('404.html', 'chartes.html', 'donnees-pont.html', 'chartes-conformite.html', 'chartes-performance.html', 'reperes-ecran.html', 'activite.html', 'pages-entrainement.html'))  # chartes, donnees-pont : pages internes, en français seulement
@@ -197,15 +203,12 @@ def main():
             s = re.sub(r'href="#', 'href="' + ici + '#', s)
             os.makedirs(os.path.join(RACINE, lang), exist_ok=True)
             with open(os.path.join(RACINE, lang, page + '.html'), 'w', encoding='utf-8') as f:
-                f.write(s)
+                f.write(hors_index(s))
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     ordre = ['index'] + [p for p in plan if p != 'index']
     for page in ordre:
-        alt = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, url(l, page)) for l in LANGS)
-        alt += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url('fr', page)
-        for l in LANGS:
-            lignes.append('  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>' % (url(l, page), jour, alt))
+        lignes.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (url('fr', page), jour))
     lignes.append('</urlset>')
     with open(os.path.join(RACINE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lignes) + '\n')

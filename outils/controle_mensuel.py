@@ -92,6 +92,7 @@ def main():
         sys.exit(__doc__)
     dossiers = {s: (RACINE if s == 'guide' else os.path.join(args[0], s)) for s in SITES}
     absents = [s for s in SITES if not os.path.isdir(dossiers[s])]
+    dans_google = []
     internes, externes, retard, manquantes, npages = {}, {}, {}, {}, 0
 
     for sid in SITES:
@@ -122,6 +123,10 @@ def main():
                         internes.setdefault(a, []).append(url)
                 else:
                     externes.setdefault(a, []).append(url)
+        # traductions hors de Google (charte, 26/12/2026) : balise noindex obligatoire, absentes de sitemap.xml
+        for p, s in contenu.items():
+            if p.split('/')[0] in LANGUES and not redirection(s) and not re.search(r'<meta[^>]*noindex', s[:6000]):
+                dans_google.append('%s/%s' % (sid, p))
         # traductions : seulement les sites qui en ont déjà
         langues = [l for l in LANGUES if os.path.isdir(os.path.join(d, l))]
         if langues:
@@ -161,7 +166,8 @@ def main():
           '| Liens externes cassés | %s |' % (len(casses) if '--sans-externes' not in sys.argv else 'non vérifiés'),
           '| Liens externes à vérifier à la main | %s |' % (len(verifier) if '--sans-externes' not in sys.argv else 'non vérifiés'),
           '| Pages sans traduction | %d |' % sum(map(len, manquantes.values())),
-          '| Traductions plus anciennes que le français | %d |' % sum(map(len, retard.values())), '']
+          '| Traductions plus anciennes que le français | %d |' % sum(map(len, retard.values())),
+          '| Pages traduites encore proposées à Google | %d |' % len(dans_google), '']
     r += bloc('Liens internes cassés', ['`%s`, dans %s' % (a, vu(l)) for a, l in sorted(internes.items(), key=lambda x: -len(x[1]))], 'Aucun.')
     if '--sans-externes' not in sys.argv:
         r += bloc('Liens externes cassés', ['`%s` (%s), dans %s' % (a, x, vu(externes[a])) for a, x in sorted(casses)], 'Aucun.')
@@ -178,7 +184,9 @@ def main():
         if sid in retard:
             l = retard[sid]
             r.append('- **%s**, traduction plus ancienne (%d) : %s%s' % (sid, len(l), ', '.join(p + (' (%s)' % ' '.join(x) if x else '') for p, _, x in l[:MAX]), '…' if len(l) > MAX else ''))
-    if not manquantes and not retard:
+    if dans_google:
+        r.append('- **Balise noindex manquante** (%d) : %s%s' % (len(dans_google), ', '.join(sorted(dans_google)[:MAX]), '…' if len(dans_google) > MAX else ''))
+    if not manquantes and not retard and not dans_google:
         r.append('Rien à signaler.')
     r.append('')
     # chartes
