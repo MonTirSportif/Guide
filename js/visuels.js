@@ -195,5 +195,11 @@
     return '<figure class="schema"><svg viewBox="' + ({ mental: '10 50 220 100', materiel: '10 20 220 180', securite: '10 30 220 160', ecole: '10 50 220 150' }[id] || '0 0 240 225') + '" role="img" aria-label="' + T.t[li] + '">' + DESSIN[id]() + '</svg><figcaption><b>' + T.t[li] + '</b><ol>' + ['a', 'b', 'c', 'd'].filter(function (k) { return T[k]; }).map(function (k) { return '<li>' + T[k][li] + '</li>'; }).join('') + '</ol></figcaption></figure>';
   }
   void L;
-  window.MTS_V = { p: p, schema: schema };
+  /* « Mis à jour le 26 décembre 2026 », dans la langue de la page */
+  function maj(iso, lang) {
+    if (!iso) return '';
+    var T = { fr: ['Mis à jour le', 'fr-FR'], en: ['Updated on', 'en-GB'], de: ['Aktualisiert am', 'de-DE'], es: ['Actualizado el', 'es-ES'], it: ['Aggiornato il', 'it-IT'], pt: ['Atualizado em', 'pt-PT'] }, t = T[lang] || T.fr;
+    return t[0] + ' ' + new Date(iso + 'T12:00:00').toLocaleDateString(t[1], { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  window.MTS_V = { p: p, schema: schema, maj: maj };
 })();

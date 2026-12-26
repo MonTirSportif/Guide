@@ -146,6 +146,25 @@ def contenu(src, lang):
         m.group(1), json.load(open(os.path.join(RACINE, 'outils', 'contenus', m.group(1) + '.json'), encoding='utf-8'))[lang]['saut'], m.group(1)), src, flags=re.S)
 
 
+ALLER = {'en': 'Skip to content', 'de': 'Zum Inhalt springen', 'es': 'Ir al contenido', 'it': 'Vai al contenuto', 'pt': 'Ir para o conteúdo'}
+MOIS = {
+    'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
+    'en': 'January February March April May June July August September October November December',
+    'de': 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember',
+    'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre',
+    'it': 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre',
+    'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'}
+MAJ = {'en': 'Updated on %d %s %s', 'de': 'Aktualisiert am %d. %s %s', 'es': 'Actualizado el %d de %s de %s',
+       'it': 'Aggiornato il %d %s %s', 'pt': 'Atualizado em %d de %s de %s'}
+
+
+def reperes(s, lang):
+    """Lien « Aller au contenu » et date de mise à jour (<p class="maj">) dans la langue de la page."""
+    s = s.replace('>Aller au contenu</a>', '>%s</a>' % ALLER[lang], 1)
+    return re.sub(r'(<p class="maj"><time datetime="(\d{4})-(\d\d)-(\d\d)">)[^<]*(</time>)', lambda m: m.group(1) + MAJ[lang] % (
+        int(m.group(4)), MOIS[lang].split()[int(m.group(3)) - 1], m.group(2)) + m.group(5), s)
+
+
 def main():
     dos = dossiers()
     pages = sorted(f[:-5] for f in os.listdir(RACINE) if f.endswith('.html') and f not in ('404.html', 'chartes.html', 'donnees-pont.html', 'chartes-conformite.html', 'chartes-performance.html', 'reperes-ecran.html', 'activite.html', 'pages-entrainement.html'))  # chartes, donnees-pont : pages internes, en français seulement
@@ -164,6 +183,7 @@ def main():
             t = textes(page, lang, fr, dos)
             s = contenu(poser_bloc(fr, page, lang), lang)
             s = s.replace('<html lang="fr"', '<html lang="%s"' % lang, 1)
+            s = reperes(s, lang)
             if t:
                 titre, desc = t
                 s = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(titre, quote=False) + '</title>', s, count=1)

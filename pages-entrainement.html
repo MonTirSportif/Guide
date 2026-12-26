@@ -20,18 +20,20 @@
 <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/guide.css?v=37">
+<link rel="stylesheet" href="css/guide.css?v=39">
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body data-dossier="pages-entrainement">
+<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="logo" href="./"><img id="logo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
 </header>
-<main>
+<main id="contenu">
   <section class="hero">
     <p><a class="retour" href="./?lang=fr">← Retour au guide</a></p>
     <h1>Entraînement : trouver la page à jour</h1>
     <p class="lead">Vous venez du site MTS Entraînement ? Ses rubriques ont été enrichies et mises à jour sur nos nouveaux sites. Cherchez la page que vous lisiez, et ouvrez sa version à jour.</p>
+    <p class="maj"><time datetime="2026-12-25">Mis à jour le 25 décembre 2026</time></p>
     <div class="recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="q-page" placeholder="Exemple : visée" aria-label="Chercher une page du site MTS Entraînement" autocomplete="off"></div>
     <p class="etat" id="q-etat" aria-live="polite">118 pages</p>
     <nav class="pg-sec" aria-label="Rubriques" style="justify-content:center"><a href="#a-technique">La technique : position, visée, lâcher</a><a href="#a-pratique">Le tir en pratique</a><a href="#a-cible">La cible électronique SQ Air</a><a href="#a-mental">Le mental</a><a href="#a-physique">La préparation physique</a><a href="#a-tactique">La tactique et la compétition</a><a href="#a-materiel">Le matériel</a><a href="#a-progression">Ma progression et le plan du site</a></nav>
@@ -194,6 +196,7 @@
 <li class="pg" data-q="Évaluation du tireur au pistolet"><a class="pg-l" href="https://prep.montirsportif.com/fiche-evaluation.html"><b>Évaluation du tireur au pistolet</b><small><span class="pg-s" style="--c:#3d6f9a">Préparation</span>La fiche d’évaluation individuelle</small></a></li>
     </ul>
   </section>
+  <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
 </main>
 <script>(function(){var q=document.getElementById('q-page'),et=document.getElementById('q-etat'),L=[].slice.call(document.querySelectorAll('li.pg'));
 function n(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').toLowerCase();}

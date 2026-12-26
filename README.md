@@ -14,6 +14,7 @@ Les parcours (« Par où commencer ? ») se modifient dans `js/guide.js`, liste 
 
 `annonce.html`, `lacher.html`… : tous les liens sur un sujet, réunis depuis tous les sites.
 La liste des liens se modifie dans `outils/dossiers.json` (format `site/page.html#ancre`) ;
+le sommaire, la date et les ancres (`partie-1`, `partie-2`…) sont ajoutés par `js/dossier.js` et `js/sommaire.js` ;
 chaque nuit, `outils/construire.py` trouve la version traduite de chaque page et ses vrais titres
 (`data/dossiers-XX.json`). Pour un nouveau dossier : l'ajouter à `dossiers.json` et copier
 `annonce.html` sous le nouveau nom, en changeant `data-dossier` et les textes de l'en-tête.
@@ -57,7 +58,7 @@ Les anciens « Mes pages » de chaque site sont repris automatiquement la premi�
 
 ## Contrôle de conformité aux chartes
 
-`outils/conformite.py` ouvre chaque page des 14 sites dans un vrai navigateur (écran mobile 320 px) et vérifie
+`outils/conformite.py` ouvre chaque page des 18 sites dans un vrai navigateur (écran mobile 320 px) et vérifie
 les règles mesurables de la page [Chartes](https://guide.montirsportif.com/chartes.html) : hiérarchie des titres,
 sommaires, navigation, accessibilité (axe-core, WCAG A/AA), mobile, éditorial (sources, vouvoiement, date),
 charte graphique. Résultat : `data/conformite.json` (score par site et par règle, liste des défauts), relancé

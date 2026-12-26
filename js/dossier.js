@@ -49,12 +49,12 @@
     fetch('data/dossiers-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
       var ds = (d.dossiers || []).filter(function (x) { return x.id === id; })[0]; if (!ds) throw 0;
       document.title = ds.titre + ' – Le guide MonTirSportif';
-      texte($('#d-intro'), ds.intro); texte($('#etat'), '');
+      texte($('#d-intro'), ds.intro); texte($('#etat'), window.MTS_V && MTS_V.maj ? MTS_V.maj(d.maj, lang) : '');
       var sc = $('#d-schema'); if (!sc) { sc = document.createElement('div'); sc.id = 'd-schema'; $('#d-groupes').parentNode.insertBefore(sc, $('#d-groupes')); }
       poser(sc, window.MTS_V ? MTS_V.schema(id, lang) : '');
       poser($('#d-titre'), (window.MTS_V ? MTS_V.p(id, 'pic h1-pic') : '') + esc(ds.titre));
-      poser($('#d-groupes'), ds.groupes.map(function (g) {
-        return '<section class="bloc"><h2>' + esc(g.titre) + '</h2><p class="sous">' + esc(g.sous) + '</p><ul class="pgs">' + g.liens.map(function (l) {
+      poser($('#d-groupes'), ds.groupes.map(function (g, i) {
+        return '<section class="bloc" id="partie-' + (i + 1) + '"><h2>' + esc(g.titre) + '</h2><p class="sous">' + esc(g.sous) + '</p><ul class="pgs">' + g.liens.map(function (l) {
           return '<li class="pg"><a class="pg-l" href="' + esc(l.u) + '"><span class="pg-s" style="--c:' + (C[l.s] || '#44546a') + '">' + esc((N[l.s] || [l.s])[li]) + '</span><b>' + esc(l.t) + '</b>' +
             (l.fr ? ' <span class="fr" title="' + esc(t[1]) + '">FR</span>' : '') + (l.p ? '<small>' + esc(l.p) + '</small>' : '') + '</a></li>';
         }).join('') + '</ul></section>';

@@ -103,7 +103,7 @@
     if (!$('#p-liste').getAttribute('data-h')) texte($('#etat'), T[lang][3]); eps = [];
     fetch('data/epreuves-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
       eps = d.epreuves || [];
-      texte($('#etat'), ''); rendre();
+      texte($('#etat'), window.MTS_V && MTS_V.maj ? MTS_V.maj(d.maj, lang) : ''); rendre();
       if (location.hash) { var e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); }
     }).catch(function () { $('#etat').textContent = T[lang][2]; });
   }

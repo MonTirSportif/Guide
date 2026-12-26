@@ -3,7 +3,7 @@
    ce que le navigateur construisait après le chargement :
    - l'accueil : textes de la langue, chiffres, date de mise à jour, dossiers, bloc « Rejoindre MonTirSportif »,
      parcours, sites, nouveautés et sommaire ;
-   - chaque dossier (annonce.html, lacher.html…) : titre, présentation, schéma et listes de liens ;
+   - chaque dossier (annonce.html, lacher.html…) : titre, présentation, date, sommaire, schéma et listes de liens ;
    - « Toutes les pages, par thème » : sommaire et pages rangées par thème ;
    - « Toutes les épreuves » : sommaire et épreuves rangées par discipline, avec leur numéro.
    La page s'affiche ainsi complète et ne bouge plus à l'ouverture ; les scripts ne réécrivent un bloc que si son contenu a changé.
@@ -32,8 +32,8 @@ const SORTES = {
     vides: ['q', 'logo'], avant: {}, verif: '#sites-liste'
   },
   dossier: {
-    scripts: ['js/visuels.js', 'js/dossier.js', 'js/favoris.js'],
-    blocs: ['d-titre', 'd-schema', 'd-groupes'], balises: [],
+    scripts: ['js/visuels.js', 'js/dossier.js', 'js/favoris.js', 'js/sommaire.js'],
+    blocs: ['d-titre', 'd-schema', 'd-groupes', 'd-somm'], balises: [],
     textes: ['retour', 'd-intro', 'etat'], vides: ['logo'], avant: { 'd-schema': 'd-groupes' }, verif: '#d-groupes'
   },
   epreuves: {

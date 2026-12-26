@@ -18,7 +18,8 @@ from playwright.sync_api import sync_playwright
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGUES = {'en', 'de', 'es', 'it', 'pt'}
-EXCLUES = {'404.html', 'offline.html', 'fav-pont.html'}
+EXCLUES = {'404.html', 'offline.html', 'fav-pont.html', 'donnees-pont.html', 'gtm.html'}  # pages techniques, jamais lues par un visiteur
+CITENT = {'chartes.html', 'chartes-conformite.html'}  # pages du guide qui citent les formules interdites pour les expliquer
 
 # Sites et couleur d'identité (charte graphique, proposition A retenue)
 SITES = [
@@ -26,8 +27,11 @@ SITES = [
     ('rifle', 'Carabine', '#12938a'), ('edt', 'École de tir', '#e5473d'), ('sq', 'SQ Air', '#0e7c86'),
     ('tar', 'TAR', '#1d3f8f'), ('handi', 'Handi', '#3d8f2a'), ('juge', 'Juge', '#c00d1e'), ('qcm', 'QCM', '#0369a1'), ('secu', 'Sécurité', '#7e6200'),
     ('club', 'Club', '#c4302b'), ('iau', 'Arbalète', '#8a4b16'), ('mlaic', 'Armes anciennes', '#556b2f'), ('prov', 'Prov', '#7a4fa8'),
-    ('actu', 'Actu', '#8a5f00'), ('thot', 'Thot', '#44546a'),
+    ('actu', 'Actu', '#8a5f00'), ('thot', 'Thot', '#44546a'), ('tsa', 'TSA', '#1377c5'),
 ]
+# Le site du club TSA a sa propre charte (tsa.montirsportif.com/charte.html), son pied de page et sa feuille de style :
+# ces deux règles du socle commun ne le concernent pas.
+HORS_SOCLE = {'tsa': {'pied', 'commune'}}
 
 # Règles : (id, famille, libellé, portée) — portée « page » ou « site »
 REGLES = [
@@ -236,7 +240,8 @@ def main():
                 if d['nh2'] >= 7:
                     noter('haut', d['haut'], page, '%d sections, pas de lien « Haut de page »' % d['nh2'])
                 noter('fil', d['fil'], page)
-                noter('pied', d['pied'], page)
+                if 'pied' not in HORS_SOCLE.get(sid, ()):
+                    noter('pied', d['pied'], page)
                 noter('evitement', d['evit'], page)
                 casses = []
                 for h in d['hrefs']:
@@ -264,10 +269,10 @@ def main():
                 noter('largeur', d['largeur'] <= 1, page, 'Dépasse de %d px (%s)' % (d['largeur'], d['large']))
                 noter('cibles', not d['petits'], page, '%d éléments trop petits : %s' % (len(d['petits']), ', '.join(d['petits'][:4])))
                 src = sorted(set(m.group(0) for m in SOURCES.finditer(d['texte'])))
-                if page == 'chartes.html':
-                    src = []  # la charte cite ces formules pour les interdire
+                if sid == 'guide' and page in CITENT:
+                    src = []  # ces pages citent les formules pour les interdire
                 noter('sources', not src, page, 'Trouvé : ' + ', '.join(src[:4]))
-                tu = TU.findall(d['texte'])
+                tu = [] if sid == 'guide' and page in CITENT else TU.findall(d['texte'])
                 noter('vous', len(tu) < 3, page, '%d formes de tutoiement (%s)' % (len(tu), ', '.join(sorted(set(t.lower() for t in tu)))))
                 noter('date', bool(MAJ.search(d['texte'])), page)
             pg.close()
@@ -287,6 +292,9 @@ def main():
                        'mouvement': 'Aucun style « prefers-reduced-motion »', 'focus': 'Aucun style de focus clavier',
                        'decl': 'Pas de lien « Accessibilité » dans le pied de page'}
             for r, ok in site_ok.items():
+                if r in HORS_SOCLE.get(sid, ()):
+                    site['regles'][r] = {'conformes': 0, 'concernees': 0, 'score': None}
+                    continue
                 site['regles'][r] = {'conformes': int(ok), 'concernees': 1, 'score': 100 if ok else 0}
                 if not ok:
                     site['defauts'].append({'page': '(tout le site)', 'regle': r, 'detail': details[r]})

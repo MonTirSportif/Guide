@@ -119,7 +119,7 @@
     if (!$('#p-themes').getAttribute('data-h')) texte($('#etat'), T[lang][3]); pages = [];
     fetch('data/pages-' + lang + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
       pages = (d.pages || []).filter(function (p) { return p.u.indexOf('://', 8) < 0; }).map(function (p, i) { p.i = i; p.th = theme(p); return p; });
-      texte($('#etat'), ''); rendre();
+      texte($('#etat'), window.MTS_V && MTS_V.maj ? MTS_V.maj(d.maj, lang) : ''); rendre();
       if (location.hash) { var e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); }
     }).catch(function () { $('#etat').textContent = T[lang][2]; });
   }

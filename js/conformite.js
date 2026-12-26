@@ -36,7 +36,7 @@
     var meilleur = sites.slice().sort(function (a, b) { return b.score - a.score; })[0];
     var partout = parRegle.filter(function (r) { return r.min === 100; }).length;
 
-    $('cf-resume').textContent = 'Score moyen des 14 sites : ' + moy + ' %. Le plus avancé est ' + meilleur.nom + ' (' + meilleur.score + ' %) ; la règle la moins respectée est « ' + parRegle[0].nom + ' ».';
+    $('cf-resume').textContent = 'Score moyen des ' + sites.length + ' sites : ' + moy + ' %. Le plus avancé est ' + meilleur.nom + ' (' + meilleur.score + ' %) ; la règle la moins respectée est « ' + parRegle[0].nom + ' ».';
     var t = $('cf-tuiles'); t.replaceChildren();
     [['Score moyen', moy + ' %'], ['Pages contrôlées', nb(pages)], ['Défauts relevés', nb(defauts)], ['Règles respectées partout', partout + ' sur ' + regles.length]].forEach(function (x) {
       var c = el('div', 'cf-tuile'); c.appendChild(el('span', 'cf-k', x[0])); c.appendChild(el('span', 'cf-v', x[1])); t.appendChild(c);

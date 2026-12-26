@@ -297,3 +297,7 @@ body.cherche .accueil{display:none}
 .ep-note{font-size:.85rem;color:var(--mut);margin:.6rem 0 0;max-width:46rem}
 
 .ap-act{text-align:right;margin:1.6rem 0 0;scroll-margin-top:5rem}.ap-act a{display:inline-block;padding:.7rem 0;font-size:.8rem;color:var(--mut)}
+/* Date de mise à jour des pages rédigées ; sommaires : liens d'au moins 44 px (charte mobile) */
+.maj{color:var(--mut);font-size:.82rem;margin:.6rem 0 0}
+.p-somm li,.somm li{margin:0}.p-somm a,.somm a{display:inline-flex;align-items:baseline;min-width:44px;min-height:44px;padding:.6rem 0;line-height:1.5}
+.p-somm a .s-pic{align-self:center}
