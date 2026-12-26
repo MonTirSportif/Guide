@@ -153,15 +153,17 @@
     liste('av-pages', p.pages, 'var(--av-n)'); liste('av-anc', p.anciennes, 'var(--av-h)'); $('av-entr-bloc').hidden = !p.entrainement; if (p.entrainement) liste('av-entr', p.entrainement, 'var(--av-h)');
     historiques(p.historiques);
     liste('av-outils', p.outils, 'var(--av-n)');
-    origine(); quand(p);
+    parSite();
   }
+  /* Le site choisi vaut pour les deux sections : provenance, et jours et heures. */
+  function parSite() { origine(); quand(); }
   /* D'où viennent les visiteurs : tous les sites réunis, ou le site choisi dans la liste. */
   function origine() {
-    var P = D.periodes[per], S = P.par_site || {}, se = $('av-qui'), pays = null; try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
-    $('av-qui-b').hidden = !P.par_site;
+    var P = D.periodes[per], S = P.par_site || {}, se = $('av-qui'), se2 = $('av-qui2'), pays = null; try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
+    $('av-qui-b').hidden = $('av-qui2-b').hidden = !P.par_site;
     if (qui && !S[qui]) qui = '';   /* site sans assez de visites sur cette période */
     var opt = function (h) { return tries(h).filter(function (s) { return S[s.site]; }).map(function (s) { return '<option value="' + esc(s.site) + '">' + esc(NOM[s.site] || s.site) + ' (' + n(v(s).visiteurs) + ' visiteurs)</option>'; }).join(''); };
-    se.innerHTML = '<option value="">Tous les sites réunis</option><optgroup label="Sites actuels">' + opt(false) + '</optgroup><optgroup label="Sites historiques">' + opt(true) + '</optgroup>'; se.value = qui;
+    se.innerHTML = '<option value="">Tous les sites réunis</option><optgroup label="Sites actuels">' + opt(false) + '</optgroup><optgroup label="Sites historiques">' + opt(true) + '</optgroup>'; se2.innerHTML = se.innerHTML; se.value = se2.value = qui;
     var site = qui && A.sites.find(function (s) { return s.site === qui; }), p = qui ? S[qui] : P, compare = site ? comparable(site) : ensemble();
     $('av-qui-n').textContent = site ? (compare ? '' : 'Pas encore de variation pour ce site sur cette durée : ' + evol(site).replace(/\.$/, '') + '.') + (v(site).visiteurs < 50 ? ' Peu de visiteurs : ces parts peuvent vite changer.' : '') : '';
     var q = p.prec || { sources: {}, pays: {}, appareils: {} };
@@ -171,9 +173,12 @@
     barres('av-src', s, compare);
     barres('av-pays', p.pays.map(function (x) { return [pays ? pays.of(x[0]) : x[0], x[1], q.pays[x[0]]]; }).concat(p.pays_autres && p.pays.length ? [['Autres pays', p.pays_autres, q.pays_autres]] : []), compare);
     barres('av-app', Object.keys(p.appareils).filter(function (k) { return APP[k]; }).map(function (k) { return [APP[k], p.appareils[k], q.appareils[k]]; }), compare);
-    $('com-visiteurs').classList.toggle('av-cache', !!qui);   /* ce commentaire porte sur tous les sites réunis */
+    ['com-visiteurs', 'com-quand'].forEach(function (i) { $(i).classList.toggle('av-cache', !!qui); });   /* ces commentaires portent sur tous les sites réunis */
   }
-  function quand(p) {
+  function quand() {
+    var P = D.periodes[per], p = qui && P.par_site[qui].heures ? P.par_site[qui] : P, site = qui && A.sites.find(function (s) { return s.site === qui; });
+    var nb = somme(p.heures, function (l) { return somme(l, function (x) { return x; }); });
+    $('av-qui2-n').textContent = site && nb < 200 ? 'Seulement ' + n(nb) + ' visites sur cette durée : le jour et l’heure les plus actifs peuvent vite changer.' : '';
     var h = p.heures, max = Math.max.apply(null, h.map(function (l) { return Math.max.apply(null, l); })) || 1;
     var add = function (a, b) { return a + b; }, tj = h.map(function (l) { return l.reduce(add, 0); }), th = h[0].map(function (_, i) { return somme(h, function (l) { return l[i]; }); }), tt = tj.reduce(add, 0);
     var bj = tj.indexOf(Math.max.apply(null, tj)), bh = th.indexOf(Math.max.apply(null, th));
@@ -211,7 +216,7 @@
       tout(); courbe(); if (D) hausse(); Array.prototype.forEach.call(document.querySelectorAll('[data-detail]'), function (e) { e.hidden = !D; });
     });
   }
-  $('av-qui').addEventListener('change', function () { qui = this.value; origine(); });
+  ['av-qui', 'av-qui2'].forEach(function (i) { $(i).addEventListener('change', function () { qui = this.value; parSite(); }); });
   charger().then(function () {
     var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; courbe(); } });
     document.querySelector('.av-per').addEventListener('click', function (e) { var b = e.target.closest('button[data-per]'); if (b) { per = b.dataset.per; tout(); } });
