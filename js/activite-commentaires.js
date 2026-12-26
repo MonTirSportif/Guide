@@ -154,7 +154,7 @@ window.mtsCommentairesSite = function (A, D, per, site, o) {
   /* Moteurs de recherche encore faibles sur un site actuel */
   if (!hist && f('Organic Search') < .15) {
     var rh = 0, th = 0; A.sites.forEach(function (s) { var x = s.groupe === 'historique' && P.par_site[s.site]; if (x) { rh += x.sources['Organic Search'] || 0; th += tot(x.sources); } });
-    C.visiteurs.push('Les ' + b('moteurs de recherche') + (f('Organic Search') < .01 ? ' n’amènent presque personne' : ' n’amènent que ' + pc(f('Organic Search')) + ' des visites') + (th ? ', contre ' + pc(rh / th) + ' des visites sur les sites historiques' : '') + '. C’est courant pour un site récent ; c’est aussi sa principale réserve de progression.');
+    C.visiteurs.push('Les ' + b('moteurs de recherche') + (f('Organic Search') < .01 ? ' n’amènent presque personne' : ' n’amènent que ' + pc(f('Organic Search')) + ' des visites') + (th ? ', contre ' + pc(rh / th) + ' des visites sur les sites historiques' : '') + '. À vérifier dans Search Console : ses pages sont-elles bien dans l’index de Google ?');
   } else if (!hist && f('Organic Search') >= .15 && tete !== 'Organic Search') C.visiteurs.push('Les ' + b('moteurs de recherche') + ' amènent déjà ' + pc(f('Organic Search')) + ' des visites : le site commence à être trouvé.');
   if (o.comparable(site)) { var m = window.mtsMouvement(S, T.prec && T.prec.sources, o); if (m) C.visiteurs.push(m); }
   /* Appareil : seulement si le site s'écarte de l'ensemble */
