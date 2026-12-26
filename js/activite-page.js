@@ -42,7 +42,7 @@
   function vari(a, b, avant) {
     if (!b || b < 5) return '';
     var x = signe(a, b), c = x.charAt(0) === '+' ? 'h' : x.charAt(0) === '−' ? 'b' : 's';
-    return ' <em class="av-v av-v-' + c + '" title="' + (avant || 'Période précédente') + ' : ' + n(b) + '">' + ({ h: '▲ ', b: '▼ ', s: '= ' })[c] + x + '</em>';
+    return ' <em class="av-v av-v-' + c + '" title="' + (avant || 'Période précédente') + ' : ' + n(b) + '">' + (c === 's' ? '= ' : '') + x + '</em>';
   }
   function vs(s, k) { return comparable(s) ? vari(v(s)[k], v(s)[k + '_prec']) : ''; }
   function vp(p, k) { var s = A.sites.find(function (x) { return x.site === p.s; }); return s && comparable(s) ? vari(p[k], p[k + '_prec']) : ''; }
