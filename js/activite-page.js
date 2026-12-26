@@ -51,9 +51,9 @@
 
   function tuiles() {
     var N = tries(false), H = tries(true), tn = somme(N, function (s) { return v(s).vues; }), th = somme(H, function (s) { return v(s).vues; });
-    var ok = ensemble(), vpr = function (s) { return v(s).vues_prec; }, first = N.concat(H).sort(function (a, b) { return v(b).vues - v(a).vues; })[0];
+    var okN = N.some(comparable), ok = ensemble(), vpr = function (s) { return v(s).vues_prec; }, first = N.concat(H).sort(function (a, b) { return v(b).vues - v(a).vues; })[0];
     var t = [['Pages vues, tous les sites', n(tn + th) + (ok ? vari(tn + th, somme(A.sites, vpr)) : ''), 'sur les ' + lib()],
-      ['Sites actuels', n(tn), 'pages vues' + (D ? ', par ' + n(D.periodes[per].visiteurs.actuels) + ' visiteurs' : '')],
+      ['Sites actuels', n(tn) + (okN ? vari(tn, somme(N, vpr)) : ''), 'pages vues' + (D ? ', par ' + n(D.periodes[per].visiteurs.actuels) + ' visiteurs' + (okN && D.periodes[per].prec ? vari(D.periodes[per].visiteurs.actuels, D.periodes[per].prec.visiteurs.actuels) : '') : '')],
       ['Sites historiques', n(th) + (ok ? vari(th, somme(H, vpr)) : ''), 'pages vues'],
       ['Le site le plus lu', esc(NOM[first.site] || first.site), n(v(first).vues) + ' pages vues' + vs(first, 'vues')],
       ['Le site actuel le plus lu', esc(NOM[N[0].site] || N[0].site), n(v(N[0]).vues) + ' pages vues' + vs(N[0], 'vues')],
@@ -192,6 +192,7 @@
       fetch('data/equivalences.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })]).then(function (r) {
       A = r[0]; D = r[1]; EQ = r[2];
       $('av-maj').textContent = 'Mis à jour le ' + jour(A.maj) + '. Les chiffres s’arrêtent à la veille.';
+      if (!A.sites[0].periodes['7'] || D && !D.periodes['7']) { document.querySelector('[data-per="7"]').hidden = true; if (per === '7') per = '30'; }
       tout(); courbe(); if (D) hausse(); Array.prototype.forEach.call(document.querySelectorAll('[data-detail]'), function (e) { e.hidden = !D; });
     });
   }

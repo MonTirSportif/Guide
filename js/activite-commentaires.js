@@ -28,7 +28,14 @@ window.mtsCommentaires = function (A, D, per, o) {
     else if (per === '120' && e2 !== null && e > .04 && e2 < -.04) x += ' Mais les 30 derniers jours reculent (' + evo(e2) + ') : la progression s’est arrêtée pour l’instant.';
     C.cles.push(x);
   }
-  if (tn && th) C.cles.push('Les sites actuels font ' + b(pc(tn / t)) + ' des pages vues. ' + (tn > th ? 'Ils sont maintenant plus lus que les sites historiques.' : tn / t > .3 ? 'Ils prennent une place importante à côté des sites historiques.' : 'Les sites historiques restent la principale porte d’entrée' + (per === '30' ? '.' : ' sur cette durée, car les sites actuels sont récents.')));
+  if (per === '7') {
+    var K = N.filter(function (s) { return comparable(s) && prec(s) >= 30; }).map(function (s) { return [nom(s), vues(s) / prec(s) - 1]; }).sort(function (a, c) { return c[1] - a[1]; });
+    var up = K.filter(function (x) { return x[1] > .15; }).slice(0, 3), dn = K.filter(function (x) { return x[1] < -.15; }).reverse().slice(0, 3);
+    var dire = function (L) { return L.map(function (x) { return b(x[0]) + ' (' + evo(x[1]) + ')'; }).join(', '); };
+    if (up.length) C.sites.push('Les plus fortes hausses de la semaine sur les sites actuels : ' + dire(up) + '.');
+    if (dn.length) C.sites.push('Les plus fortes baisses : ' + dire(dn) + '.' + ' Une semaine est courte : une fête, un match ou une publication suffit à changer le résultat.');
+  }
+  if (tn && th) C.cles.push('Les sites actuels font ' + b(pc(tn / t)) + ' des pages vues. ' + (tn > th ? 'Ils sont maintenant plus lus que les sites historiques.' : tn / t > .3 ? 'Ils prennent une place importante à côté des sites historiques.' : 'Les sites historiques restent la principale porte d’entrée' + (per === '30' || per === '7' ? '.' : ' sur cette durée, car les sites actuels sont récents.')));
   if (D && D.periodes[per].visiteurs.actuels >= 100) {
     var r = tn / D.periodes[per].visiteurs.actuels;
     C.cles.push('Un visiteur des sites actuels ouvre en moyenne ' + b(d1(r) + ' pages') + '. ' + (r >= 3 ? 'C’est le signe que l’on explore les sites, même si les visites de l’équipe gonflent un peu ce chiffre.' : r >= 2 ? 'Une partie des lecteurs poursuit la visite après la première page.' : 'Beaucoup de lecteurs repartent après la première page.'));
