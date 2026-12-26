@@ -71,3 +71,6 @@
 .sl-row{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;position:relative;max-width:66rem;margin:0 auto;padding:.4rem 1rem}.sl-row::-webkit-scrollbar{display:none}.sl-row a{flex:none;white-space:nowrap}.sl-row a[hidden]{display:none}
 .sl-bar .sl-prog{margin:0;border-radius:0;height:3px}main .av-sec[id]{scroll-margin-top:9rem}
 @media (prefers-reduced-motion:reduce){.sl-bar{transition:none}}@media print{.sl-bar,.sl-prog{display:none}}
+/* Choix du site dans « D'où viennent les visiteurs » */
+.av-qui-b label{font-weight:600;margin-right:.4rem}.av-qui-b select{font:inherit;font-size:1rem;min-height:44px;max-width:100%;padding:.3rem .8rem;border:1px solid var(--mut);border-radius:12px;background:var(--card);color:var(--txt)}
+.av-cache{display:none}#av-qui-n:empty{display:none}

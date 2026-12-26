@@ -9,7 +9,7 @@
   var SRC = { 'Organic Search': 'Moteurs de recherche', 'Direct': 'Accès direct', 'Referral': 'Liens depuis d’autres sites', 'Organic Social': 'Réseaux sociaux', 'AI Assistant': 'Assistants d’IA', 'Organic Video': 'Vidéos' };
   var APP = { mobile: 'Téléphone', desktop: 'Ordinateur', tablet: 'Tablette' };
   var EQ = {};   /* page d'un ancien site -> version à jour (data/equivalences.json) ; null : pas d'équivalent */
-  var A, D, per = '30', frais = '';
+  var A, D, qui = '', per = '30', frais = '';
   function $(i) { return document.getElementById(i); }
   function n(x) { return Number(x || 0).toLocaleString(FR); }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -143,22 +143,37 @@
     $('av-hist').innerHTML = '<table><thead><tr><th scope="col">Rang</th><th scope="col">Page</th><th scope="col">Visiteurs</th><th scope="col">Pages vues</th><th scope="col" class="av-eq">Version à jour</th></tr></thead><tbody>' +
       L.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><th scope="row"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><small>' + esc(NOM[p.s] || p.s) + '</small><div class="av-eq-tel"><b>Version à jour</b>' + aJour(p) + '</div></th><td class="tot">' + n(p.visiteurs) + vp(p, 'visiteurs') + '</td><td>' + n(p.vues) + vp(p, 'vues') + '</td><td class="av-eq">' + aJour(p) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
-  function barres(id, L) {
+  function barres(id, L, compare) {
+    if (!L.length) { $(id).innerHTML = '<p class="av-note">Pas encore assez de visites.</p>'; return; }
     var t = L.reduce(function (a, x) { return a + x[1]; }, 0), m = Math.max.apply(null, L.map(function (x) { return x[1]; }));
-    $(id).innerHTML = '<ul class="av-liste">' + L.map(function (x) { return '<li title="' + n(x[1]) + '"><div class="av-l">' + '<span>' + esc(x[0]) + '</span><span>' + pct(x[1], t) + (ensemble() ? vari(x[1], x[2]) : '') + '</span></div><i class="av-b" style="width:' + 100 * x[1] / m + '%"></i></li>'; }).join('') + '</ul>';
+    $(id).innerHTML = '<ul class="av-liste">' + L.map(function (x) { return '<li title="' + n(x[1]) + '"><div class="av-l">' + '<span>' + esc(x[0]) + '</span><span>' + pct(x[1], t) + (compare ? vari(x[1], x[2]) : '') + '</span></div><i class="av-b" style="width:' + 100 * x[1] / m + '%"></i></li>'; }).join('') + '</ul>';
   }
   function detail() {
-    var p = D.periodes[per], pays = null; try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
+    var p = D.periodes[per];
     liste('av-pages', p.pages, 'var(--av-n)'); liste('av-anc', p.anciennes, 'var(--av-h)'); $('av-entr-bloc').hidden = !p.entrainement; if (p.entrainement) liste('av-entr', p.entrainement, 'var(--av-h)');
     historiques(p.historiques);
     liste('av-outils', p.outils, 'var(--av-n)');
+    origine(); quand(p);
+  }
+  /* D'où viennent les visiteurs : tous les sites réunis, ou le site choisi dans la liste. */
+  function origine() {
+    var P = D.periodes[per], S = P.par_site || {}, se = $('av-qui'), pays = null; try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
+    $('av-qui-b').hidden = !P.par_site;
+    if (qui && !S[qui]) qui = '';   /* site sans assez de visites sur cette période */
+    var opt = function (h) { return tries(h).filter(function (s) { return S[s.site]; }).map(function (s) { return '<option value="' + esc(s.site) + '">' + esc(NOM[s.site] || s.site) + ' (' + n(v(s).visiteurs) + ' visiteurs)</option>'; }).join(''); };
+    se.innerHTML = '<option value="">Tous les sites réunis</option><optgroup label="Sites actuels">' + opt(false) + '</optgroup><optgroup label="Sites historiques">' + opt(true) + '</optgroup>'; se.value = qui;
+    var site = qui && A.sites.find(function (s) { return s.site === qui; }), p = qui ? S[qui] : P, compare = site ? comparable(site) : ensemble();
+    $('av-qui-n').textContent = site ? (compare ? '' : 'Pas encore de variation pour ce site sur cette durée : ' + evol(site).replace(/\.$/, '') + '.') + (v(site).visiteurs < 50 ? ' Peu de visiteurs : ces parts peuvent vite changer.' : '') : '';
     var q = p.prec || { sources: {}, pays: {}, appareils: {} };
     var grouper = function (o) { var s = {}; Object.keys(o).forEach(function (k) { var l = SRC[k] || 'Autres'; s[l] = (s[l] || 0) + o[k]; }); return s; };
     var s = grouper(p.sources), sq = grouper(q.sources), aut = s.Autres || 0; delete s.Autres;
     s = Object.keys(s).map(function (k) { return [k, s[k], sq[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); if (aut) s.push(['Autres', aut, sq.Autres]);
-    barres('av-src', s);
-    barres('av-pays', p.pays.map(function (x) { return [pays ? pays.of(x[0]) : x[0], x[1], q.pays[x[0]]]; }).concat(p.pays_autres ? [['Autres pays', p.pays_autres, q.pays_autres]] : []));
-    barres('av-app', Object.keys(p.appareils).filter(function (k) { return APP[k]; }).map(function (k) { return [APP[k], p.appareils[k], q.appareils[k]]; }));
+    barres('av-src', s, compare);
+    barres('av-pays', p.pays.map(function (x) { return [pays ? pays.of(x[0]) : x[0], x[1], q.pays[x[0]]]; }).concat(p.pays_autres && p.pays.length ? [['Autres pays', p.pays_autres, q.pays_autres]] : []), compare);
+    barres('av-app', Object.keys(p.appareils).filter(function (k) { return APP[k]; }).map(function (k) { return [APP[k], p.appareils[k], q.appareils[k]]; }), compare);
+    $('com-visiteurs').classList.toggle('av-cache', !!qui);   /* ce commentaire porte sur tous les sites réunis */
+  }
+  function quand(p) {
     var h = p.heures, max = Math.max.apply(null, h.map(function (l) { return Math.max.apply(null, l); })) || 1;
     var add = function (a, b) { return a + b; }, tj = h.map(function (l) { return l.reduce(add, 0); }), th = h[0].map(function (_, i) { return somme(h, function (l) { return l[i]; }); }), tt = tj.reduce(add, 0);
     var bj = tj.indexOf(Math.max.apply(null, tj)), bh = th.indexOf(Math.max.apply(null, th));
@@ -196,6 +211,7 @@
       tout(); courbe(); if (D) hausse(); Array.prototype.forEach.call(document.querySelectorAll('[data-detail]'), function (e) { e.hidden = !D; });
     });
   }
+  $('av-qui').addEventListener('change', function () { qui = this.value; origine(); });
   charger().then(function () {
     var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; courbe(); } });
     document.querySelector('.av-per').addEventListener('click', function (e) { var b = e.target.closest('button[data-per]'); if (b) { per = b.dataset.per; tout(); } });
