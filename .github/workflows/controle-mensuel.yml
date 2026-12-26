@@ -1,0 +1,40 @@
+name: Contrôle mensuel des sites (liens, traductions, chartes)
+on:
+  schedule:
+    - cron: "23 5 3 * *"   # le 3 du mois, après le contrôle de nuit des chartes
+  workflow_dispatch: {}
+  push:                    # essai à chaque changement du contrôle lui-même
+    paths:
+      - outils/controle_mensuel.py
+      - .github/workflows/controle-mensuel.yml
+permissions:
+  contents: read
+  issues: write
+concurrency: controle-mensuel
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Récupérer les sites (lecture seule, dépôts publics)
+        run: |
+          mkdir -p "$RUNNER_TEMP/sites"
+          for s in pistol prep rifle edt sq tar THOT handi juge Qcm Secu club iau MLAIC prov actu TSA; do
+            git clone -q --depth 1 "https://github.com/MonTirSportif/$s" "$RUNNER_TEMP/sites/$(echo $s | tr A-Z a-z)" || echo "::warning::$s non récupéré"
+          done
+      - name: Contrôle (outils/controle_mensuel.py)
+        id: controle
+        continue-on-error: true
+        run: python3 outils/controle_mensuel.py "$RUNNER_TEMP/sites" rapport.md
+      - name: Écrire le rapport dans une fiche GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETAT: ${{ steps.controle.outcome }}
+        run: |
+          T="Contrôle mensuel des sites"
+          [ "$ETAT" = success ] || echo "Le contrôle du $(date +%d/%m/%Y) a échoué : voir le journal de l'action." > rapport.md
+          n=$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title==\"$T\") | .number" | head -1)
+          if [ -z "$n" ]; then gh issue create --title "$T" --body-file rapport.md
+          else gh issue comment "$n" --body-file rapport.md; fi
+          [ "$ETAT" = success ]
