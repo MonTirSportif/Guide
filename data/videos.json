@@ -1,7 +1,7 @@
 {
- "genere": "2026-12-21T04:42:32Z",
+ "genere": "2026-12-28T12:30:01Z",
  "complet": true,
- "nombre": 354,
+ "nombre": 371,
  "videos": {
   "-CbXw8pCHH4": {
    "pages": [
@@ -29,12 +29,18 @@
   "-Jqi35aFAi4": {
    "pages": [
     "https://pistol.montirsportif.com/videotheque.html",
+    "https://pistol.montirsportif.com/morini-entretien.html",
     "https://pistol.montirsportif.com/pt/videotheque.html",
+    "https://pistol.montirsportif.com/pt/morini-entretien.html",
     "https://pistol.montirsportif.com/de/videotheque.html",
+    "https://pistol.montirsportif.com/de/morini-entretien.html",
     "https://pistol.montirsportif.com/es/videotheque.html",
+    "https://pistol.montirsportif.com/es/morini-entretien.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
+    "https://pistol.montirsportif.com/en/morini-entretien.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://pistol.montirsportif.com/it/morini-entretien.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -352,6 +358,18 @@
    "public": true,
    "integrable": true
   },
+  "2IY0fmtGtXw": {
+   "pages": [
+    "https://club.montirsportif.com/bruit.html"
+   ],
+   "titre": "Essai Tunnel de Tir",
+   "description": "Ceci est l'essai d'un prototype de Tunnel de Réduction Acoustique du choc de départ lors d'un tir à l'arme longue dans le cadre du Tir Sportif.  Cartouche utilisée pour cette vidéo : .308W\n\nLe résultat mesuré au sonomètre donne une atténuation de 7 dB entre le tir \"à nu\" et le tir \"en tunnel\".\n\n7 dB d'atténuation correspondent à une réduction par un facteur 5 de l'intensité du bruit.\n\nNous procédons à la fabrication d'autres modèles pour déterminer celui qui sera le plus efficace.",
+   "date": "2015-05-24T12:31:05Z",
+   "duree": "PT37S",
+   "miniature": "https://i.ytimg.com/vi/2IY0fmtGtXw/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "2So7WrB88Q8": {
    "pages": [
     "https://sq.montirsportif.com/videotheque.html"
@@ -474,6 +492,23 @@
    "public": true,
    "integrable": true
   },
+  "3bmerJEFlfg": {
+   "pages": [
+    "https://pistol.montirsportif.com/pardini-entretien.html",
+    "https://pistol.montirsportif.com/pt/pardini-entretien.html",
+    "https://pistol.montirsportif.com/de/pardini-entretien.html",
+    "https://pistol.montirsportif.com/es/pardini-entretien.html",
+    "https://pistol.montirsportif.com/en/pardini-entretien.html",
+    "https://pistol.montirsportif.com/it/pardini-entretien.html"
+   ],
+   "titre": "Pardini SP Disassembly/Reassembly",
+   "description": "This is the raw video showing the Pardini SP/HP Disassembly and Reassembly.\nPlease follow all safety rules.",
+   "date": "2016-03-07T20:03:46Z",
+   "duree": "PT4M",
+   "miniature": "https://i.ytimg.com/vi/3bmerJEFlfg/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "3k9oedJeNac": {
    "pages": [
     "https://pistol.montirsportif.com/videotheque.html",
@@ -515,6 +550,19 @@
    "public": true,
    "integrable": true
   },
+  "3tYVP8hwzY0": {
+   "pages": [
+    "https://pistol.montirsportif.com/videotheque.html",
+    "https://qcm.montirsportif.com/"
+   ],
+   "titre": "QCM tir sportif FFTir : les 20 questions expliquées en animations",
+   "description": "QCM tir sportif FFTir : les 20 questions expliquées en animations\n\nRévisez les 20 questions du QCM de tir sportif de la FFTir en une seule vidéo : 15 questions de sécurité et 5 de technique.\n\n🎯 S'entraîner au QCM : https://qcm.montirsportif.com\n\nSÉCURITÉ\n0:00 Transporter son arme jusqu'au stand\n2:34 Arme et munitions dans la même mallette ?\n3:58 Que faire en arrivant au stand ?\n5:20 Mettre une arme en sécurité : les 4 gestes\n7:05 Qu'est-ce qu'une arme approvisionnée ?\n8:38 Qu'est-ce qu'une arme ",
+   "date": "2026-12-26T16:34:03Z",
+   "duree": "PT31M48S",
+   "miniature": "https://i.ytimg.com/vi/3tYVP8hwzY0/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "4Fm76G1XMrU": {
    "pages": [
     "https://pistol.montirsportif.com/videotheque.html",
@@ -523,7 +571,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -1008,23 +1056,8 @@
   "8eKXJzF1d3A": {
    "pages": [
     "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html",
     "https://rifle.montirsportif.com/",
-    "https://rifle.montirsportif.com/pt/index.html",
-    "https://rifle.montirsportif.com/pt/epreuves/carabine-10m.html",
-    "https://rifle.montirsportif.com/de/index.html",
-    "https://rifle.montirsportif.com/de/epreuves/carabine-10m.html",
-    "https://rifle.montirsportif.com/es/index.html",
-    "https://rifle.montirsportif.com/es/epreuves/carabine-10m.html",
-    "https://rifle.montirsportif.com/epreuves/carabine-10m.html",
-    "https://rifle.montirsportif.com/en/index.html",
-    "https://rifle.montirsportif.com/en/epreuves/carabine-10m.html",
-    "https://rifle.montirsportif.com/it/index.html",
-    "https://rifle.montirsportif.com/it/epreuves/carabine-10m.html"
+    "https://rifle.montirsportif.com/epreuves/carabine-10m.html"
    ],
    "titre": "Tir sportif Technique de base de la carabine 10 m",
    "description": "",
@@ -1146,6 +1179,18 @@
    "public": true,
    "integrable": true
   },
+  "9pz0NrtypNE": {
+   "pages": [
+    "https://prep.montirsportif.com/materiel-equipement.html"
+   ],
+   "titre": "Qu'est ce que la digiscopie ? - Les trucs et astuces de Chassons TV (n°33)",
+   "description": "◯ Retrouvez plus de vidéos sur Chassons Magazine le premier magazine de chasse gratuit sur\n☛ http://www.chassons.com/ \n\n◯ Découvrez nos autres vidéos sur notre chaine YouTube:\n☛ https://www.youtube.com/channel/UCmHoTEBMQsBJmyXZA0FuU4g?sub_confirmation=1",
+   "date": "2014-12-10T14:49:00Z",
+   "duree": "PT2M42S",
+   "miniature": "https://i.ytimg.com/vi/9pz0NrtypNE/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "9qltmpDNX7Q": {
    "pages": [
     "https://pistol.montirsportif.com/videotheque.html",
@@ -1206,7 +1251,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -1435,12 +1480,7 @@
   },
   "CDd5_SAH7uE": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Tuto tir sur silhouettes métalliques",
    "description": "Nous espérons que ce tuto vous sera utile à la compréhension de cette discipline et qu'il vous donnera l'envie de la pratiquer. Les championnats tirés au TS 16 d'Aussac se passent toujours dans la bonne humeur. L'arbitrage y est festif !",
@@ -1472,6 +1512,18 @@
    "date": "2026-05-16T20:11:50Z",
    "duree": "PT1M54S",
    "miniature": "https://i.ytimg.com/vi/CPtvxUrZUps/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
+  "CWXTI8k7G4g": {
+   "pages": [
+    "https://club.montirsportif.com/bruit.html"
+   ],
+   "titre": "Comment arrêter le son ? - C'est pas sorcier",
+   "description": "Comment arrêter le son ? Jamy vous explique ! \nPour tout savoir sur le bruit: https://www.youtube.com/watch?v=IlhJcfKNk3I\nRetrouvez les émissions sur YouTube https://www.youtube.com/user/cestpassorcierftv\nSuivez-nous sur Facebook https://www.facebook.com/cestpassorcier/\net Twitter @cestpassorcier",
+   "date": "2016-12-21T13:25:51Z",
+   "duree": "PT55S",
+   "miniature": "https://i.ytimg.com/vi/CWXTI8k7G4g/maxresdefault.jpg",
    "public": true,
    "integrable": true
   },
@@ -1529,7 +1581,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -1739,7 +1791,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-choisir.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -1833,7 +1885,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -2086,6 +2138,18 @@
    "public": true,
    "integrable": true
   },
+  "HaGz5E53YGA": {
+   "pages": [
+    "https://club.montirsportif.com/bruit.html"
+   ],
+   "titre": "Mousses acoustiques : comment bien les utiliser (et éviter les pièges)",
+   "description": "3 leçons de base en absorption acoustique (tout comprendre sur l'AFR) https://youtu.be/v8FEuTxduC0\nLes seules mousses acoustiques qui fonctionnent https://youtu.be/-Mlv9tMssWI?si=JFluWhYZcHo9Yu9I\nMeilleur rapport qualité/prix de mousse sur Thomann https://www.thomann.fr/the_t.akustik_melamine_50_100_100_gray_4pcs.htm?offid=1&affid=2491&subid=mousses2026video\nMeilleur rapport qualité prix en Basotect https://www.panasorb.eu/lng/fr/mousse-en-basotect-plane-100x50x10cm-gris.html\nMeilleur rapport qu",
+   "date": "2026-03-12T09:49:05Z",
+   "duree": "PT16M33S",
+   "miniature": "https://i.ytimg.com/vi/HaGz5E53YGA/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "HgGvsm_VxJo": {
    "pages": [
     "https://pistol.montirsportif.com/videotheque.html",
@@ -2134,11 +2198,17 @@
   },
   "HlPMKysxCYY": {
    "pages": [
+    "https://pistol.montirsportif.com/pardini-entretien.html",
     "https://pistol.montirsportif.com/videotheque.html",
+    "https://pistol.montirsportif.com/pt/pardini-entretien.html",
     "https://pistol.montirsportif.com/pt/videotheque.html",
+    "https://pistol.montirsportif.com/de/pardini-entretien.html",
     "https://pistol.montirsportif.com/de/videotheque.html",
+    "https://pistol.montirsportif.com/es/pardini-entretien.html",
     "https://pistol.montirsportif.com/es/videotheque.html",
+    "https://pistol.montirsportif.com/en/pardini-entretien.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
+    "https://pistol.montirsportif.com/it/pardini-entretien.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
     "https://prep.montirsportif.com/materiel-crosse.html",
     "https://prep.montirsportif.com/pt/materiel-crosse.html",
@@ -2176,7 +2246,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-munitions.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -2414,7 +2484,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -2437,7 +2507,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -2479,12 +2549,7 @@
   },
   "KZ_9Z_pXBDo": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Detention d'armes Cerfa Cat B mode d'emploi par Bensport",
    "description": "Vous souhaitez faire votre 1ere acquisition : Ceci devrait vous aider...",
@@ -2548,7 +2613,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -2565,12 +2630,7 @@
   },
   "LHFIgpxh818": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Tir sportif Technique de base Pistolet 10m transition par le haut",
    "description": "L'une des meilleurs séquences de tir en pistolet 10m : encore cela dépende du style du style du tireur...\nIl est bien évident qu'un débutant bouge d'avantage que cette illustration; le respect de ses étapes est une des clefs de la réussite.",
@@ -2589,6 +2649,18 @@
    "date": "2026-10-24T14:37:30Z",
    "duree": "PT56S",
    "miniature": "https://i.ytimg.com/vi/LVpsPHeTi3Q/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
+  "LgGYaiCB-RM": {
+   "pages": [
+    "https://club.montirsportif.com/bruit.html"
+   ],
+   "titre": "🎙L'acoustique des salles : c'est quoi la réverbération ?",
+   "description": "Grâce à la forte médiatisation des sciences sur internet, on (le grand public) en sait souvent plus sur la théorie quantique à boucle que sur la réverbération des salles !\n\nDans cette vidéo on parle de la propagation du son dans les espaces clos et de l'utilité des traitements acoustiques sur les murs.\n\n============================\n============================\n\nN’hésitez pas à partager cette vidéo et à vous abonner à la chaîne. Pour être informés de la sortie de nos prochaines vidéos, n’oubliez ",
+   "date": "2020-03-08T17:00:05Z",
+   "duree": "PT9M",
+   "miniature": "https://i.ytimg.com/vi/LgGYaiCB-RM/maxresdefault.jpg",
    "public": true,
    "integrable": true
   },
@@ -2656,6 +2728,19 @@
    "public": true,
    "integrable": true
   },
+  "MdYSr0OSdqs": {
+   "pages": [
+    "https://pistol.montirsportif.com/videotheque.html",
+    "https://pistol.montirsportif.com/pardini-detente.html"
+   ],
+   "titre": "Pardini : régler sa détente en 7 étapes (K12, SP, HP)",
+   "description": "Pardini : régler sa détente en 7 étapes (K12, SP, HP) \n\nBossette, point dur, second temps, triggerstop : réglez la détente de votre Pardini dans le bon ordre, une vis à la fois. Pour les K12, SP, SP RF et HP.\n\n⚠️ Avant tout réglage : arme déchargée, chambre vérifiée, canon vers les cibles. Un quart de tour au plus, jamais de vis serrée à fond. Au moindre doute, montrez l'arme à un armurier.\n\n👉 Le tutoriel complet, à lire ou à écouter : https://pistol.montirsportif.com/pardini-detente.html\n\nChapi",
+   "date": "2026-12-24T20:38:04Z",
+   "duree": "PT3M34S",
+   "miniature": "https://i.ytimg.com/vi/MdYSr0OSdqs/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "Mk8RE4V3Qqs": {
    "pages": [
     "https://sq.montirsportif.com/videotheque.html"
@@ -2716,12 +2801,7 @@
   },
   "OFoQbwdy9HA": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Tir sportif Transition par le bas Pistolet 10m",
    "description": "Cette séquence de tir existe aussi bien que ne la conseil pas en premier ressort. En match elle permet de débloquer \"le doigt de bois\" (travail de l'index inhibé par le sentiment de la peur de manquer).",
@@ -3020,7 +3100,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-clics.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -3740,13 +3820,19 @@
   },
   "W-anmEemyXY": {
    "pages": [
+    "https://pistol.montirsportif.com/pardini-entretien.html",
     "https://pistol.montirsportif.com/videotheque.html",
+    "https://pistol.montirsportif.com/pt/pardini-entretien.html",
     "https://pistol.montirsportif.com/pt/videotheque.html",
+    "https://pistol.montirsportif.com/de/pardini-entretien.html",
     "https://pistol.montirsportif.com/de/videotheque.html",
+    "https://pistol.montirsportif.com/es/pardini-entretien.html",
     "https://pistol.montirsportif.com/es/videotheque.html",
+    "https://pistol.montirsportif.com/en/pardini-entretien.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
+    "https://pistol.montirsportif.com/it/pardini-entretien.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -3832,12 +3918,7 @@
   },
   "WzSazBQmw9Q": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Droits et obligations des éducateurs sportifs rémunérés",
    "description": "Vérifiez le niveau de compétence avant de salarier un intervenant...",
@@ -4031,7 +4112,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-munitions.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -4401,6 +4482,36 @@
    "public": true,
    "integrable": true
   },
+  "alix0fPQ39c": {
+   "pages": [
+    "https://pistol.montirsportif.com/videotheque.html",
+    "https://pistol.montirsportif.com/pardini-detente.html"
+   ],
+   "titre": "Pardini K12 : à quoi sert chaque vis de détente ?",
+   "description": "Pardini K12 : à quoi sert chaque vis de détente ? \n\nCP, PT, PA, CA, TS : voyez ce que change chaque vis de détente de la Pardini K12, dans un sens puis dans l'autre.\n\n⚠️ Avant tout réglage : arme déchargée et canon vers les cibles. Un quart de tour à la fois, puis un contrôle au peson. La vis CA se laisse à un spécialiste.\n\n👉 La page complète : https://pistol.montirsportif.com/pardini-detente.html\n\nChapitres\n0:00 Les trois moments de la détente\n0:30 Vis CP : course de la bossette\n0:54 Vis PT : d",
+   "date": "2026-12-24T20:36:10Z",
+   "duree": "PT2M40S",
+   "miniature": "https://i.ytimg.com/vi/alix0fPQ39c/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
+  "b2S6jajgsDo": {
+   "pages": [
+    "https://mlaic.montirsportif.com/videotheque.html",
+    "https://mlaic.montirsportif.com/pt/videotheque.html",
+    "https://mlaic.montirsportif.com/de/videotheque.html",
+    "https://mlaic.montirsportif.com/es/videotheque.html",
+    "https://mlaic.montirsportif.com/en/videotheque.html",
+    "https://mlaic.montirsportif.com/it/videotheque.html"
+   ],
+   "titre": "Les jeunes tireurs du championnat de France Armes anciennes",
+   "description": "Retrouvez trois jeunes tireurs Armes anciennes lors du 40e championnat de France à Chinon ! \n\nAvec la participation de Pascal Louis, Aymeline Sarda et Sébastien Sarda",
+   "date": "2022-07-10T14:15:02Z",
+   "duree": "PT2M33S",
+   "miniature": "https://i.ytimg.com/vi/b2S6jajgsDo/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "b4IMowlPdAU": {
    "pages": [
     "https://pistol.montirsportif.com/videotheque.html",
@@ -4479,7 +4590,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -4514,6 +4625,23 @@
    "date": "2016-04-05T09:31:38Z",
    "duree": "PT7M33S",
    "miniature": "https://i.ytimg.com/vi/bdHGbteN3P4/hqdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
+  "bdtQ2j7F3XY": {
+   "pages": [
+    "https://mlaic.montirsportif.com/videotheque.html",
+    "https://mlaic.montirsportif.com/pt/videotheque.html",
+    "https://mlaic.montirsportif.com/de/videotheque.html",
+    "https://mlaic.montirsportif.com/es/videotheque.html",
+    "https://mlaic.montirsportif.com/en/videotheque.html",
+    "https://mlaic.montirsportif.com/it/videotheque.html"
+   ],
+   "titre": "Armes de chasse : la poudre noire et les savoir-faire des armuriers",
+   "description": "Des premières armes à feu à la poudre noire, ce documentaire explore l’histoire des armes de chasse à travers celles et ceux qui les connaissent, les fabriquent, les règlent et les transmettent. En Sologne, chez les armuriers, dans les ateliers de munitions et au plus près des chasseurs, il montre comment les armes, les cartouches et les pratiques ont évolué au fil des siècles, entre précision du tir, choix des calibres, rechargement et conseils de terrain.\n\nLe film suit aussi la mémoire vivante",
+   "date": "2026-06-30T16:00:36Z",
+   "duree": "PT54M15S",
+   "miniature": "https://i.ytimg.com/vi/bdtQ2j7F3XY/maxresdefault.jpg",
    "public": true,
    "integrable": true
   },
@@ -4652,7 +4780,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -4694,7 +4822,7 @@
    "pages": [
     "https://thot.montirsportif.com/"
    ],
-   "titre": "Teaser Thot v6",
+   "titre": "Thot v6 : la bande-annonce | MonTirSportif",
    "description": "https://thot.montirsportif.com/\n\n\nABONNEZ VOUS: https://www.youtube.com/@MonTirSportif//?sub_confirmation=1\n\nPour faire connaitre notre passion du Tir Sportif\nhttps://www.montirsportif.fr/\net pour vos entrainements : https://entrainement.montirsportif.fr/\n\nInscription à la newsletter : https://entrainement.montirsportif.fr/ressources/newsletter",
    "date": "2026-11-26T13:33:22Z",
    "duree": "PT47S",
@@ -4787,7 +4915,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -4925,12 +5053,7 @@
   },
   "eHAiXkH4P_g": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Tir sur silhouettes métalliques : Le coaching",
    "description": "Pas facile de coacher ses premiers matchs. Quoi dire ? Comment le dire ? Quand le dire ?\nParfois on en dit trop et d'autre pas assez. Le coach doit comprendre les besoins de son tireur s'adapter à son niveau et lui apporter les informations utiles à sa performance.\nEspérant que ce support y contribuera...",
@@ -4996,7 +5119,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -5082,6 +5205,23 @@
    "public": true,
    "integrable": true
   },
+  "fb_0WTBv_GE": {
+   "pages": [
+    "https://mlaic.montirsportif.com/videotheque.html",
+    "https://mlaic.montirsportif.com/pt/videotheque.html",
+    "https://mlaic.montirsportif.com/de/videotheque.html",
+    "https://mlaic.montirsportif.com/es/videotheque.html",
+    "https://mlaic.montirsportif.com/en/videotheque.html",
+    "https://mlaic.montirsportif.com/it/videotheque.html"
+   ],
+   "titre": "Winning the World Championships in muzzle loading military rifle team",
+   "description": "József Nyitrai, Mihály Tar, Balázs Németh (Capandball) as Team Hungary winning the 50m muzzle loading military rifle team event (Enfield) at the 27th MLAIC World Championships of muzzle loading firearms. It took 16 years for me to get to the top of the podium... But staying there for 2 minutes with my mates worth it!",
+   "date": "2016-08-21T16:07:04Z",
+   "duree": "PT4M21S",
+   "miniature": "https://i.ytimg.com/vi/fb_0WTBv_GE/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "felTgeEpy4E": {
    "pages": [
     "https://sq.montirsportif.com/videotheque.html"
@@ -5137,6 +5277,23 @@
    "date": "2022-08-22T15:15:56Z",
    "duree": "PT14M52S",
    "miniature": "https://i.ytimg.com/vi/foEPHBmq_bg/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
+  "fu5xvdzg4iI": {
+   "pages": [
+    "https://mlaic.montirsportif.com/videotheque.html",
+    "https://mlaic.montirsportif.com/pt/videotheque.html",
+    "https://mlaic.montirsportif.com/de/videotheque.html",
+    "https://mlaic.montirsportif.com/es/videotheque.html",
+    "https://mlaic.montirsportif.com/en/videotheque.html",
+    "https://mlaic.montirsportif.com/it/videotheque.html"
+   ],
+   "titre": "2014 FFTir Armes Anciennes HD",
+   "description": "Les plus belles images de tir aux Armes Anciennes lors du championnat de France 2014",
+   "date": "2014-07-01T05:41:04Z",
+   "duree": "PT7M31S",
+   "miniature": "https://i.ytimg.com/vi/fu5xvdzg4iI/maxresdefault.jpg",
    "public": true,
    "integrable": true
   },
@@ -5312,7 +5469,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-munitions.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -5395,6 +5552,23 @@
    "date": "2024-11-20T09:21:55Z",
    "duree": "PT1M6S",
    "miniature": "https://i.ytimg.com/vi/hgysux4FDqU/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
+  "hicNenNWrE0": {
+   "pages": [
+    "https://mlaic.montirsportif.com/videotheque.html",
+    "https://mlaic.montirsportif.com/pt/videotheque.html",
+    "https://mlaic.montirsportif.com/de/videotheque.html",
+    "https://mlaic.montirsportif.com/es/videotheque.html",
+    "https://mlaic.montirsportif.com/en/videotheque.html",
+    "https://mlaic.montirsportif.com/it/videotheque.html"
+   ],
+   "titre": "MLAIC World Championships 2016 - 2nd Competition Day and Awarding Ceremony",
+   "description": "MLAIC World Championships 2016 - 2nd Competition Day and Awarding Ceremony\n27th Muzzle Loading World Championships, Hungary Results: http://mlaic.org/2016/08/18/27th-world-champs-1st-day-results-videos-pics/",
+   "date": "2016-08-17T21:34:29Z",
+   "duree": "PT9M20S",
+   "miniature": "https://i.ytimg.com/vi/hicNenNWrE0/maxresdefault.jpg",
    "public": true,
    "integrable": true
   },
@@ -5943,7 +6117,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -6049,7 +6223,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -6153,7 +6327,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -6297,6 +6471,23 @@
    "public": true,
    "integrable": true
   },
+  "nyaj2ou9DR8": {
+   "pages": [
+    "https://mlaic.montirsportif.com/videotheque.html",
+    "https://mlaic.montirsportif.com/pt/videotheque.html",
+    "https://mlaic.montirsportif.com/de/videotheque.html",
+    "https://mlaic.montirsportif.com/es/videotheque.html",
+    "https://mlaic.montirsportif.com/en/videotheque.html",
+    "https://mlaic.montirsportif.com/it/videotheque.html"
+   ],
+   "titre": "MLAIC World Championships 2016 - 1st Competition Day and Opening Ceremony",
+   "description": "MLAIC World Championships 2016 - 1st Competition Day and Opening Ceremony\n27th Muzzle Loading World Championships, Hungary",
+   "date": "2016-08-16T20:15:35Z",
+   "duree": "PT5M42S",
+   "miniature": "https://i.ytimg.com/vi/nyaj2ou9DR8/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "nzKG9e21Nqw": {
    "pages": [
     "https://pistol.montirsportif.com/videotheque.html",
@@ -6375,7 +6566,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -6488,22 +6679,7 @@
    "pages": [
     "https://pistol.montirsportif.com/infos-pratiques.html",
     "https://pistol.montirsportif.com/videotheque.html",
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/infos-pratiques.html",
-    "https://pistol.montirsportif.com/pt/videotheque.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/infos-pratiques.html",
-    "https://pistol.montirsportif.com/de/videotheque.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/infos-pratiques.html",
-    "https://pistol.montirsportif.com/es/videotheque.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/infos-pratiques.html",
-    "https://pistol.montirsportif.com/en/videotheque.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/infos-pratiques.html",
-    "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Clip regles securité du tir sportif",
    "description": "Bensport illustre les règles de sécurité sur la pas de tir 25m.\r\nwww.bensport.fr",
@@ -6701,7 +6877,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-choisir.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -6724,7 +6900,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -6751,6 +6927,23 @@
    "public": true,
    "integrable": true
   },
+  "s7Y3KiNQftE": {
+   "pages": [
+    "https://mlaic.montirsportif.com/videotheque.html",
+    "https://mlaic.montirsportif.com/pt/videotheque.html",
+    "https://mlaic.montirsportif.com/de/videotheque.html",
+    "https://mlaic.montirsportif.com/es/videotheque.html",
+    "https://mlaic.montirsportif.com/en/videotheque.html",
+    "https://mlaic.montirsportif.com/it/videotheque.html"
+   ],
+   "titre": "MLAIC World Championships 2016 - Final Competition Day, Awarding Ceremony and Gala",
+   "description": "MLAIC World Championships 2016 - Final Competition Day, Awarding Ceremony and Gala\n27th Muzzle Loading World Championships, Hungary",
+   "date": "2016-08-21T01:04:56Z",
+   "duree": "PT10M12S",
+   "miniature": "https://i.ytimg.com/vi/s7Y3KiNQftE/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
   "sg7aYYvNTe4": {
    "pages": [
     "https://pistol.montirsportif.com/videotheque.html",
@@ -6771,6 +6964,23 @@
    "date": "2023-04-09T03:57:35Z",
    "duree": "PT1M8S",
    "miniature": "https://i.ytimg.com/vi/sg7aYYvNTe4/maxresdefault.jpg",
+   "public": true,
+   "integrable": true
+  },
+  "slUFxOLFBiA": {
+   "pages": [
+    "https://mlaic.montirsportif.com/videotheque.html",
+    "https://mlaic.montirsportif.com/pt/videotheque.html",
+    "https://mlaic.montirsportif.com/de/videotheque.html",
+    "https://mlaic.montirsportif.com/es/videotheque.html",
+    "https://mlaic.montirsportif.com/en/videotheque.html",
+    "https://mlaic.montirsportif.com/it/videotheque.html"
+   ],
+   "titre": "30° MLAIC Muzzle loading Championship",
+   "description": "Live from Valeggio sul Mincio (VR), during the 30th Muzzle loaders associations International committee (MLAIC) World Muzzle Loading Championship, we interviewed Stefano Pedersoli, asking him for his impressions of the event.\n► Website: https://www.all4shooters.com/en/\n\n► Facebook: http://facebook.com/all4shooters.EN\n► Facebook: https://www.facebook.com/all4hunters/\n\n► Instagram: https://www.instagram.com/all4shooters/\n► Instagram: https://www.instagram.com/all4hunters_com/",
+   "date": "2024-09-02T09:47:13Z",
+   "duree": "PT2M49S",
+   "miniature": "https://i.ytimg.com/vi/slUFxOLFBiA/sddefault.jpg",
    "public": true,
    "integrable": true
   },
@@ -6939,7 +7149,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -7278,12 +7488,7 @@
   },
   "xT3hgZwTPwU": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Zone de bouger Zone de confiance",
    "description": "Si vous pensez que le bouger est un problème dans le tir sportif et jetez un œil la dessus !",
@@ -7370,7 +7575,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -7464,7 +7669,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-detente.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -7481,12 +7686,7 @@
   },
   "yJpGEu02biI": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Tir sportif Le coup de doigt",
    "description": "Découvrez ce qui ce passe quand la vision du \"dix\" se profil au bout de votre ligne de mire...\nLa suite sur www.bensport.fr",
@@ -7504,7 +7704,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-munitions.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
@@ -7580,12 +7780,7 @@
   },
   "z3MVWKiCKmo": {
    "pages": [
-    "https://pistol.montirsportif.com/bensport.html",
-    "https://pistol.montirsportif.com/pt/bensport.html",
-    "https://pistol.montirsportif.com/de/bensport.html",
-    "https://pistol.montirsportif.com/es/bensport.html",
-    "https://pistol.montirsportif.com/en/bensport.html",
-    "https://pistol.montirsportif.com/it/bensport.html"
+    "https://pistol.montirsportif.com/bensport.html"
    ],
    "titre": "Arbitrage du tir sur silhouettes métalliques",
    "description": "5 mn pour voir comment arbitrer le tir sur silhouettes métalliques.\nEspérant que cette vidéos soit utile au corps arbitrale et au releveurs....",
@@ -7690,7 +7885,7 @@
   },
   "zk8Mdnu64fA": {
    "pages": [
-    "https://prov.montirsportif.com/matchs-en-provence.html"
+    "https://prov.montirsportif.com/a-propos.html"
    ],
    "titre": "Présentation de Match en provence",
    "description": "https://www.montirsportif.com/classement-de-provence/\n\n🔔 Abonnez-vous : https://www.youtube.com/@MonTirSportif?sub_confirmation=1\n🎯 MonTirSportif, la passion du tir et du partage : https://pistol.montirsportif.com\n📩 La newsletter : https://entrainement.montirsportif.fr/ressources/newsletter 🌐 Les sites MonTirSportif\nPistolet ISSF : https://pistol.montirsportif.com\nCarabine ISSF : https://rifle.montirsportif.com\nÉcole de tir (7-14 ans) : https://edt.montirsportif.com\nSQ : https://sq.montirsportif",
@@ -7708,7 +7903,7 @@
     "https://pistol.montirsportif.com/es/videotheque.html",
     "https://pistol.montirsportif.com/en/videotheque.html",
     "https://pistol.montirsportif.com/it/videotheque.html",
-    "https://prep.montirsportif.com/materiel-arme.html",
+    "https://prep.montirsportif.com/materiel-arme-videos.html",
     "https://prep.montirsportif.com/pt/materiel-arme.html",
     "https://prep.montirsportif.com/de/materiel-arme.html",
     "https://prep.montirsportif.com/es/materiel-arme.html",
