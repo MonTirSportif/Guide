@@ -1,6 +1,6 @@
 {
-"date": "2026-12-27",
-"genere": "2026-12-27T11:06:13Z",
+"date": "2026-12-28",
+"genere": "2026-12-28T13:29:08Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -619,9 +619,9 @@
 "score": 100
 },
 "titres": {
-"conformes": 87,
+"conformes": 86,
 "concernees": 89,
-"score": 98
+"score": 97
 },
 "sommaire": {
 "conformes": 39,
@@ -859,6 +859,11 @@
 "page": "technique-exercices.html",
 "regle": "aria",
 "detail": "Certain ARIA roles must contain particular children : 1 élément(s), ex. .tabs; Zone défilante inaccessible au clavier : 1 élément(s), ex. #construire-exercices "
+},
+{
+"page": "technique-visee.html",
+"regle": "titres",
+"detail": "H2 puis H4 (« La visée au pistolet à 10 mètres, avec la voix »)"
 }
 ],
 "score": 99
@@ -3244,17 +3249,17 @@
 "id": "actu",
 "nom": "Actu",
 "couleur": "#8a5f00",
-"pages": 16,
+"pages": 19,
 "regles": {
 "h1": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "titres": {
-"conformes": 15,
-"concernees": 16,
-"score": 94
+"conformes": 18,
+"concernees": 19,
+"score": 95
 },
 "sommaire": {
 "conformes": 7,
@@ -3272,69 +3277,69 @@
 "score": 100
 },
 "fil": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "pied": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "evitement": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "liens": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "contraste": {
-"conformes": 15,
-"concernees": 16,
-"score": 94
+"conformes": 18,
+"concernees": 19,
+"score": 95
 },
 "alt": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "noms": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "aria": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "largeur": {
-"conformes": 15,
-"concernees": 16,
-"score": 94
+"conformes": 18,
+"concernees": 19,
+"score": 95
 },
 "cibles": {
-"conformes": 5,
-"concernees": 16,
-"score": 31
+"conformes": 8,
+"concernees": 19,
+"score": 42
 },
 "sources": {
-"conformes": 12,
-"concernees": 16,
-"score": 75
+"conformes": 14,
+"concernees": 19,
+"score": 74
 },
 "vous": {
-"conformes": 16,
-"concernees": 16,
+"conformes": 19,
+"concernees": 19,
 "score": 100
 },
 "date": {
-"conformes": 12,
-"concernees": 16,
-"score": 75
+"conformes": 15,
+"concernees": 19,
+"score": 79
 },
 "accent": {
 "conformes": 1,
@@ -3381,7 +3386,7 @@
 {
 "page": "22e-cdf-clubs-10m-narbonne.html",
 "regle": "sources",
-"detail": "Trouvé : d’après"
+"detail": "Trouvé : D’après, d’après"
 },
 {
 "page": "41e-cdf-ecoles-de-tir-2027-cnts.html",
@@ -3471,7 +3476,12 @@
 {
 "page": "index.html",
 "regle": "cibles",
-"detail": "3 éléments trop petits : L’annuaire des clubs, 49e Championnat de France 10/1, 22e Championnat de France des "
+"detail": "3 éléments trop petits : Régionaux, départementaux et o, L’annuaire des clubs, L’annuaire des ligues"
+},
+{
+"page": "ligues.html",
+"regle": "sources",
+"detail": "Trouvé : Source :"
 },
 {
 "page": "mode-d-emploi-calendrier.html",
@@ -3504,7 +3514,7 @@
 "detail": "3 éléments trop petits : L’essentiel en une minute, Lire un créneau, Chercher vos séries"
 }
 ],
-"score": 93
+"score": 94
 },
 {
 "id": "thot",
