@@ -1,6 +1,6 @@
 {
-"date": "2026-12-28",
-"genere": "2026-12-28T13:29:08Z",
+"date": "2026-12-29",
+"genere": "2026-12-29T12:23:15Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -619,9 +619,9 @@
 "score": 100
 },
 "titres": {
-"conformes": 86,
+"conformes": 83,
 "concernees": 89,
-"score": 97
+"score": 93
 },
 "sommaire": {
 "conformes": 39,
@@ -634,8 +634,8 @@
 "score": 95
 },
 "haut": {
-"conformes": 15,
-"concernees": 15,
+"conformes": 16,
+"concernees": 16,
 "score": 100
 },
 "fil": {
@@ -851,6 +851,11 @@
 "detail": "1 éléments trop petits : Effacer"
 },
 {
+"page": "scatt.html",
+"regle": "titres",
+"detail": "H2 puis H4 (« Bien ou moins bien ? Des courbes et des exercices, »)"
+},
+{
 "page": "simulateur-visee.html",
 "regle": "date",
 "detail": ""
@@ -859,6 +864,16 @@
 "page": "technique-exercices.html",
 "regle": "aria",
 "detail": "Certain ARIA roles must contain particular children : 1 élément(s), ex. .tabs; Zone défilante inaccessible au clavier : 1 élément(s), ex. #construire-exercices "
+},
+{
+"page": "technique-fondamentaux.html",
+"regle": "titres",
+"detail": "H2 puis H4 (« La position et le placement en animation, avec la  »)"
+},
+{
+"page": "technique-lacher.html",
+"regle": "titres",
+"detail": "H2 puis H4 (« Le lâcher au pistolet à 10 mètres, avec la voix »)"
 },
 {
 "page": "technique-visee.html",
