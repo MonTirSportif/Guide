@@ -1,6 +1,6 @@
 {
-"date": "2026-12-29",
-"genere": "2026-12-29T12:48:34Z",
+"date": "2026-12-30",
+"genere": "2026-12-30T11:59:51Z",
 "appareil": "mobile (Moto G Power simulé, réseau 4G lent)",
 "passages": 3,
 "sites": [
@@ -9,18 +9,18 @@
 "nom": "Le guide",
 "url": "https://guide.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1652,
-"lcp": 1652,
-"tbt": 114,
+"fcp": 1549,
+"lcp": 1549,
+"tbt": 54,
 "cls": 0.008,
-"si": 1674,
-"poids": 627
+"si": 1549,
+"poids": 628
 },
 "pistes": [],
 "echecs": []
@@ -30,71 +30,59 @@
 "nom": "Pistolet",
 "url": "https://pistol.montirsportif.com/",
 "notes": {
-"performance": 95,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1288,
-"lcp": 1357,
-"tbt": 238,
+"fcp": 1102,
+"lcp": 1436,
+"tbt": 127,
 "cls": 0,
-"si": 1964,
+"si": 1664,
 "poids": 998
 },
 "pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-}
-]
+"echecs": []
 },
 {
 "id": "prep",
 "nom": "Préparation",
 "url": "https://prep.montirsportif.com/",
 "notes": {
-"performance": 95,
+"performance": 98,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1721,
-"lcp": 1721,
-"tbt": 218,
+"fcp": 1695,
+"lcp": 1695,
+"tbt": 94,
 "cls": 0,
-"si": 2035,
+"si": 2267,
 "poids": 998
 },
 "pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-}
-]
+"echecs": []
 },
 {
 "id": "rifle",
 "nom": "Carabine",
 "url": "https://rifle.montirsportif.com/",
 "notes": {
-"performance": 97,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1566,
-"lcp": 1566,
-"tbt": 168,
+"fcp": 1523,
+"lcp": 1523,
+"tbt": 96,
 "cls": 0.003,
-"si": 1566,
+"si": 1523,
 "poids": 980
 },
 "pistes": [],
@@ -105,30 +93,25 @@
 "nom": "École de tir",
 "url": "https://edt.montirsportif.com/",
 "notes": {
-"performance": 95,
+"performance": 94,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1809,
-"lcp": 1809,
-"tbt": 216,
-"cls": 0,
-"si": 2446,
-"poids": 992
+"fcp": 1699,
+"lcp": 1699,
+"tbt": 94,
+"cls": 0.123,
+"si": 1699,
+"poids": 991
 },
 "pistes": [],
 "echecs": [
 {
-"id": "first-contentful-paint",
+"id": "cumulative-layout-shift",
 "categorie": "performance",
-"titre": "First Contentful Paint"
-},
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
+"titre": "Cumulative Layout Shift"
 }
 ]
 },
@@ -137,25 +120,25 @@
 "nom": "SQ Air",
 "url": "https://sq.montirsportif.com/",
 "notes": {
-"performance": 95,
+"performance": 86,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1667,
-"lcp": 1667,
-"tbt": 230,
-"cls": 0.011,
-"si": 2178,
+"fcp": 1567,
+"lcp": 1567,
+"tbt": 66,
+"cls": 0.261,
+"si": 1567,
 "poids": 971
 },
 "pistes": [],
 "echecs": [
 {
-"id": "total-blocking-time",
+"id": "cumulative-layout-shift",
 "categorie": "performance",
-"titre": "Total Blocking Time"
+"titre": "Cumulative Layout Shift"
 }
 ]
 },
@@ -164,17 +147,17 @@
 "nom": "TAR",
 "url": "https://tar.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1561,
-"lcp": 1561,
-"tbt": 141,
+"fcp": 1734,
+"lcp": 1734,
+"tbt": 56,
 "cls": 0.011,
-"si": 1561,
+"si": 1734,
 "poids": 960
 },
 "pistes": [],
@@ -185,17 +168,17 @@
 "nom": "Handi",
 "url": "https://handi.montirsportif.com/",
 "notes": {
-"performance": 97,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1573,
-"lcp": 1573,
-"tbt": 156,
+"fcp": 1702,
+"lcp": 1702,
+"tbt": 83,
 "cls": 0.003,
-"si": 1573,
+"si": 1702,
 "poids": 979
 },
 "pistes": [],
@@ -206,71 +189,59 @@
 "nom": "Juge",
 "url": "https://juge.montirsportif.com/",
 "notes": {
-"performance": 95,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1662,
-"lcp": 1662,
-"tbt": 212,
-"cls": 0,
-"si": 2312,
+"fcp": 1553,
+"lcp": 1553,
+"tbt": 68,
+"cls": 0.003,
+"si": 1553,
 "poids": 971
 },
 "pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-}
-]
+"echecs": []
 },
 {
 "id": "qcm",
 "nom": "QCM",
 "url": "https://qcm.montirsportif.com/",
 "notes": {
-"performance": 97,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1808,
-"lcp": 1808,
-"tbt": 141,
+"fcp": 1746,
+"lcp": 1746,
+"tbt": 48,
 "cls": 0.012,
-"si": 1808,
+"si": 1746,
 "poids": 1019
 },
 "pistes": [],
-"echecs": [
-{
-"id": "first-contentful-paint",
-"categorie": "performance",
-"titre": "First Contentful Paint"
-}
-]
+"echecs": []
 },
 {
 "id": "secu",
 "nom": "Sécurité",
 "url": "https://secu.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1630,
-"lcp": 1630,
-"tbt": 132,
+"fcp": 1723,
+"lcp": 1723,
+"tbt": 46,
 "cls": 0.003,
-"si": 1766,
+"si": 1723,
 "poids": 963
 },
 "pistes": [],
@@ -281,17 +252,17 @@
 "nom": "Club",
 "url": "https://club.montirsportif.com/",
 "notes": {
-"performance": 94,
+"performance": 95,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1570,
-"lcp": 1931,
-"tbt": 118,
+"fcp": 1516,
+"lcp": 1910,
+"tbt": 54,
 "cls": 0.123,
-"si": 1811,
+"si": 1516,
 "poids": 1031
 },
 "pistes": [],
@@ -308,44 +279,38 @@
 "nom": "Arbalète",
 "url": "https://iau.montirsportif.com/",
 "notes": {
-"performance": 94,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1549,
-"lcp": 1579,
-"tbt": 248,
-"cls": 0.003,
-"si": 2689,
+"fcp": 1523,
+"lcp": 1545,
+"tbt": 92,
+"cls": 0,
+"si": 2588,
 "poids": 856
 },
 "pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-}
-]
+"echecs": []
 },
 {
 "id": "mlaic",
 "nom": "Armes anciennes",
 "url": "https://mlaic.montirsportif.com/",
 "notes": {
-"performance": 96,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1647,
-"lcp": 1647,
-"tbt": 192,
+"fcp": 1564,
+"lcp": 1564,
+"tbt": 46,
 "cls": 0,
-"si": 2420,
+"si": 1564,
 "poids": 961
 },
 "pistes": [],
@@ -356,35 +321,25 @@
 "nom": "Prov",
 "url": "https://prov.montirsportif.com/",
 "notes": {
-"performance": 75,
+"performance": 78,
 "accessibility": 98,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1628,
-"lcp": 1628,
-"tbt": 206,
-"cls": 0.434,
-"si": 3451,
-"poids": 1107
+"fcp": 1561,
+"lcp": 1561,
+"tbt": 56,
+"cls": 0.495,
+"si": 2468,
+"poids": 983
 },
 "pistes": [],
 "echecs": [
 {
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-},
-{
 "id": "cumulative-layout-shift",
 "categorie": "performance",
 "titre": "Cumulative Layout Shift"
-},
-{
-"id": "speed-index",
-"categorie": "performance",
-"titre": "Speed Index"
 },
 {
 "id": "heading-order",
@@ -398,17 +353,17 @@
 "nom": "Actu",
 "url": "https://actu.montirsportif.com/",
 "notes": {
-"performance": 97,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1583,
-"lcp": 1583,
-"tbt": 172,
+"fcp": 1694,
+"lcp": 1694,
+"tbt": 42,
 "cls": 0.016,
-"si": 1583,
+"si": 1694,
 "poids": 961
 },
 "pistes": [],
@@ -419,27 +374,21 @@
 "nom": "Thot",
 "url": "https://thot.montirsportif.com/",
 "notes": {
-"performance": 94,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1558,
-"lcp": 1558,
-"tbt": 252,
+"fcp": 1518,
+"lcp": 1518,
+"tbt": 76,
 "cls": 0.033,
-"si": 1558,
+"si": 1518,
 "poids": 991
 },
 "pistes": [],
-"echecs": [
-{
-"id": "total-blocking-time",
-"categorie": "performance",
-"titre": "Total Blocking Time"
-}
-]
+"echecs": []
 }
 ]
 }
