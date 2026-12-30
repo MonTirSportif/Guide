@@ -124,6 +124,7 @@ def main():
     dep = H['videos_periode']
     if 'depart' not in R:
         R['depart'] = {i: max(0, V[i]['v'] - x) for i, x in dep['vues'].items() if i in V}
+    R['depart'] = {i: x for i, x in R['depart'].items() if i in V and V[i]['d'] < dep['du']}   # publiée depuis : départ à zéro
     releves = {date(k): x for k, x in R['videos'].items()}
     releves.setdefault(date(dep['du']) - UN, R['depart'])
     top = {}
@@ -137,11 +138,12 @@ def main():
             elif date(v['d']) > k:
                 gains[i] = v['v']
         ordre = sorted((i for i in gains if gains[i] > 0), key=lambda i: -gains[i])[:12]
-        top[str(per)] = {'depuis': (k + UN).isoformat(), 'videos': [[i, gains[i]] for i in ordre]}
+        neuves = [i for i, v in V.items() if date(v['d']) > dernier - per * UN]
+        top[str(per)] = {'depuis': (k + UN).isoformat(), 'videos': [[i, gains[i]] for i in ordre],
+                         'nouvelles': sorted(neuves, key=lambda i: -V[i]['v'])[:12]}
 
     toujours = sorted(V, key=lambda i: -V[i]['v'])[:12]
-    recentes = sorted(V, key=lambda i: V[i]['d'], reverse=True)[:12]
-    cites = {i for x in top.values() for i, _ in x['videos']} | set(toujours) | set(recentes)
+    cites = {i for x in top.values() for i, _ in x['videos']} | {i for x in top.values() for i in x['nouvelles']} | set(toujours)
     pubs = {}
     for v in V.values():
         pubs[v['d']] = pubs.get(v['d'], 0) + 1
@@ -150,8 +152,8 @@ def main():
         'maj': maintenant.strftime('%Y-%m-%dT%H:%M:%SZ'), 'debut': H['debut'], 'fin': dernier.isoformat(), 'historique_fin': H['fin'],
         'total': {'vues': int(st['viewCount']), 'abonnes': int(st['subscriberCount']), 'videos': len(V)},
         'vues': vues, 'abonnes': abo, 'publications': dict(sorted(pubs.items())),
-        'top': top, 'toujours': toujours, 'recentes': recentes, 'videos': {i: V[i] for i in sorted(cites)}})
-    print(f'{len(V)} vidéos publiques, {st["viewCount"]} vues, {st["subscriberCount"]} abonnés ; derniers jours : {vues[-4:]}, jusqu’au {dernier}')
+        'top': top, 'toujours': toujours, 'videos': {i: V[i] for i in sorted(cites)}})
+    print(f'{len(V)} vidéos publiques ({sum(v["v"] for v in V.values())} vues en les additionnant), {st["viewCount"]} vues, {st["subscriberCount"]} abonnés ; derniers jours : {vues[-4:]}, jusqu’au {dernier}')
 
 
 if __name__ == '__main__':
