@@ -1,5 +1,5 @@
-/* Guide MonTirSportif : pages « L'activité de la chaîne YouTube » (activite-youtube.html : chiffres clés, bilan)
-   et « YouTube en détail » (activite-youtube-detail.html), en français. Chaque page n'affiche que les parties qu'elle contient.
+/* Guide MonTirSportif : pages « L'activité de la chaîne YouTube » (activite-youtube.html : chiffres clés)
+   et ses sous-pages activite-youtube-….html (bilan, jours, mois, abonnes, videos, lire), en français. Chaque page n'affiche que les parties qu'elle contient.
    Données : data/youtube.json, refait chaque jour par outils/youtube.py (tâche youtube.yml). Aucun chiffre n'est écrit ici. */
 (function () {
   'use strict';
@@ -41,7 +41,7 @@
       ['Depuis l’ouverture', n(D.total.vues) + ' vues', pl(D.total.videos, 'vidéo publique', 'vidéos publiques')]];
     $('yt-tuiles').innerHTML = T.map(function (x) { return '<div class="av-tuile"><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('');
     var R = REGLES.filter(function (r) { var i = rang(r[0]); return i > g[0] && i < f[1]; }).map(function (r) { return r[1]; });
-    $('yt-regle').innerHTML = R.length ? 'À lire avec prudence : YouTube a changé sa façon de compter les vues ' + R.join(' et ') + ', pendant les périodes comparées. Une partie de la variation peut venir de là. <a href="activite-youtube-detail.html#lire-les-chiffres">En savoir plus</a>' : '';
+    $('yt-regle').innerHTML = R.length ? 'À lire avec prudence : YouTube a changé sa façon de compter les vues ' + R.join(' et ') + ', pendant les périodes comparées. Une partie de la variation peut venir de là. <a href="activite-youtube-lire.html">En savoir plus</a>' : '';
   }
 
   function echelle(max, min) {
@@ -127,7 +127,9 @@
   function liste(id, L, note, max) {
     if (!L.length) { $(id).innerHTML = '<p class="av-note">Aucune vidéo pour cette période.</p>'; return; }
     var m = L[0][1] || 1;
-    $(id).innerHTML = (note ? '<p class="av-note">' + note + '</p>' : '') + '<ol class="av-liste">' + L.slice(0, max || 10).map(function (x) { var v = D.videos[x[0]]; return '<li><div class="av-l"><a href="https://youtu.be/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(v.t) + '</a><span>' + n(x[1]) + '</span></div><small>Publiée le ' + jour(v.d, { day: 'numeric', month: 'short', year: 'numeric' }) + '</small><i class="av-b" style="--c:var(--av-n);width:' + 100 * x[1] / m + '%"></i></li>'; }).join('') + '</ol>';
+    var H = L.slice(0, max || 10).map(function (x) { var v = D.videos[x[0]]; return '<li><div class="av-l"><a href="https://youtu.be/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(v.t) + '</a><span>' + n(x[1]) + '</span></div><small>Publiée le ' + jour(v.d, { day: 'numeric', month: 'short', year: 'numeric' }) + '</small><i class="av-b" style="--c:var(--av-n);width:' + 100 * x[1] / m + '%"></i></li>'; });
+    $(id).innerHTML = (note ? '<p class="av-note">' + note + '</p>' : '') + '<ol class="av-liste">' + H.slice(0, 5).join('') + '</ol>' +
+      (H.length > 5 ? '<details class="av-det"><summary>Voir les suivantes</summary><ol class="av-liste" start="6">' + H.slice(5).join('') + '</ol></details>' : '');
   }
   function total(i) { return [i, D.videos[i].v]; }
   function videos() {
@@ -231,11 +233,12 @@
     Object.keys(C).forEach(function (k) { boite(k, 'Ce que disent ces chiffres', C[k]); });
   }
 
+  function graphes() { if ($('yt-jours')) jours(); if ($('yt-abo')) abonnes(); if ($('yt-mois')) parMois(); }
   function tout() {
     Array.prototype.forEach.call(document.querySelectorAll('.av-per button'), function (x) { x.setAttribute('aria-pressed', String(+x.dataset.per === per)); });
     Array.prototype.forEach.call(document.querySelectorAll('.av-lib'), function (x) { x.textContent = lib(); });
     if ($('yt-tuiles')) tuiles();
-    if ($('yt-jours')) { jours(); abonnes(); videos(); }
+    graphes(); if ($('yt-top')) videos();
     commenter();
     Array.prototype.forEach.call(document.querySelectorAll('a[data-yt-per]'), function (a) { a.href = a.getAttribute('href').split('?')[0] + '?periode=' + per; });   /* la période choisie suit d'une page à l'autre */
   }
@@ -243,9 +246,9 @@
     D = x; $('yt-maj').textContent = 'Relevé du ' + jour(D.maj.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) + '. Vues comptées jusqu’au ' + jour(D.fin) + ' ; ce dernier jour est provisoire.';
     var hf = jour(D.historique_fin, { day: 'numeric', month: 'long', year: 'numeric' }); Array.prototype.forEach.call(document.querySelectorAll('.yt-hf'), function (e) { e.textContent = hf; });
     var q0 = +(location.search.match(/[?&]periode=(\d+)/) || [])[1]; if ([7, 30, 120, 365].indexOf(q0) >= 0) per = q0;
-    tout(); if ($('yt-mois')) parMois(); if ($('com-bilan')) bilan();
-    document.querySelector('.av-per').addEventListener('click', function (e) { var q = e.target.closest('button[data-per]'); if (q) { per = +q.dataset.per; tout(); } });
-    var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; if ($('yt-jours')) { jours(); abonnes(); parMois(); } } });
+    tout(); if ($('com-bilan')) bilan();
+    if (document.querySelector('.av-per')) document.querySelector('.av-per').addEventListener('click', function (e) { var q = e.target.closest('button[data-per]'); if (q) { per = +q.dataset.per; tout(); } });
+    var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; graphes(); } });
     if (location.hash.length > 1) { var c = $(location.hash.slice(1)); if (c) c.scrollIntoView(); }
   }).catch(function (e) { console.warn(e); $('yt-maj').textContent = 'Les chiffres ne sont pas disponibles pour le moment. Réessayez un peu plus tard.'; });
 })();
