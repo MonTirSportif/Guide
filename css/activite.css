@@ -79,3 +79,4 @@
 .av-liens{margin:.4rem 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.4rem}.av-liens a{display:inline-block;padding:.6rem .2rem;font-weight:600}
 .av-leg i.tir{background:repeating-linear-gradient(90deg,var(--mut) 0 5px,transparent 5px 9px)}.av-leg i.pt{width:8px;height:8px;border-radius:50%;background:var(--txt);vertical-align:.05em}
 .av-int{display:block;margin:.2rem 0 .7rem;padding-left:.7rem;border-left:3px solid var(--av-n)}.av-pistes{margin:0;padding-left:1.1rem}.av-pistes li{margin:.45rem 0;max-width:46rem}
+.av-plus{justify-content:flex-start}.av-plus a{padding:.7rem 1.3rem;border:1px solid var(--txt);border-radius:99px;background:var(--txt);color:var(--card);text-decoration:none}

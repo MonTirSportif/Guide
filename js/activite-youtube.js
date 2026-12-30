@@ -1,4 +1,5 @@
-/* Guide MonTirSportif : page « L'activité de la chaîne YouTube » (activite-youtube.html), en français.
+/* Guide MonTirSportif : pages « L'activité de la chaîne YouTube » (activite-youtube.html : chiffres clés, bilan)
+   et « YouTube en détail » (activite-youtube-detail.html), en français. Chaque page n'affiche que les parties qu'elle contient.
    Données : data/youtube.json, refait chaque jour par outils/youtube.py (tâche youtube.yml). Aucun chiffre n'est écrit ici. */
 (function () {
   'use strict';
@@ -40,7 +41,7 @@
       ['Depuis l’ouverture', n(D.total.vues) + ' vues', pl(D.total.videos, 'vidéo publique', 'vidéos publiques')]];
     $('yt-tuiles').innerHTML = T.map(function (x) { return '<div class="av-tuile"><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('');
     var R = REGLES.filter(function (r) { var i = rang(r[0]); return i > g[0] && i < f[1]; }).map(function (r) { return r[1]; });
-    $('yt-regle').innerHTML = R.length ? 'À lire avec prudence : YouTube a changé sa façon de compter les vues ' + R.join(' et ') + ', pendant les périodes comparées. Une partie de la variation peut venir de là. <a href="#lire-les-chiffres">En savoir plus</a>' : '';
+    $('yt-regle').innerHTML = R.length ? 'À lire avec prudence : YouTube a changé sa façon de compter les vues ' + R.join(' et ') + ', pendant les périodes comparées. Une partie de la variation peut venir de là. <a href="activite-youtube-detail.html#lire-les-chiffres">En savoir plus</a>' : '';
   }
 
   function echelle(max, min) {
@@ -140,7 +141,7 @@
   function mot(e) { return e > .15 ? 'en nette hausse' : e > .04 ? 'en légère hausse' : e >= -.04 ? 'stables' : e >= -.15 ? 'en légère baisse' : 'en nette baisse'; }
   function d1(x) { return x.toLocaleString(FR, { maximumFractionDigits: 1 }); }
   function boite(id, titre, M) {
-    var el = $('com-' + id); el.hidden = !M.length;
+    var el = $('com-' + id); if (!el) return; el.hidden = !M.length;
     el.innerHTML = '<p class="av-com-t">' + titre + '</p><ul>' + M.map(function (x) { return '<li>' + x[0] + (x[1] ? '<span class="av-int"><b>Interprétation :</b> ' + x[1] + '</span>' : '') + '</li>'; }).join('') + '</ul>';
   }
   /* Jours forts des 12 derniers mois : plus de 2,5 fois la médiane des 30 jours d'avant ; un seul par série de deux semaines */
@@ -233,14 +234,18 @@
   function tout() {
     Array.prototype.forEach.call(document.querySelectorAll('.av-per button'), function (x) { x.setAttribute('aria-pressed', String(+x.dataset.per === per)); });
     Array.prototype.forEach.call(document.querySelectorAll('.av-lib'), function (x) { x.textContent = lib(); });
-    tuiles(); jours(); abonnes(); videos(); commenter();
+    if ($('yt-tuiles')) tuiles();
+    if ($('yt-jours')) { jours(); abonnes(); videos(); }
+    commenter();
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-yt-per]'), function (a) { a.href = a.getAttribute('href').split('?')[0] + '?periode=' + per; });   /* la période choisie suit d'une page à l'autre */
   }
   fetch('data/youtube.json?d=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (x) {
     D = x; $('yt-maj').textContent = 'Relevé du ' + jour(D.maj.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) + '. Vues comptées jusqu’au ' + jour(D.fin) + ' ; ce dernier jour est provisoire.';
     var hf = jour(D.historique_fin, { day: 'numeric', month: 'long', year: 'numeric' }); Array.prototype.forEach.call(document.querySelectorAll('.yt-hf'), function (e) { e.textContent = hf; });
-    tout(); parMois(); bilan();
+    var q0 = +(location.search.match(/[?&]periode=(\d+)/) || [])[1]; if ([7, 30, 120, 365].indexOf(q0) >= 0) per = q0;
+    tout(); if ($('yt-mois')) parMois(); if ($('com-bilan')) bilan();
     document.querySelector('.av-per').addEventListener('click', function (e) { var q = e.target.closest('button[data-per]'); if (q) { per = +q.dataset.per; tout(); } });
-    var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; jours(); abonnes(); parMois(); } });
+    var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; if ($('yt-jours')) { jours(); abonnes(); parMois(); } } });
     if (location.hash.length > 1) { var c = $(location.hash.slice(1)); if (c) c.scrollIntoView(); }
   }).catch(function (e) { console.warn(e); $('yt-maj').textContent = 'Les chiffres ne sont pas disponibles pour le moment. Réessayez un peu plus tard.'; });
 })();
