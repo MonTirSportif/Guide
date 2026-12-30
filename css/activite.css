@@ -74,3 +74,8 @@
 /* Choix du site dans « D'où viennent les visiteurs » */
 .av-qui-b label{font-weight:600;margin-right:.4rem}.av-qui-b select{font:inherit;font-size:1rem;min-height:44px;max-width:100%;padding:.3rem .8rem;border:1px solid var(--mut);border-radius:12px;background:var(--card);color:var(--txt)}
 #av-qui-n:empty,#av-qui2-n:empty{display:none}
+
+/* Sous-page « L'activité de la chaîne YouTube » (activite-youtube.html) */
+.av-liens{margin:.4rem 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.4rem}.av-liens a{display:inline-block;padding:.6rem .2rem;font-weight:600}
+.av-leg i.tir{background:repeating-linear-gradient(90deg,var(--mut) 0 5px,transparent 5px 9px)}.av-leg i.pt{width:8px;height:8px;border-radius:50%;background:var(--txt);vertical-align:.05em}
+
