@@ -196,7 +196,7 @@
     $('yt-pistes').innerHTML = S.map(function (x) { return '<li>' + x + '</li>'; }).join(''); $('yt-pistes-b').hidden = !S.length;
   }
   function commenter() {
-    var C = { 'chiffres-cles': [], 'vues-par-jour': [], mois: [], abonnes: [], 'videos-vues': [] }, V = vues(0), P = vues(1), f = fen(0), g = fen(1), a = som(V), av = som(P);
+    var C = { 'chiffres-cles': [], 'vues-par-jour': [], mois: [], pubs: [], abonnes: [], 'videos-vues': [], neuf: [], toujours: [] }, V = vues(0), P = vues(1), f = fen(0), g = fen(1), a = som(V), av = som(P);
     if (ok() && av) {
       var e = a / av - 1, em = med(V) / med(P) - 1, x = 'Les vues sont ' + b(mot(e)) + ' sur ' + duree() + ' (' + signe(a, av) + '), et un jour ordinaire passe de ' + n(med(P)) + ' à ' + n(med(V)) + ' vues (' + signe(med(V), med(P)) + ').';
       C['chiffres-cles'].push([x, e > .15 && em < .05 ? 'la hausse vient de quelques journées fortes, pas d’un public plus large au quotidien.' : e > .04 && em > .04 ? 'la hausse ne tient pas qu’à quelques journées fortes : le public de tous les jours grandit aussi.' + (per === 7 ? ' Une semaine reste courte pour conclure.' : '') : e < -.04 && em > -.04 ? 'le public régulier tient bon ; ce sont surtout les journées fortes qui manquent.' : e < -.04 ? 'la baisse touche aussi les jours ordinaires : ce n’est pas seulement l’absence d’une vidéo à succès.' : 'l’activité est au même niveau qu’avant.']);
@@ -222,6 +222,10 @@
     else if (E) C.mois.push(['Le mois en cours vient de commencer : il est trop tôt pour le comparer.']);
     var an = (E && E.nj > 6 ? E : der), ap = L.find(function (x) { return x.m === (an.m.slice(0, 4) - 1) + an.m.slice(4); });
     if (ap) C.mois.push(['Par rapport à ' + nm(ap.m) + ', les vues par jour ' + (pj(an) >= pj(ap) ? 'sont multipliées par ' + b(d1(pj(an) / pj(ap))) : 'reculent de ' + b(Math.round(100 - 100 * pj(an) / pj(ap)) + ' %')) + '.', (pj(an) > pj(ap) ? 'comparer au même mois écarte l’effet de la saison : la chaîne a changé d’échelle en un an.' : 'comparer au même mois écarte l’effet de la saison : le recul est réel.') + (ap.m < '2026-09' && an.m >= '2026-08' ? ' Le changement de comptage du 27 août 2026 y a peut-être contribué.' : '')]);
+    var LP = L.concat(E ? [E] : []).slice(-24), mp = LP.slice().sort(function (x, y) { return y.p - x.p; })[0], moy = som(L.map(function (x) { return x.p; })) / L.length;
+    C.pubs.push(['Le mois avec le plus de publications est ' + b(nm(mp.m)) + ' (' + n(mp.p) + ' vidéos), pour ' + n(moy) + ' par mois en général.', mp.enc ? 'le rythme actuel est exceptionnel. Il sera difficile à tenir, et les vues pourraient suivre sa retombée.' : 'la chaîne publie par vagues plus que de façon régulière.']);
+    var fo = L.filter(function (x) { return x.p > moy; }), fa = L.filter(function (x) { return x.p <= moy; });
+    if (fo.length > 2 && fa.length > 2) { var vf = med(fo.map(pj)), vv = med(fa.map(pj)); C.pubs.push(['Les mois où la chaîne publie plus que d’habitude font en général ' + b(n(vf) + ' vues par jour') + ', contre ' + n(vv) + ' les autres mois.', vf > vv * 1.15 ? 'les deux courbes vont dans le même sens, sans que l’une prouve l’autre : la saison joue aussi.' : 'publier beaucoup ne suffit pas : l’écart est faible ou inversé.']); }
     var T = D.top[per], X = T.videos.slice(0, 10), neuf = X.filter(function (x) { return D.videos[x[0]].d >= T.depuis; }).length, nt = X.length;
     if (nt > 4) {
       C['videos-vues'].push([b(neuf + ' des ' + nt) + ' vidéos en tête depuis le ' + jour(T.depuis) + ' ont été publiées depuis cette date.', neuf >= nt * .6 ? 'l’activité récente vient surtout des nouveautés. Elle peut retomber quand les publications ralentissent.' : neuf <= nt * .3 ? 'les vidéos plus anciennes continuent de porter la chaîne, ce qui est solide.' : 'les nouveautés et les vidéos plus anciennes se partagent les vues.']);
@@ -230,6 +234,10 @@
       var court = X.filter(function (x) { return D.videos[x[0]].s <= 60; }).length;
       C['videos-vues'].push([b(court + ' des ' + nt) + ' vidéos en tête durent une minute ou moins.', court >= nt * .6 ? 'les formats très courts dominent le classement. Ils font découvrir la chaîne, mais une vue y compte dès la première image.' : court <= nt * .3 ? 'les vidéos plus longues tiennent leur place, ce qui convient à un contenu pédagogique.' : 'formats courts et vidéos plus longues se complètent.']);
     }
+    var Z = T.nouvelles, tz = som(Z.map(function (i) { return D.videos[i].v; }));
+    if (Z.length > 1) C.neuf.push(['La plus vue des nouvelles vidéos est « ' + esc(D.videos[Z[0]].t.trim()) + ' », avec ' + b(n(D.videos[Z[0]].v) + ' vues') + '. Les ' + Z.length + ' premières en réunissent ' + n(tz) + ', sur ' + n(pubs(f[0], f[1])) + ' vidéos publiées.', D.videos[Z[0]].v > tz * .3 ? 'une seule vidéo tire les nouveautés. Reprendre son sujet ou son format est une piste.' : 'le succès se partage entre plusieurs nouveautés.' + (per <= 30 ? ' Les plus récentes n’ont pas encore eu le temps d’être vues.' : '')]);
+    var U = D.toujours.slice(0, 10), an1 = iso(D.vues.length - 365), rec = U.filter(function (i) { return D.videos[i].d >= an1; }).length;
+    C.toujours.push(['La vidéo la plus vue est « ' + esc(D.videos[U[0]].t.trim()) + ' », avec ' + b(n(D.videos[U[0]].v) + ' vues') + '. ' + b(rec + ' des ' + U.length) + ' premières ont moins d’un an.', rec >= 5 ? 'les vidéos récentes prennent vite le dessus : la chaîne progresse.' : rec >= 2 ? 'des vidéos récentes rejoignent déjà les plus anciennes, ce qui est bon signe.' : 'les anciennes vidéos portent encore la chaîne. Les nouvelles n’ont pas eu autant de temps pour accumuler des vues.']);
     Object.keys(C).forEach(function (k) { boite(k, 'Ce que disent ces chiffres', C[k]); });
   }
 

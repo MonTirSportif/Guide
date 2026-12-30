@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" data-mts-site="guide">
+<head>
+<meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
+<script>window.goatcounter={path:function(p){return location.host+p}};</script><script data-goatcounter="https://montirsportif.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D’où viennent les visiteurs, activité des sites – Le guide MonTirSportif</title>
+<meta name="description" content="Les sites MonTirSportif. Comment ils arrivent, depuis quel pays et sur quel appareil. Mise à jour chaque nuit.">
+<link rel="canonical" href="https://guide.montirsportif.com/activite-visiteurs.html">
+<meta property="og:title" content="D’où viennent les visiteurs, activité des sites – Le guide MonTirSportif">
+<meta property="og:description" content="Les sites MonTirSportif. Comment ils arrivent, depuis quel pays et sur quel appareil. Mise à jour chaque nuit.">
+<meta property="og:url" content="https://guide.montirsportif.com/activite-visiteurs.html">
+<meta property="og:image" content="https://guide.montirsportif.com/img/partage-accueil.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="img/coeur.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/guide.css?v=39">
+<link rel="stylesheet" href="css/activite.css?v=17">
+<link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
+</head>
+<body data-parent="activite.html" data-parent-titre="L’activité des sites">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="./"><img id="logo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
+</header>
+<main id="contenu">
+  <section class="hero">
+    <h1>D’où viennent les visiteurs</h1>
+    <p class="lead">Les sites MonTirSportif. Comment ils arrivent, depuis quel pays et sur quel appareil.</p>
+    <div class="av-per" role="group" aria-label="Période"><button type="button" data-per="7" aria-pressed="false">7 jours</button><button type="button" data-per="30" aria-pressed="true">30 jours</button><button type="button" data-per="120" aria-pressed="false">120 jours</button><button type="button" data-per="365" aria-pressed="false">12 mois</button></div>
+    <p class="av-note" id="av-maj" aria-live="polite">Chargement des chiffres…</p>
+    <noscript><p>Cette page a besoin de JavaScript pour afficher les chiffres.</p></noscript>
+  </section>
+  <nav class="sl av-pages" aria-label="Les pages sur l’activité des sites"><ol><li><a data-av-per href="activite.html">Chiffres clés</a></li><li><a data-av-per href="activite-sites.html">Site par site</a></li><li><a data-av-per href="activite-mois.html">Mois par mois</a></li><li><a data-av-per href="activite-pages.html">Les pages</a></li><li><a data-av-per href="activite-anciens.html">Les anciens sites</a></li><li><a data-av-per href="activite-outils.html">Les outils</a></li><li><a data-av-per href="activite-visiteurs.html" aria-current="page">Les visiteurs</a></li><li><a data-av-per href="activite-quand.html">Quand</a></li><li><a data-av-per href="activite-lire.html">Lire les chiffres</a></li><li><a href="activite-youtube.html">YouTube</a></li></ol></nav>
+  <section class="av-sec" id="visiteurs" data-detail>
+    <p>Sur les <span class="av-lib">30 derniers jours</span>. Le pourcentage est la part du total ; ▲ ▼ indique si le nombre lui-même monte ou baisse.</p><p class="av-qui-b" id="av-qui-b" hidden><label for="av-qui">Choisir le site</label> <select id="av-qui"></select></p><p class="av-note" id="av-qui-n" role="status"></p>
+  </section>
+  <section class="av-sec" id="provenance" data-detail>
+    <h2>Comment ils arrivent</h2>
+    <div class="av-carte" id="av-src"></div>
+    <aside class="av-com" id="com-src" aria-label="Commentaire" hidden></aside>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="pays" data-detail>
+    <h2>Depuis quel pays</h2>
+    <div class="av-carte"><div id="av-pays"></div><p class="av-note">La Chine et Singapour ne sont pas comptés : ces visites viennent presque toutes de robots. C’est aussi le cas d’une partie des visites des États-Unis, qui restent comptées.</p></div>
+    <aside class="av-com" id="com-pays" aria-label="Commentaire" hidden></aside>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+  <section class="av-sec" id="appareils" data-detail>
+    <h2>Sur quel appareil</h2>
+    <div class="av-carte" id="av-app"></div>
+    <aside class="av-com" id="com-app" aria-label="Commentaire" hidden></aside>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
+</main>
+<footer class="pied">
+  <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
+  <p class="foot-links ap-lien"><a href="a-propos.html">À propos du guide</a> · <a class="lien-discret" href="chartes.html">Chartes</a></p>
+</footer>
+<script src="js/usagers.js?v=1" defer></script>
+<script src="js/activite-commentaires.js?v=5" defer></script>
+<script src="js/activite-page.js?v=15" defer></script>
+<script src="js/favoris.js?v=5"></script>
+<script src="js/sites-menu.js?v=6"></script>
+<script src="js/fil.js?v=3" defer></script>
+<script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
+</body>
+</html>

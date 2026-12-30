@@ -82,3 +82,5 @@
 .av-pages{margin:0 auto 1rem}.av-pages ol{justify-content:center;margin:0}.av-pages+.av-sec{margin-top:1rem}
 .av-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6rem;margin-top:.8rem}
 .av-choix a{display:block;padding:.9rem 1.1rem;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--av-n);border-radius:12px;color:var(--txt);text-decoration:none}.av-choix a:hover{border-color:var(--txt)}.av-choix b{display:block;font-size:1.05rem}.av-choix span{color:var(--mut);font-size:.9rem}
+.av-h2{margin-top:2.4rem}.av-suite[hidden]{display:none}
+.av-pile{display:grid;gap:.6rem}

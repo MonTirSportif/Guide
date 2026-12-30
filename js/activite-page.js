@@ -1,4 +1,5 @@
-/* Guide MonTirSportif : page « L'activité des sites » (activite.html), en français.
+/* Guide MonTirSportif : page « L'activité des sites » (activite.html) et ses sous-pages activite-….html
+   (sites, mois, pages, anciens, outils, visiteurs, quand, lire), en français. Chaque page n'affiche que les blocs qu'elle contient.
    Données refaites chaque nuit depuis Google Analytics par prep/.github/scripts/activite.py :
    activite.json (sites, langues, mois) et activite-detail.json (pages, outils, provenance, pays, appareils, heures). */
 (function () {
@@ -64,6 +65,7 @@
   }
 
   function courbe() {
+    if (!$('av-courbe')) return;
     var mois = A.mois.slice(), S = [false, true].map(function (h) { return A.mois.map(function (_, i) { return somme(A.sites, function (s) { return hist(s) === h ? s.mois[i] || 0 : 0; }); }); });
     var part = D && D.mois_en_cours && D.mois_en_cours.jusquau.slice(0, 7) === D.mois_en_cours.mois ? D.mois_en_cours : null;
     if (part) { mois.push(part.mois); S[0].push(part.actuels); S[1].push(part.historiques); }
@@ -110,24 +112,28 @@
     [[true, 'Sites historiques'], [false, 'Sites actuels']].forEach(function (g) {
       var L = tries(g[0]); if (!L.length) return;
       h += '<tr class="grp"><th colspan="10" scope="colgroup">' + g[1] + '</th></tr>'; c += '<h3>' + g[1] + '</h3>';
-      L.forEach(function (s) {
+      L.forEach(function (s, i) {
+        if (i === 6) c += '<details class="av-det"><summary>Voir les ' + (L.length - 6) + ' autres sites</summary><div class="av-pile">';
         var x = v(s), la = x.langues; tv += x.vues; LG.forEach(function (l) { tot[l] = (tot[l] || 0) + la[l]; });
         h += '<tr><th scope="row">' + lien(s) + '</th><td>' + n(x.visiteurs) + vs(s, 'visiteurs') + '</td>' + LG.map(function (l) { return '<td>' + (la[l] ? n(la[l]) : '·') + '</td>'; }).join('') + '<td class="tot">' + n(x.vues) + '</td><td class="evo">' + (vs(s, 'vues') || evol(s)) + '</td></tr>';
         var aut = LG.slice(1).filter(function (l) { return la[l]; });
         c += '<div class="av-c" style="--c:' + coul(s) + '">' + lien(s) + '<p class="av-ch"><span><b>' + n(x.vues) + '</b> pages vues' + vs(s, 'vues') + '</span><span><b>' + n(x.visiteurs) + '</b> visiteurs' + vs(s, 'visiteurs') + '</span></p>' + (comparable(s) ? '' : '<p class="av-note">' + evol(s).replace(/^m/, 'M') + '</p>') +
           (aut.length ? '<p class="av-note">' + ['fr'].concat(aut).map(function (l) { return l.toUpperCase() + ' ' + n(la[l]); }).join(' · ') + '</p>' : '') + '</div>';
       });
+      if (L.length > 6) c += '</div></details>';
     });
     h += '</tbody><tfoot><tr><th scope="row">Ensemble</th><td></td>' + LG.map(function (l) { return '<td>' + n(tot[l]) + '</td>'; }).join('') + '<td class="tot">' + n(tv) + '</td><td class="evo">' + (ensemble() ? vari(tv, somme(A.sites, function (s) { return v(s).vues_prec; })) : '') + '</td></tr></tfoot></table>';
     $('av-table').innerHTML = h; $('av-cartes').innerHTML = c;
   }
 
   function liste(id, L, c) {
+    if (!$(id)) return;
     if (!L || !L.length) { $(id).innerHTML = '<p class="av-note">Pas encore assez de visites pour établir cette liste.</p>'; return; }
     var m = L[0].visiteurs;
-    $(id).innerHTML = '<ol class="av-liste">' + L.map(function (p) {
+    var R = L.map(function (p) {
       return '<li><div class="av-l"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><span>' + n(p.visiteurs) + vp(p, 'visiteurs') + '</span></div><small>' + esc(NOM[p.s] || p.s) + ' · ' + n(p.vues) + ' pages vues</small><i class="av-b" style="--c:' + c + ';width:' + 100 * p.visiteurs / m + '%"></i></li>';
-    }).join('') + '</ol>';
+    });
+    $(id).innerHTML = '<ol class="av-liste">' + R.slice(0, 5).join('') + '</ol>' + (R.length > 5 ? '<details class="av-det"><summary>Voir les ' + (R.length - 5) + ' suivantes</summary><ol class="av-liste" start="6">' + R.slice(5).join('') + '</ol></details>' : '');
   }
   /* Les 30 pages les plus lues des trois anciens sites réunis ; la section reste cachée tant que le relevé ne les contient pas. */
   function cleEq(p) { var k = p.u; try { k = decodeURI(k); } catch (e) {} return k.replace(/\/$/, ''); }
@@ -140,9 +146,10 @@
   }
   function historiques(L) {
     var vide = !L || !L.length;
-    $('pages-anciens-sites').hidden = $('av-somm-hist').hidden = vide; if (vide) return;
+    $('pages-anciens-sites').hidden = vide; if (vide) return;
     $('av-hist').innerHTML = '<table><thead><tr><th scope="col">Rang</th><th scope="col">Page</th><th scope="col">Visiteurs</th><th scope="col">Pages vues</th><th scope="col" class="av-eq">Version à jour</th></tr></thead><tbody>' +
-      L.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><th scope="row"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><small>' + esc(NOM[p.s] || p.s) + '</small><div class="av-eq-tel"><b>Version à jour</b>' + aJour(p) + '</div></th><td class="tot">' + n(p.visiteurs) + vp(p, 'visiteurs') + '</td><td>' + n(p.vues) + vp(p, 'vues') + '</td><td class="av-eq">' + aJour(p) + '</td></tr>'; }).join('') + '</tbody></table>';
+      L.map(function (p, i) { return '<tr' + (i > 9 ? ' class="av-suite" hidden' : '') + '><td>' + (i + 1) + '</td><th scope="row"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><small>' + esc(NOM[p.s] || p.s) + '</small><div class="av-eq-tel"><b>Version à jour</b>' + aJour(p) + '</div></th><td class="tot">' + n(p.visiteurs) + vp(p, 'visiteurs') + '</td><td>' + n(p.vues) + vp(p, 'vues') + '</td><td class="av-eq">' + aJour(p) + '</td></tr>'; }).join('') + '</tbody></table>' + (L.length > 10 ? '<p class="av-maj-b"><button type="button" id="av-suite">Voir les ' + (L.length - 10) + ' suivantes</button></p>' : '');
+    if ($('av-suite')) $('av-suite').onclick = function () { Array.prototype.forEach.call(document.querySelectorAll('.av-suite'), function (e) { e.hidden = false; }); this.parentNode.remove(); };
   }
   function barres(id, L, compare) {
     if (!L.length) { $(id).innerHTML = '<p class="av-note">Pas encore assez de visites.</p>'; return; }
@@ -151,20 +158,24 @@
   }
   function detail() {
     var p = D.periodes[per];
-    liste('av-pages', p.pages, 'var(--av-n)'); liste('av-anc', p.anciennes, 'var(--av-h)'); $('av-entr-bloc').hidden = !p.entrainement; if (p.entrainement) liste('av-entr', p.entrainement, 'var(--av-h)');
-    historiques(p.historiques);
+    liste('av-pages', p.pages, 'var(--av-n)'); if ($('av-entr-bloc')) $('av-entr-bloc').hidden = !p.entrainement; if (p.entrainement) liste('av-entr', p.entrainement, 'var(--av-h)');
+    if ($('av-hist')) historiques(p.historiques);
     liste('av-outils', p.outils, 'var(--av-n)');
     parSite();
   }
   /* Le site choisi vaut pour les deux sections : provenance, et jours et heures. */
-  function parSite() { origine(); quand(); }
+  function parSite() { if ($('av-src')) origine(); if ($('av-quand')) quand(); liens(); }
+  /* La période et le site choisis suivent d'une page à l'autre. */
+  function liens() { Array.prototype.forEach.call(document.querySelectorAll('a[data-av-per]'), function (a) { a.href = a.getAttribute('href').split('?')[0] + '?periode=' + per + (qui ? '&site=' + qui : ''); }); }
+  function choix(se) {
+    var S = D.periodes[per].par_site || {}; if (qui && !S[qui]) qui = '';   /* site sans assez de visites sur cette période */
+    var opt = function (h) { return tries(h).filter(function (s) { return S[s.site]; }).map(function (s) { return '<option value="' + esc(s.site) + '">' + esc(NOM[s.site] || s.site) + ' (' + n(v(s).visiteurs) + ' visiteurs)</option>'; }).join(''); };
+    se.innerHTML = '<option value="">Tous les sites réunis</option><optgroup label="Sites actuels">' + opt(false) + '</optgroup><optgroup label="Sites historiques">' + opt(true) + '</optgroup>'; se.value = qui; se.parentNode.hidden = !D.periodes[per].par_site;
+  }
   /* D'où viennent les visiteurs : tous les sites réunis, ou le site choisi dans la liste. */
   function origine() {
-    var P = D.periodes[per], S = P.par_site || {}, se = $('av-qui'), se2 = $('av-qui2'), pays = null; try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
-    $('av-qui-b').hidden = $('av-qui2-b').hidden = !P.par_site;
-    if (qui && !S[qui]) qui = '';   /* site sans assez de visites sur cette période */
-    var opt = function (h) { return tries(h).filter(function (s) { return S[s.site]; }).map(function (s) { return '<option value="' + esc(s.site) + '">' + esc(NOM[s.site] || s.site) + ' (' + n(v(s).visiteurs) + ' visiteurs)</option>'; }).join(''); };
-    se.innerHTML = '<option value="">Tous les sites réunis</option><optgroup label="Sites actuels">' + opt(false) + '</optgroup><optgroup label="Sites historiques">' + opt(true) + '</optgroup>'; se2.innerHTML = se.innerHTML; se.value = se2.value = qui;
+    var P = D.periodes[per], S = P.par_site || {}, pays = null; try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
+    choix($('av-qui'));
     var site = qui && A.sites.find(function (s) { return s.site === qui; }), p = qui ? S[qui] : P, compare = site ? comparable(site) : ensemble();
     $('av-qui-n').textContent = site ? (compare ? '' : 'Pas encore de variation pour ce site sur cette durée : ' + evol(site).replace(/\.$/, '') + '.') + (v(site).visiteurs < 50 ? ' Peu de visiteurs : ces parts peuvent vite changer.' : '') : '';
     var q = p.prec || { sources: {}, pays: {}, appareils: {} };
@@ -176,6 +187,7 @@
     barres('av-app', Object.keys(p.appareils).filter(function (k) { return APP[k]; }).map(function (k) { return [APP[k], p.appareils[k], q.appareils[k]]; }), compare);
   }
   function quand() {
+    choix($('av-qui2'));
     var P = D.periodes[per], p = qui && P.par_site[qui].heures ? P.par_site[qui] : P, site = qui && A.sites.find(function (s) { return s.site === qui; });
     var nb = somme(p.heures, function (l) { return somme(l, function (x) { return x; }); });
     $('av-qui2-n').textContent = site && nb < 200 ? 'Seulement ' + n(nb) + ' visites sur cette durée : le jour et l’heure les plus actifs peuvent vite changer.' : '';
@@ -188,24 +200,26 @@
       h.map(function (l, j) { return '<tr><th scope="row">' + JOURS[j] + '</th>' + [0, 6, 12, 18].map(function (d) { return '<td>' + n(l.slice(d, d + 6).reduce(add, 0)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></details>';
   }
   function hausse() {
+    if (!$('av-hausse')) return;
     if (!D.hausse.length) { $('av-hausse-bloc').hidden = true; return; }
     $('av-hausse').innerHTML = '<ul class="av-liste">' + D.hausse.map(function (p) { return '<li><div class="av-l"><a href="' + esc(p.u) + '">' + esc(p.t) + '</a><span>' + n(p.avant) + ' → <b>' + n(p.visiteurs) + '</b>' + vari(p.visiteurs, p.avant, '14 jours précédents') + '</span></div><small>' + esc(NOM[p.s] || p.s) + '</small></li>'; }).join('') + '</ul>';
   }
+  /* Chaque tableau et chaque graphique a son encadré : <aside class="av-com" id="com-CLÉ">. Une entrée = [constat, interprétation]. */
   function commenter() {
     if (!window.mtsCommentaires) return;
-    var c = {}, site = qui && A.sites.find(function (s) { return s.site === qui; });
+    var c = {}, site = D && qui && A.sites.find(function (s) { return s.site === qui; });
     try { var o = { n: n, esc: esc, comparable: comparable, nom: function (s) { return NOM[s.site] || s.site; }, ensemble: ensemble(), equivalent: function (p) { return EQ[cleEq(p)]; } };
       c = window.mtsCommentaires(A, D, per, o);
-      if (site) { var x = window.mtsCommentairesSite(A, D, per, site, o); c.visiteurs = x.visiteurs; c.quand = x.quand; } } catch (e) { console.warn('Commentaires', e); }
+      if (site) Object.assign(c, window.mtsCommentairesSite(A, D, per, site, o)); } catch (e) { console.warn('Commentaires', e); }
     Array.prototype.forEach.call(document.querySelectorAll('.av-com'), function (el) {
       var L = c[el.id.slice(4)] || []; el.hidden = !L.length;
-      el.innerHTML = '<p class="av-com-t">Ce que disent ces chiffres</p><ul>' + L.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+      el.innerHTML = '<p class="av-com-t">Ce que disent ces chiffres</p><ul>' + L.map(function (x) { return '<li>' + x[0] + (x[1] ? '<span class="av-int"><b>Interprétation :</b> ' + x[1] + '</span>' : '') + '</li>'; }).join('') + '</ul>';
     });
   }
   function tout() {
     Array.prototype.forEach.call(document.querySelectorAll('.av-per button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.per === per)); });
     Array.prototype.forEach.call(document.querySelectorAll('.av-lib'), function (e) { e.textContent = lib(); });
-    tuiles(); tableau(); if (D) detail();
+    if ($('av-tuiles')) tuiles(); if ($('av-table')) tableau(); if (D) detail(); else liens();
     commenter();
   }
   function lire(f) { return fetch(BASE + f + '?d=' + (frais || new Date().toISOString().slice(0, 10)), { cache: frais ? 'no-store' : 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
@@ -215,14 +229,15 @@
       fetch('data/equivalences.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })]).then(function (r) {
       A = r[0]; D = r[1]; EQ = r[2];
       $('av-maj').textContent = 'Mis à jour le ' + jour(A.maj) + '. Les chiffres s’arrêtent à la veille.';
-      if (!A.sites[0].periodes['7'] || D && !D.periodes['7']) { document.querySelector('[data-per="7"]').hidden = true; if (per === '7') per = '30'; }
+      if (!A.sites[0].periodes['7'] || D && !D.periodes['7']) { if (document.querySelector('[data-per="7"]')) document.querySelector('[data-per="7"]').hidden = true; if (per === '7') per = '30'; }
       tout(); courbe(); if (D) hausse(); Array.prototype.forEach.call(document.querySelectorAll('[data-detail]'), function (e) { e.hidden = !D; });
     });
   }
-  ['av-qui', 'av-qui2'].forEach(function (i) { $(i).addEventListener('change', function () { qui = this.value; parSite(); commenter(); }); });
+  var q0 = new URLSearchParams(location.search); if (['7', '30', '120', '365'].indexOf(q0.get('periode')) >= 0) per = q0.get('periode'); if (NOM[q0.get('site')]) qui = q0.get('site');
+  ['av-qui', 'av-qui2'].forEach(function (i) { if ($(i)) $(i).addEventListener('change', function () { qui = this.value; parSite(); commenter(); }); });
   charger().then(function () {
     var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; courbe(); } });
-    document.querySelector('.av-per').addEventListener('click', function (e) { var b = e.target.closest('button[data-per]'); if (b) { per = b.dataset.per; tout(); } });
+    if (document.querySelector('.av-per')) document.querySelector('.av-per').addEventListener('click', function (e) { var b = e.target.closest('button[data-per]'); if (b) { per = b.dataset.per; tout(); } });
     if (location.hash.length > 1) { var c = $(location.hash.slice(1)); if (c) c.scrollIntoView(); }
   }).catch(function () { $('av-maj').textContent = 'Les chiffres ne sont pas disponibles pour le moment. Réessayez un peu plus tard.'; });
 
