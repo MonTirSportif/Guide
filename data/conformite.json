@@ -1,6 +1,6 @@
 {
-"date": "2026-12-29",
-"genere": "2026-12-29T12:23:15Z",
+"date": "2026-12-30",
+"genere": "2026-12-30T11:47:52Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -159,97 +159,97 @@
 "id": "guide",
 "nom": "Le guide",
 "couleur": "#2b2f36",
-"pages": 26,
+"pages": 41,
 "regles": {
 "h1": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "titres": {
-"conformes": 26,
-"concernees": 26,
-"score": 100
+"conformes": 39,
+"concernees": 41,
+"score": 95
 },
 "sommaire": {
-"conformes": 25,
-"concernees": 25,
+"conformes": 24,
+"concernees": 24,
 "score": 100
 },
 "ancres": {
-"conformes": 25,
-"concernees": 25,
+"conformes": 24,
+"concernees": 24,
 "score": 100
 },
 "haut": {
-"conformes": 6,
-"concernees": 6,
+"conformes": 5,
+"concernees": 5,
 "score": 100
 },
 "fil": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "pied": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "evitement": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "liens": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "contraste": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "alt": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "noms": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "aria": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "largeur": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "cibles": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "sources": {
-"conformes": 25,
-"concernees": 26,
-"score": 96
+"conformes": 39,
+"concernees": 41,
+"score": 95
 },
 "vous": {
-"conformes": 26,
-"concernees": 26,
+"conformes": 41,
+"concernees": 41,
 "score": 100
 },
 "date": {
-"conformes": 26,
-"concernees": 26,
-"score": 100
+"conformes": 34,
+"concernees": 41,
+"score": 83
 },
 "accent": {
 "conformes": 1,
@@ -289,12 +289,62 @@
 },
 "defauts": [
 {
+"page": "activite-sites.html",
+"regle": "titres",
+"detail": "H1 puis H3 (« Sites historiques »)"
+},
+{
+"page": "activite-youtube-abonnes.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "activite-youtube-bilan.html",
+"regle": "titres",
+"detail": "H1 puis H3 (« Pistes à essayer »)"
+},
+{
+"page": "activite-youtube-bilan.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "activite-youtube-jours.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "activite-youtube-lire.html",
+"regle": "sources",
+"detail": "Trouvé : Source :"
+},
+{
+"page": "activite-youtube-lire.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "activite-youtube-mois.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "activite-youtube-videos.html",
+"regle": "date",
+"detail": ""
+},
+{
+"page": "activite-youtube.html",
+"regle": "date",
+"detail": ""
+},
+{
 "page": "toutes-les-pages.html",
 "regle": "sources",
 "detail": "Trouvé : d'après, d’après"
 }
 ],
-"score": 100
+"score": 99
 },
 {
 "id": "pistol",
