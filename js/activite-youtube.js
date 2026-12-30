@@ -35,7 +35,7 @@
     var T = [['Vues', n(a) + (c ? vari(a, av) : ''), c ? 'contre ' + n(av) + ' sur les ' + duree() + ' d’avant' : 'sur les ' + lib()],
       ['Un jour ordinaire', n(med(V)) + ' vues' + (c ? vari(med(V), med(P)) : ''), 'en moyenne, ' + n(a / per) + ' par jour'],
       ['Abonnés gagnés', plus(gain(0)), c ? 'contre ' + plus(gain(1)) + ' sur les ' + duree() + ' d’avant' : ''],
-      ['Vidéos publiées', n(p) + vari(p, pp), 'contre ' + n(pp) + ' sur les ' + duree() + ' d’avant'],
+      ['Vidéos publiées', n(p) + (pp >= 10 ? vari(p, pp) : ''), 'contre ' + n(pp) + ' sur les ' + duree() + ' d’avant'],
       ['Abonnés aujourd’hui', n(D.total.abonnes), 'nombre arrondi par YouTube'],
       ['Depuis l’ouverture', n(D.total.vues) + ' vues', pl(D.total.videos, 'vidéo publique', 'vidéos publiques')]];
     $('yt-tuiles').innerHTML = T.map(function (x) { return '<div class="av-tuile"><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('');
@@ -136,34 +136,98 @@
     liste('yt-neuf', T.nouvelles.map(total), 'Leur total de vues à ce jour.', 5); liste('yt-toujours', D.toujours.map(total), 'Total de vues.');
   }
 
-  /* Commentaires : règles à seuils, comme sur la page des sites */
+  /* Commentaires : règles à seuils, comme sur la page des sites. Chaque entrée = un constat (les chiffres) et une interprétation prudente. */
   function mot(e) { return e > .15 ? 'en nette hausse' : e > .04 ? 'en légère hausse' : e >= -.04 ? 'stables' : e >= -.15 ? 'en légère baisse' : 'en nette baisse'; }
+  function d1(x) { return x.toLocaleString(FR, { maximumFractionDigits: 1 }); }
+  function boite(id, titre, M) {
+    var el = $('com-' + id); el.hidden = !M.length;
+    el.innerHTML = '<p class="av-com-t">' + titre + '</p><ul>' + M.map(function (x) { return '<li>' + x[0] + (x[1] ? '<span class="av-int"><b>Interprétation :</b> ' + x[1] + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+  }
+  /* Jours forts des 12 derniers mois : plus de 2,5 fois la médiane des 30 jours d'avant ; un seul par série de deux semaines */
+  function pics() {
+    var N = D.vues.length, L = [];
+    for (var i = Math.max(30, N - 365); i < N; i++) {
+      var m = med(D.vues.slice(i - 30, i)); if (D.vues[i] <= 2.5 * m) continue;
+      var j = i; for (var q = i; q < Math.min(N, i + 5); q++) if (D.vues[q] > D.vues[j]) j = q;
+      var ap = D.vues.slice(j + 7, j + 21);
+      L.push({ i: j, v: D.vues[j], avant: m, p: pubs(j - 1, j + 1), apres: ap.length === 14 ? med(ap) : null }); i = j + 13;
+    }
+    return L;
+  }
+  function bilan() {
+    var N = D.vues.length, M = [], S = [], md = function (k) { return med(D.vues.slice(N - 30 * (k + 1), N - 30 * k)); };
+    /* Le niveau de fond : jour ordinaire, tranche de 30 jours par tranche de 30 jours, sur un an */
+    var F = []; for (var k = 0; k < 12; k++) F.push(md(k));
+    var haut = F.indexOf(Math.max.apply(null, F)), bas = F.indexOf(Math.min.apply(null, F)), e = F[0] / F[1] - 1, eh = F[0] / F[haut] - 1;
+    var vers = function (k) { return nm(iso(N - 30 * k - 15).slice(0, 7)); };
+    M.push([b('Le niveau de fond.') + ' Un jour ordinaire fait ' + b(n(F[0]) + ' vues') + ' sur les 30 derniers jours, contre ' + n(F[1]) + ' sur les 30 précédents (' + signe(F[0], F[1]) + '). Le plus haut de l’année est ' + n(F[haut]) + ', vers ' + vers(haut) + ' ; le plus bas ' + n(F[bas]) + ', vers ' + vers(bas) + '.',
+      (haut === 0 ? 'l’audience régulière n’a jamais été aussi haute depuis un an.' : e > .1 ? 'l’audience régulière grandit, sans avoir encore retrouvé son meilleur niveau.' : e < -.1 ? 'l’audience régulière recule. Le total des vues peut le cacher si une vidéo a bien marché.' : eh < -.1 ? 'l’audience régulière est stable, mais sous son meilleur niveau de l’année. Les jours forts font monter le total sans élargir le public de tous les jours.' : 'l’audience régulière est stable, proche de son meilleur niveau.') + (/-0[678]$/.test(iso(N - 30 * bas - 15).slice(0, 7)) ? ' Le creux d’été correspond sans doute à la pause de la saison.' : '')]);
+    if (e > .1) S.push('Noter ce qui a changé ces dernières semaines (sujets, titres, rythme), pour le refaire.');
+    /* Les jours forts retombent-ils ? */
+    var K = pics(), R = K.filter(function (x) { return x.apres !== null; }), avecPub = K.filter(function (x) { return x.p; }).length;
+    if (K.length) {
+      var g = R.length ? med(R.map(function (x) { return x.apres / x.avant - 1; })) : null, der = K[K.length - 1], max = K.slice().sort(function (x, y) { return y.v - x.v; })[0];
+      M.push([b('Les jours forts.') + ' ' + pl(K.length, 'poussée', 'poussées') + ' en 12 mois, ' + (avecPub === K.length && avecPub > 1 ? b('toutes') : 'dont ' + b(n(avecPub))) + ' avec une publication le jour même ou la veille. La plus haute : ' + n(max.v) + ' vues le ' + jour(iso(max.i)) + '.' + (g !== null ? ' Une à trois semaines après, le jour ordinaire est en général ' + (Math.abs(g) < .05 ? 'revenu au même niveau qu’avant' : (g > 0 ? 'plus haut' : 'plus bas') + ' qu’avant de ' + Math.round(Math.abs(100 * g)) + ' %') + '.' : ''),
+        (avecPub >= K.length * .7 ? 'une poussée arrive presque toujours avec une publication. ' : 'une partie des poussées ne vient pas d’une publication : une ancienne vidéo a pu être recommandée ou partagée. ') + (g === null ? '' : g > .15 ? 'Le niveau reste plus haut ensuite, mais la reprise de la saison peut aussi l’expliquer : ces chiffres ne permettent pas de trancher.' : g > .05 ? 'Il en reste un petit gain.' : 'Elles retombent sans laisser de gain durable.') + (der.apres === null ? ' Pour celle du ' + jour(iso(der.i)) + ', il est trop tôt pour le dire.' : '')]);
+      if (der.apres === null) S.push('Regarder le « jour ordinaire » dans deux à trois semaines : s’il monte, la poussée du ' + jour(iso(der.i)) + ' a amené un public qui revient.');
+    }
+    /* Publier : jours avec publication (jour même ou veille) comparés aux autres */
+    var A = [], B = []; for (var i = N - 365; i < N; i++) (pubs(i - 1, i + 1) ? A : B).push(D.vues[i]);
+    if (A.length > 20 && B.length > 20) {
+      var r = med(A) / med(B) - 1, p30 = pubs(N - 30, N), t30 = pubs(N - 365, N) / 365 * 30;
+      M.push([b('L’effet des publications.') + ' Sur 12 mois, un jour qui suit une publication fait en général ' + b(n(med(A)) + ' vues') + ', contre ' + n(med(B)) + ' les autres jours (' + signe(med(A), med(B)) + ').', r > .1 ? 'les vues montent quand la chaîne publie, mais l’écart reste mesuré. Il peut aussi venir de la saison, si la chaîne publie surtout quand les tireurs sont actifs.' : 'publier ne suffit pas à faire monter les vues : le sujet et le titre comptent sans doute plus que le nombre de vidéos.']);
+      if (p30 > 3 * t30 && p30 > 20) S.push('Étaler les publications : ' + n(p30) + ' vidéos en 30 jours, c’est beaucoup d’un coup. Quelques-unes par semaine donnent à chacune le temps d’être vue, et permettent de voir laquelle marche.');
+    }
+    /* Vues transformées en abonnés */
+    var tx = function (k) { return 1000 * (D.abonnes[N - 1 - 120 * k] - D.abonnes[N - 1 - 120 * (k + 1)]) / som(D.vues.slice(N - 120 * (k + 1), N - 120 * k)); }, ta = tx(0), tb = tx(1);
+    if (tb > 0) {
+      var chg = REGLES.some(function (q) { var z = rang(q[0]); return z > N - 240 && z < N; });
+      M.push([b('Des vues aux abonnés.') + ' Sur 120 jours, 1 000 vues amènent environ ' + b(d1(ta) + ' abonnés') + ', contre ' + d1(tb) + ' sur les 120 jours d’avant.', ta < tb * .8 ? 'les vues récentes amènent moins d’abonnés.' + (chg ? ' Le nouveau comptage gonfle les vues, donc une partie de cette baisse est artificielle.' : '') + ' Des vues de passage, sur des vidéos très courtes par exemple, peuvent aussi l’expliquer.' : ta > tb * 1.2 ? 'les vidéos récentes donnent davantage envie de suivre la chaîne.' : 'la chaîne transforme ses vues en abonnés au même rythme qu’avant.']);
+      if (ta < tb * .8) S.push('Inviter à s’abonner à la fin des vidéos qui marchent, et y proposer une autre vidéo à regarder.');
+    }
+    /* Concentration */
+    var c = som(D.toujours.slice(0, 10).map(function (i) { return D.videos[i].v; })) / D.total.vues;
+    M.push([b('Le poids des grandes vidéos.') + ' Les 10 vidéos les plus vues font ' + b(Math.round(100 * c) + ' %') + ' de toutes les vues, sur ' + n(D.total.videos) + ' vidéos publiques.', c > .3 ? 'la chaîne tient beaucoup à quelques sujets.' : 'les vues sont bien réparties entre les vidéos.']);
+    if (c > .3) S.push('Partir des sujets déjà les plus vus (voir « ' + esc(D.videos[D.toujours[1]].t.trim()) + ' » ou « ' + esc(D.videos[D.toujours[2]].t.trim()) + ' ») pour choisir les prochaines vidéos.');
+    boite('bilan', 'Ce que disent ces chiffres', M);
+    $('yt-pistes').innerHTML = S.map(function (x) { return '<li>' + x + '</li>'; }).join(''); $('yt-pistes-b').hidden = !S.length;
+  }
   function commenter() {
-    var C = { 'chiffres-cles': [], 'vues-par-jour': [], mois: [], 'videos-vues': [] }, V = vues(0), P = vues(1), f = fen(0), g = fen(1), a = som(V), av = som(P);
+    var C = { 'chiffres-cles': [], 'vues-par-jour': [], mois: [], abonnes: [], 'videos-vues': [] }, V = vues(0), P = vues(1), f = fen(0), g = fen(1), a = som(V), av = som(P);
     if (ok() && av) {
-      var e = a / av - 1, em = med(V) / med(P) - 1, x = 'Les vues sont ' + b(mot(e)) + ' sur ' + duree() + ' (' + signe(a, av) + ').';
-      if (e > .15 && em < .05) x += ' Mais un jour ordinaire ' + (em < -.04 ? 'recule (' : 'ne bouge presque pas (') + signe(med(V), med(P)) + ') : la hausse vient de quelques journées fortes.';
-      else if (e > .04 && em > .04) x += ' Un jour ordinaire monte aussi (' + signe(med(V), med(P)) + ') : la hausse ne tient pas qu’à quelques journées fortes.';
-      else if (e < -.04 && em > -.04) x += ' Un jour ordinaire tient bon (' + (signe(med(V), med(P))) + ') : ce sont surtout les journées fortes qui manquent.';
-      C['chiffres-cles'].push(x);
+      var e = a / av - 1, em = med(V) / med(P) - 1, x = 'Les vues sont ' + b(mot(e)) + ' sur ' + duree() + ' (' + signe(a, av) + '), et un jour ordinaire passe de ' + n(med(P)) + ' à ' + n(med(V)) + ' vues (' + signe(med(V), med(P)) + ').';
+      C['chiffres-cles'].push([x, e > .15 && em < .05 ? 'la hausse vient de quelques journées fortes, pas d’un public plus large au quotidien.' : e > .04 && em > .04 ? 'la hausse ne tient pas qu’à quelques journées fortes : le public de tous les jours grandit aussi.' + (per === 7 ? ' Une semaine reste courte pour conclure.' : '') : e < -.04 && em > -.04 ? 'le public régulier tient bon ; ce sont surtout les journées fortes qui manquent.' : e < -.04 ? 'la baisse touche aussi les jours ordinaires : ce n’est pas seulement l’absence d’une vidéo à succès.' : 'l’activité est au même niveau qu’avant.']);
       var p = pubs(f[0], f[1]), pp = pubs(g[0], g[1]);
-      if (p > pp * 1.5 && p - pp > 4) C['chiffres-cles'].push(b(pl(p, 'vidéo publiée', 'vidéos publiées')) + ', contre ' + n(pp) + ' avant.' + (e > .04 ? ' Publier davantage a sans doute joué dans la hausse, sans que ces chiffres le prouvent.' : ' Ce rythme ne se voit pas encore dans les vues.'));
-      else if (pp > p * 1.5 && pp - p > 4) C['chiffres-cles'].push('Moins de publications : ' + b(n(p)) + ', contre ' + n(pp) + ' avant.' + (e < -.04 ? ' Cela explique peut-être une partie de la baisse.' : ' Les vues ne s’en ressentent pas.'));
-      var ra = a ? 1000 * gain(0) / a : 0, rb = av ? 1000 * gain(1) / av : 0;
-      if (a > 1000 && gain(0) > 0) C['chiffres-cles'].push('Pour 1 000 vues, la chaîne gagne environ ' + b(pl(ra, 'abonné', 'abonnés')) + (rb > 0 && av > 1000 ? ', contre ' + n(rb) + ' avant' : '') + '.');
+      if (p > pp * 1.5 && p - pp > 4) C['chiffres-cles'].push([b(pl(p, 'vidéo publiée', 'vidéos publiées')) + ', contre ' + n(pp) + ' avant.', e > .04 ? 'publier davantage a sans doute joué' + (a / av < p / Math.max(pp, 1) ? ', mais les vues montent moins vite que le nombre de vidéos.' : ', et les vues montent même plus vite que le nombre de vidéos.') : 'ce rythme ne se voit pas encore dans les vues.']);
+      else if (pp > p * 1.5 && pp - p > 4) C['chiffres-cles'].push(['Moins de publications : ' + b(n(p)) + ', contre ' + n(pp) + ' avant.', e < -.04 ? 'cela explique peut-être une partie de la baisse.' : 'les vues ne s’en ressentent pas : les vidéos déjà en ligne portent la chaîne.']);
+      var ga = gain(0), gb = gain(1);
+      C.abonnes.push([b(plus(ga)) + ' abonnés sur ' + duree() + ', contre ' + plus(gb) + ' avant.' + (a > 1000 && av > 1000 && ga > 0 && gb > 0 ? ' Pour 1 000 vues : ' + d1(1000 * ga / a) + ', contre ' + d1(1000 * gb / av) + '.' : ''),
+        ga <= 0 ? 'les départs compensent les arrivées.' : per === 7 ? 'sur une semaine, l’arrondi de YouTube pèse trop pour conclure.' : ga > gb * 1.15 && e > .15 && ga / a < gb / av ? 'la chaîne gagne plus d’abonnés, mais moins vite que ses vues.' : ga > gb * 1.15 ? 'la chaîne attire des abonnés plus vite qu’avant.' : ga < gb * .85 && e > .04 ? 'plus de vues mais moins d’abonnés : ces vues viennent sans doute davantage de spectateurs de passage, ou en partie du nouveau comptage.' : ga < gb * .85 ? 'la progression ralentit.' : 'la progression est régulière.']);
     }
     var h = V.map(function (v, i) { return [v, i + f[0]]; }).sort(function (x, y) { return y[0] - x[0]; }), H = h[0], pa = pubs(H[1] - 1, H[1] + 1);
-    C['vues-par-jour'].push('Le jour le plus fort est le ' + b(jour(iso(H[1]), { weekday: 'long', day: 'numeric', month: 'long' })) + ', avec ' + pl(H[0], 'vue', 'vues') + ', soit ' + (H[0] / med(V)).toLocaleString(FR, { maximumFractionDigits: 1 }) + ' fois un jour ordinaire.' + (pa ? ' ' + pl(pa, 'vidéo avait été publiée', 'vidéos avaient été publiées') + ' ce jour-là ou la veille.' : ' Aucune vidéo encore publique n’avait été publiée ce jour-là ni la veille.'));
-    if (per >= 30) { var s3 = som(h.slice(0, 3).map(function (x) { return x[0]; })) / a; if (s3 > .2) C['vues-par-jour'].push('Les trois jours les plus forts font à eux seuls ' + b(Math.round(100 * s3) + ' %') + ' des vues de la période.'); }
-    var L = mois(), E = L[L.length - 1].enc ? L.pop() : null, tri = L.slice().sort(function (x, y) { return pj(y) - pj(x); }), der = L[L.length - 1];
-    C.mois.push('Parmi les mois complets, le plus fort est ' + b(nm(tri[0].m)) + ' (' + n(pj(tri[0])) + ' vues par jour) et le plus calme ' + b(nm(tri[tri.length - 1].m)) + ' (' + n(pj(tri[tri.length - 1])) + ').');
-    if (E && E.nj > 6) C.mois.push('Le mois en cours est à ' + b(n(pj(E)) + ' vues par jour') + ', contre ' + n(pj(der)) + ' en ' + nm(der.m, { month: 'long' }) + ' (' + signe(pj(E), pj(der)) + ').');
-    else if (E) C.mois.push('Le mois en cours vient de commencer : il est trop tôt pour le comparer.');
+    C['vues-par-jour'].push(['Le jour le plus fort est le ' + b(jour(iso(H[1]), { weekday: 'long', day: 'numeric', month: 'long' })) + ', avec ' + pl(H[0], 'vue', 'vues') + ', soit ' + d1(H[0] / med(V)) + ' fois un jour ordinaire.', pa ? pl(pa, 'vidéo avait été publiée', 'vidéos avaient été publiées') + ' ce jour-là ou la veille, ce qui explique sans doute cette poussée.' : 'aucune vidéo encore publique n’avait été publiée ce jour-là ni la veille : une recommandation de YouTube ou un partage est possible.']);
+    if (per >= 30) {
+      var s3 = som(h.slice(0, 3).map(function (x) { return x[0]; })) / a; if (s3 > .2) C['vues-par-jour'].push(['Les trois jours les plus forts font à eux seuls ' + b(Math.round(100 * s3) + ' %') + ' des vues de la période.', 'le total dépend de peu de journées. Pour juger la tendance, le jour ordinaire est plus sûr.']);
+      if (per >= 120) {
+        var W = [0, 1, 2, 3, 4, 5, 6].map(function (w) { return [med(V.filter(function (_, i) { return new Date(t(iso(f[0] + i))).getUTCDay() === w; })), w]; }).sort(function (x, y) { return y[0] - x[0]; }), NJ = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+        C['vues-par-jour'].push(['Le jour de la semaine le plus regardé est le ' + b(NJ[W[0][1]]) + ' (' + n(W[0][0]) + ' vues en général), le plus calme le ' + NJ[W[6][1]] + ' (' + n(W[6][0]) + ').', W[0][0] < W[6][0] * 1.15 ? 'l’écart est faible : le jour de publication compte peu.' : W[0][1] % 6 === 0 ? 'le public regarde surtout le week-end. Publier juste avant peut aider, c’est à essayer.' : 'publier la veille de ce jour peut aider, c’est à essayer.']);
+      }
+    }
+    var L = mois(), E = L[L.length - 1].enc ? L.pop() : null, tri = L.slice().sort(function (x, y) { return pj(y) - pj(x); }), der = L[L.length - 1], fin = tri[tri.length - 1];
+    C.mois.push(['Parmi les mois complets, le plus fort est ' + b(nm(tri[0].m)) + ' (' + n(pj(tri[0])) + ' vues par jour) et le plus calme ' + b(nm(fin.m)) + ' (' + n(pj(fin)) + ').', tri[0].p > 2 * som(L.map(function (x) { return x.p; })) / L.length ? 'le meilleur mois est aussi un mois de nombreuses publications (' + n(tri[0].p) + ').' : 'le meilleur mois n’est pas celui où la chaîne a le plus publié : le sujet et la saison comptent aussi.']);
+    if (E && E.nj > 6) C.mois.push(['Le mois en cours est à ' + b(n(pj(E)) + ' vues par jour') + ', contre ' + n(pj(der)) + ' en ' + nm(der.m, { month: 'long' }) + ' (' + signe(pj(E), pj(der)) + ').', pj(E) > pj(tri[0]) ? 's’il se termine ainsi, ce sera le meilleur mois depuis janvier 2025.' : pj(E) > pj(der) * 1.04 ? 'le mois part mieux que le précédent.' : pj(E) < pj(der) * .96 ? 'le mois est en retrait. La saison, ou moins de publications, peut l’expliquer.' : 'le rythme se maintient.']);
+    else if (E) C.mois.push(['Le mois en cours vient de commencer : il est trop tôt pour le comparer.']);
     var an = (E && E.nj > 6 ? E : der), ap = L.find(function (x) { return x.m === (an.m.slice(0, 4) - 1) + an.m.slice(4); });
-    if (ap) C.mois.push('Par rapport à ' + nm(ap.m) + ', les vues par jour ' + (pj(an) >= pj(ap) ? 'sont multipliées par ' + b((pj(an) / pj(ap)).toLocaleString(FR, { maximumFractionDigits: 1 })) : 'reculent de ' + b(Math.round(100 - 100 * pj(an) / pj(ap)) + ' %')) + (ap.m < '2026-08' && an.m >= '2026-08' ? '. Le changement de comptage du 27 août 2026 y a peut-être contribué' : '') + '.');
-    var T = D.top[per], neuf = T.videos.slice(0, 10).filter(function (x) { return D.videos[x[0]].d >= T.depuis; }).length, nt = Math.min(10, T.videos.length);
-    if (nt > 4) C['videos-vues'].push(b(neuf + ' des ' + nt) + ' vidéos en tête depuis le ' + jour(T.depuis) + ' ont été publiées depuis cette date.' + (neuf >= nt * .6 ? ' L’activité récente vient surtout des nouveautés.' : neuf <= nt * .3 ? ' Les vidéos plus anciennes continuent de porter la chaîne.' : ' Les nouveautés et les vidéos plus anciennes se partagent les vues.'));
-    Object.keys(C).forEach(function (k) { var el = $('com-' + k), M = C[k]; el.hidden = !M.length; el.innerHTML = '<p class="av-com-t">Ce que disent ces chiffres</p><ul>' + M.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; });
+    if (ap) C.mois.push(['Par rapport à ' + nm(ap.m) + ', les vues par jour ' + (pj(an) >= pj(ap) ? 'sont multipliées par ' + b(d1(pj(an) / pj(ap))) : 'reculent de ' + b(Math.round(100 - 100 * pj(an) / pj(ap)) + ' %')) + '.', (pj(an) > pj(ap) ? 'comparer au même mois écarte l’effet de la saison : la chaîne a changé d’échelle en un an.' : 'comparer au même mois écarte l’effet de la saison : le recul est réel.') + (ap.m < '2026-09' && an.m >= '2026-08' ? ' Le changement de comptage du 27 août 2026 y a peut-être contribué.' : '')]);
+    var T = D.top[per], X = T.videos.slice(0, 10), neuf = X.filter(function (x) { return D.videos[x[0]].d >= T.depuis; }).length, nt = X.length;
+    if (nt > 4) {
+      C['videos-vues'].push([b(neuf + ' des ' + nt) + ' vidéos en tête depuis le ' + jour(T.depuis) + ' ont été publiées depuis cette date.', neuf >= nt * .6 ? 'l’activité récente vient surtout des nouveautés. Elle peut retomber quand les publications ralentissent.' : neuf <= nt * .3 ? 'les vidéos plus anciennes continuent de porter la chaîne, ce qui est solide.' : 'les nouveautés et les vidéos plus anciennes se partagent les vues.']);
+      var vieux = X.filter(function (x) { return D.videos[x[0]].d < T.depuis; });
+      if (vieux.length) C['videos-vues'].push(['Parmi les vidéos plus anciennes, « ' + esc(D.videos[vieux[0][0]].t.trim()) + ' » gagne encore ' + b(pl(vieux[0][1], 'vue', 'vues')) + '.', 'elle répond à une question que les tireurs continuent de se poser : c’est un bon endroit où présenter les nouvelles vidéos.']);
+      var court = X.filter(function (x) { return D.videos[x[0]].s <= 60; }).length;
+      C['videos-vues'].push([b(court + ' des ' + nt) + ' vidéos en tête durent une minute ou moins.', court >= nt * .6 ? 'les formats très courts dominent le classement. Ils font découvrir la chaîne, mais une vue y compte dès la première image.' : court <= nt * .3 ? 'les vidéos plus longues tiennent leur place, ce qui convient à un contenu pédagogique.' : 'formats courts et vidéos plus longues se complètent.']);
+    }
+    Object.keys(C).forEach(function (k) { boite(k, 'Ce que disent ces chiffres', C[k]); });
   }
 
   function tout() {
@@ -173,7 +237,8 @@
   }
   fetch('data/youtube.json?d=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (x) {
     D = x; $('yt-maj').textContent = 'Relevé du ' + jour(D.maj.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) + '. Vues comptées jusqu’au ' + jour(D.fin) + ' ; ce dernier jour est provisoire.';
-    tout(); parMois();
+    var hf = jour(D.historique_fin, { day: 'numeric', month: 'long', year: 'numeric' }); Array.prototype.forEach.call(document.querySelectorAll('.yt-hf'), function (e) { e.textContent = hf; });
+    tout(); parMois(); bilan();
     document.querySelector('.av-per').addEventListener('click', function (e) { var q = e.target.closest('button[data-per]'); if (q) { per = +q.dataset.per; tout(); } });
     var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; jours(); abonnes(); parMois(); } });
     if (location.hash.length > 1) { var c = $(location.hash.slice(1)); if (c) c.scrollIntoView(); }

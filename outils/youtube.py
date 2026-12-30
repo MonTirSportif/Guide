@@ -4,7 +4,7 @@
     YOUTUBE_API_KEY=... python3 outils/youtube.py
 
 L'API YouTube Data ne donne que des compteurs du moment. Le script les relève chaque jour et en déduit les vues par jour :
-- data/youtube-historique.json : vues et abonnés par jour jusqu'au 28 décembre 2026, lus dans YouTube Studio (ne change plus) ;
+- data/youtube-historique.json : vues et abonnés par jour jusqu'au jour « fin », lus dans YouTube Studio (des jours plus récents peuvent y être ajoutés) ;
 - data/youtube-releves.json    : compteurs relevés à chaque passage (chaîne, et vues de chaque vidéo publique) ;
 - data/youtube.json            : ce que lit la page.
 
@@ -93,7 +93,7 @@ def main():
 
     # Vues par jour depuis la fin de l'historique : compteur ramené à l'heure exacte où finit chaque jour
     fin = date(H['fin'])
-    P = [[fin_jour(fin), H['vues_total_fin'], H['abonnes_fin']]] + R['chaine']
+    P = [[fin_jour(fin), H['vues_total_fin'], H['abonnes_fin']]] + [p for p in R['chaine'] if p[0] > fin_jour(fin)]
     T = [p[0] for p in P]
 
     def compteur(x):

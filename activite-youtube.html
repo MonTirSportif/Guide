@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css?v=39">
-<link rel="stylesheet" href="css/activite.css?v=13">
+<link rel="stylesheet" href="css/activite.css?v=14">
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body data-parent="activite.html" data-parent-titre="L’activité des sites">
@@ -39,7 +39,14 @@
     <p class="av-liens"><a href="activite.html">L’activité des sites</a> <a href="https://www.youtube.com/@MonTirSportif" target="_blank" rel="noopener">Ouvrir la chaîne YouTube ↗</a></p>
     <noscript><p>Cette page a besoin de JavaScript pour afficher les chiffres.</p></noscript>
   </section>
-  <nav class="p-somm" data-somm-lecture aria-labelledby="av-somm"><p class="somm-t" id="av-somm">Sommaire</p><ol><li><a href="#chiffres-cles">Les chiffres clés</a></li><li><a href="#vues-par-jour">Les vues jour après jour</a></li><li><a href="#mois">Mois par mois</a></li><li><a href="#abonnes">Les abonnés</a></li><li><a href="#videos-vues">Les vidéos les plus vues</a></li><li><a href="#lire-les-chiffres">Comment lire ces chiffres</a></li></ol></nav>
+  <nav class="p-somm" data-somm-lecture aria-labelledby="av-somm"><p class="somm-t" id="av-somm">Sommaire</p><ol><li><a href="#bilan">Le bilan et son interprétation</a></li><li><a href="#chiffres-cles">Les chiffres clés</a></li><li><a href="#vues-par-jour">Les vues jour après jour</a></li><li><a href="#mois">Mois par mois</a></li><li><a href="#abonnes">Les abonnés</a></li><li><a href="#videos-vues">Les vidéos les plus vues</a></li><li><a href="#lire-les-chiffres">Comment lire ces chiffres</a></li></ol></nav>
+  <section class="av-sec" id="bilan">
+    <h2>Le bilan et son interprétation</h2>
+    <p>L’état de la chaîne en quelques points. Ce bilan ne change pas avec la période choisie en haut de page.</p>
+    <aside class="av-com" id="com-bilan" aria-label="Bilan" hidden></aside>
+    <div class="av-carte" id="yt-pistes-b" hidden><h3>Pistes à essayer</h3><ul class="av-pistes" id="yt-pistes"></ul></div>
+    <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
+  </section>
   <section class="av-sec" id="chiffres-cles">
     <h2>Les chiffres clés</h2>
     <div class="av-tuiles" id="yt-tuiles"></div><p class="av-note" id="yt-regle"></p>
@@ -61,6 +68,7 @@
   <section class="av-sec" id="abonnes">
     <h2>Les abonnés</h2>
     <p>Le nombre d’abonnés sur les <span class="av-lib">30 derniers jours</span>.</p><div class="av-carte" id="yt-abo"></div>
+    <aside class="av-com" id="com-abonnes" aria-label="Commentaire" hidden></aside>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
   <section class="av-sec" id="videos-vues">
@@ -77,10 +85,10 @@
 <dt>Un jour ordinaire</dt><dd>La médiane : la moitié des jours font plus, l’autre moitié font moins. Un seul jour très fort ne la fait pas monter, contrairement à la moyenne.</dd>
 <dt>Les variations ▲ ▼</dt><dd>Elles comparent la période choisie à la période de même durée juste avant. Sur 7 jours, une seule vidéo suffit à les faire bouger.</dd>
 <dt>Les jours</dt><dd>Un jour de YouTube va de 9 h à 9 h, heure de Paris (minuit en Californie). Ses compteurs publics avancent par à-coups : une partie des vues d’un jour peut être comptée le lendemain.</dd>
-<dt>Les abonnés</dt><dd>YouTube arrondit le nombre public à la dizaine : depuis le 29 décembre 2026, les gains sont donc approximatifs.</dd>
+<dt>Les abonnés</dt><dd>YouTube arrondit le nombre public à la dizaine : après le <span class="yt-hf">28 décembre 2026</span>, les gains sont donc approximatifs.</dd>
 <dt>Les vidéos publiées</dt><dd>Les vidéos publiques aujourd’hui, rangées à leur date de publication, dans toutes les langues. Une vidéo supprimée ou retirée n’est plus comptée.</dd>
-<dt>Les commentaires</dt><dd>Les encadrés « Ce que disent ces chiffres » sont écrits automatiquement à partir des chiffres du jour. Ils donnent des pistes, pas des certitudes.</dd>
-</dl><p class="av-note">Source : YouTube Studio jusqu’au 28 décembre 2026, puis les compteurs publics de YouTube, relevés chaque jour.</p></div>
+<dt>Les commentaires</dt><dd>Les constats, les interprétations et les pistes sont écrits automatiquement à partir des chiffres du jour. Une interprétation est une explication possible, pas une certitude.</dd>
+</dl><p class="av-note">Source : YouTube Studio jusqu’au <span class="yt-hf">28 décembre 2026</span>, puis les compteurs publics de YouTube, relevés chaque jour.</p></div>
     <p class="haut"><a href="#contenu">↑ Haut de page</a></p>
   </section>
 </main>
@@ -88,7 +96,7 @@
   <div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
   <p class="foot-links ap-lien"><a href="a-propos.html">À propos du guide</a> · <a class="lien-discret" href="chartes.html">Chartes</a></p>
 </footer>
-<script src="js/activite-youtube.js?v=2" defer></script>
+<script src="js/activite-youtube.js?v=3" defer></script>
 <script src="js/sommaire-lecture.js?v=1" defer></script>
 <script src="js/favoris.js?v=5"></script>
 <script src="js/sites-menu.js?v=6"></script>
