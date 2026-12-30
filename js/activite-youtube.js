@@ -172,7 +172,7 @@
     tuiles(); jours(); abonnes(); videos(); commenter();
   }
   fetch('data/youtube.json?d=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (x) {
-    D = x; $('yt-maj').textContent = 'Relevé du ' + jour(D.maj.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) + '. Vues comptées jusqu’au ' + jour(D.fin) + '.';
+    D = x; $('yt-maj').textContent = 'Relevé du ' + jour(D.maj.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) + '. Vues comptées jusqu’au ' + jour(D.fin) + ' ; ce dernier jour est provisoire.';
     tout(); parMois();
     document.querySelector('.av-per').addEventListener('click', function (e) { var q = e.target.closest('button[data-per]'); if (q) { per = +q.dataset.per; tout(); } });
     var w = innerWidth < 600; addEventListener('resize', function () { if ((innerWidth < 600) !== w) { w = !w; jours(); abonnes(); parMois(); } });
