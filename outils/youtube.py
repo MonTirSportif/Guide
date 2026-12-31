@@ -93,7 +93,11 @@ def main():
 
     # Vues par jour depuis la fin de l'historique : compteur ramené à l'heure exacte où finit chaque jour
     fin = date(H['fin'])
-    P = [[fin_jour(fin), H['vues_total_fin'], H['abonnes_fin']]] + [p for p in R['chaine'] if p[0] > fin_jour(fin)]
+    # Le compteur public retarde d'un à deux milliers de vues sur Studio : on ne compare donc que des compteurs entre eux,
+    # sans repartir du total de Studio (sinon le premier jour qui suit l'historique paraîtrait presque vide).
+    P = R['chaine']
+    if P[0][0] > fin_jour(fin):
+        P = [[fin_jour(fin), H['vues_total_fin'], H['abonnes_fin']]] + P
     T = [p[0] for p in P]
 
     def compteur(x):
@@ -150,7 +154,7 @@ def main():
     ecrire('youtube-releves.json', R)
     ecrire('youtube.json', {
         'maj': maintenant.strftime('%Y-%m-%dT%H:%M:%SZ'), 'debut': H['debut'], 'fin': dernier.isoformat(), 'historique_fin': H['fin'],
-        'total': {'vues': int(st['viewCount']), 'abonnes': int(st['subscriberCount']), 'videos': len(V)},
+        'total': {'vues': max(int(st['viewCount']), H['vues_total_fin']), 'abonnes': int(st['subscriberCount']), 'videos': len(V)},
         'vues': vues, 'abonnes': abo, 'publications': dict(sorted(pubs.items())),
         'top': top, 'toujours': toujours, 'videos': {i: V[i] for i in sorted(cites)}})
     print(f'{len(V)} vidéos publiques ({sum(v["v"] for v in V.values())} vues en les additionnant), {st["viewCount"]} vues, {st["subscriberCount"]} abonnés ; derniers jours : {vues[-4:]}, jusqu’au {dernier}')
