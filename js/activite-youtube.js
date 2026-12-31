@@ -251,7 +251,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('a[data-yt-per]'), function (a) { a.href = a.getAttribute('href').split('?')[0] + '?periode=' + per; });   /* la période choisie suit d'une page à l'autre */
   }
   fetch('data/youtube.json?d=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (x) {
-    D = x; $('yt-maj').textContent = 'Relevé du ' + jour(D.maj.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) + '. Vues comptées jusqu’au ' + jour(D.fin) + ' ; ce dernier jour est provisoire.';
+    D = x; $('yt-maj').textContent = 'Relevé du ' + jour(D.maj.slice(0, 10), { day: 'numeric', month: 'long', year: 'numeric' }) + '. Vues comptées jusqu’au ' + jour(D.fin) + (D.fin > D.historique_fin ? ' ; ce dernier jour est provisoire.' : '.');
     var hf = jour(D.historique_fin, { day: 'numeric', month: 'long', year: 'numeric' }); Array.prototype.forEach.call(document.querySelectorAll('.yt-hf'), function (e) { e.textContent = hf; });
     var q0 = +(location.search.match(/[?&]periode=(\d+)/) || [])[1]; if ([7, 30, 120, 365].indexOf(q0) >= 0) per = q0;
     tout(); if ($('com-bilan')) bilan();
