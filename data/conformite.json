@@ -1,6 +1,6 @@
 {
-"date": "2026-12-30",
-"genere": "2026-12-31T12:11:31Z",
+"date": "2027-01-01",
+"genere": "2027-01-01T12:41:07Z",
 "reference": "https://guide.montirsportif.com/chartes.html",
 "regles": [
 {
@@ -3136,9 +3136,9 @@
 "score": 100
 },
 "sources": {
-"conformes": 33,
+"conformes": 32,
 "concernees": 34,
-"score": 97
+"score": 94
 },
 "vous": {
 "conformes": 34,
@@ -3274,6 +3274,11 @@
 },
 {
 "page": "inscriptions.html",
+"regle": "sources",
+"detail": "Trouvé : d’après"
+},
+{
+"page": "inscriptions.html",
 "regle": "date",
 "detail": ""
 },
@@ -3308,7 +3313,7 @@
 "detail": ""
 }
 ],
-"score": 96
+"score": 95
 },
 {
 "id": "actu",
