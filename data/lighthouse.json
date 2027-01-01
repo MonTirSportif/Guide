@@ -1,6 +1,6 @@
 {
-"date": "2026-12-31",
-"genere": "2026-12-31T12:29:58Z",
+"date": "2027-01-01",
+"genere": "2027-01-01T12:57:20Z",
 "appareil": "mobile (Moto G Power simulé, réseau 4G lent)",
 "passages": 3,
 "sites": [
@@ -9,56 +9,38 @@
 "nom": "Le guide",
 "url": "https://guide.montirsportif.com/",
 "notes": {
-"performance": 91,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 2744,
-"lcp": 2744,
-"tbt": 56,
-"cls": 0.004,
-"si": 2744,
-"poids": 697
+"fcp": 1557,
+"lcp": 1557,
+"tbt": 36,
+"cls": 0.003,
+"si": 1557,
+"poids": 627
 },
-"pistes": [
-{
-"id": "unused-javascript",
-"titre": "Réduisez les ressources JavaScript inutilisées",
-"gain_ms": 300,
-"gain_ko": 77
-}
-],
-"echecs": [
-{
-"id": "first-contentful-paint",
-"categorie": "performance",
-"titre": "First Contentful Paint"
-},
-{
-"id": "largest-contentful-paint",
-"categorie": "performance",
-"titre": "Largest Contentful Paint"
-}
-]
+"pistes": [],
+"echecs": []
 },
 {
 "id": "pistol",
 "nom": "Pistolet",
 "url": "https://pistol.montirsportif.com/",
 "notes": {
-"performance": 98,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 956,
-"lcp": 1277,
-"tbt": 150,
+"fcp": 1036,
+"lcp": 1396,
+"tbt": 107,
 "cls": 0.003,
-"si": 1595,
+"si": 1593,
 "poids": 998
 },
 "pistes": [],
@@ -75,12 +57,12 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1697,
-"lcp": 1697,
-"tbt": 118,
-"cls": 0,
-"si": 2514,
-"poids": 997
+"fcp": 1682,
+"lcp": 1682,
+"tbt": 70,
+"cls": 0.003,
+"si": 2344,
+"poids": 998
 },
 "pistes": [],
 "echecs": []
@@ -90,86 +72,70 @@
 "nom": "Carabine",
 "url": "https://rifle.montirsportif.com/",
 "notes": {
-"performance": 93,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1635,
-"lcp": 2908,
-"tbt": 143,
+"fcp": 1575,
+"lcp": 1938,
+"tbt": 56,
 "cls": 0.003,
-"si": 1913,
-"poids": 1004
+"si": 1575,
+"poids": 979
 },
 "pistes": [],
-"echecs": [
-{
-"id": "largest-contentful-paint",
-"categorie": "performance",
-"titre": "Largest Contentful Paint"
-}
-]
+"echecs": []
 },
 {
 "id": "edt",
 "nom": "École de tir",
 "url": "https://edt.montirsportif.com/",
 "notes": {
-"performance": 93,
+"performance": 98,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1845,
-"lcp": 1845,
-"tbt": 119,
-"cls": 0.123,
-"si": 1845,
-"poids": 991
+"fcp": 1769,
+"lcp": 1769,
+"tbt": 83,
+"cls": 0,
+"si": 2861,
+"poids": 992
 },
-"pistes": [],
-"echecs": [
+"pistes": [
 {
-"id": "first-contentful-paint",
-"categorie": "performance",
-"titre": "First Contentful Paint"
-},
-{
-"id": "cumulative-layout-shift",
-"categorie": "performance",
-"titre": "Cumulative Layout Shift"
+"id": "server-response-time",
+"titre": "Le temps de réponse initial du serveur était court",
+"gain_ms": 205,
+"gain_ko": 0
 }
-]
+],
+"echecs": []
 },
 {
 "id": "sq",
 "nom": "SQ Air",
 "url": "https://sq.montirsportif.com/",
 "notes": {
-"performance": 86,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1528,
-"lcp": 1528,
-"tbt": 70,
-"cls": 0.263,
-"si": 1528,
+"fcp": 1606,
+"lcp": 1606,
+"tbt": 42,
+"cls": 0,
+"si": 1754,
 "poids": 971
 },
 "pistes": [],
-"echecs": [
-{
-"id": "cumulative-layout-shift",
-"categorie": "performance",
-"titre": "Cumulative Layout Shift"
-}
-]
+"echecs": []
 },
 {
 "id": "tar",
@@ -182,11 +148,11 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1547,
-"lcp": 1547,
-"tbt": 80,
+"fcp": 1760,
+"lcp": 1760,
+"tbt": 32,
 "cls": 0.011,
-"si": 1547,
+"si": 1760,
 "poids": 960
 },
 "pistes": [],
@@ -197,54 +163,20 @@
 "nom": "Handi",
 "url": "https://handi.montirsportif.com/",
 "notes": {
-"performance": 94,
+"performance": 98,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1653,
-"lcp": 2901,
-"tbt": 110,
-"cls": 0.003,
-"si": 1962,
+"fcp": 1841,
+"lcp": 1841,
+"tbt": 90,
+"cls": 0,
+"si": 1841,
 "poids": 979
 },
 "pistes": [],
-"echecs": [
-{
-"id": "largest-contentful-paint",
-"categorie": "performance",
-"titre": "Largest Contentful Paint"
-}
-]
-},
-{
-"id": "juge",
-"nom": "Juge",
-"url": "https://juge.montirsportif.com/",
-"notes": {
-"performance": 97,
-"accessibility": 100,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 1830,
-"lcp": 1830,
-"tbt": 95,
-"cls": 0,
-"si": 2990,
-"poids": 971
-},
-"pistes": [
-{
-"id": "server-response-time",
-"titre": "Le temps de réponse initial du serveur était court",
-"gain_ms": 197,
-"gain_ko": 0
-}
-],
 "echecs": [
 {
 "id": "first-contentful-paint",
@@ -254,9 +186,9 @@
 ]
 },
 {
-"id": "qcm",
-"nom": "QCM",
-"url": "https://qcm.montirsportif.com/",
+"id": "juge",
+"nom": "Juge",
+"url": "https://juge.montirsportif.com/",
 "notes": {
 "performance": 99,
 "accessibility": 100,
@@ -264,11 +196,32 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1526,
-"lcp": 1526,
-"tbt": 77,
-"cls": 0.008,
-"si": 1526,
+"fcp": 1695,
+"lcp": 1695,
+"tbt": 34,
+"cls": 0,
+"si": 2538,
+"poids": 971
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "qcm",
+"nom": "QCM",
+"url": "https://qcm.montirsportif.com/",
+"notes": {
+"performance": 98,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1772,
+"lcp": 1772,
+"tbt": 69,
+"cls": 0.012,
+"si": 1772,
 "poids": 1019
 },
 "pistes": [],
@@ -279,164 +232,111 @@
 "nom": "Sécurité",
 "url": "https://secu.montirsportif.com/",
 "notes": {
-"performance": 91,
-"accessibility": 100,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 2736,
-"lcp": 2736,
-"tbt": 99,
-"cls": 0.003,
-"si": 2736,
-"poids": 963
-},
-"pistes": [
-{
-"id": "unused-javascript",
-"titre": "Réduisez les ressources JavaScript inutilisées",
-"gain_ms": 460,
-"gain_ko": 77
-}
-],
-"echecs": [
-{
-"id": "first-contentful-paint",
-"categorie": "performance",
-"titre": "First Contentful Paint"
-},
-{
-"id": "largest-contentful-paint",
-"categorie": "performance",
-"titre": "Largest Contentful Paint"
-}
-]
-},
-{
-"id": "club",
-"nom": "Club",
-"url": "https://club.montirsportif.com/",
-"notes": {
-"performance": 94,
-"accessibility": 100,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 1529,
-"lcp": 1735,
-"tbt": 94,
-"cls": 0.123,
-"si": 1587,
-"poids": 1031
-},
-"pistes": [],
-"echecs": [
-{
-"id": "cumulative-layout-shift",
-"categorie": "performance",
-"titre": "Cumulative Layout Shift"
-}
-]
-},
-{
-"id": "iau",
-"nom": "Arbalète",
-"url": "https://iau.montirsportif.com/",
-"notes": {
-"performance": 89,
-"accessibility": 100,
-"best-practices": 100,
-"seo": 100
-},
-"metriques": {
-"fcp": 2910,
-"lcp": 2910,
-"tbt": 125,
-"cls": 0.003,
-"si": 2914,
-"poids": 856
-},
-"pistes": [
-{
-"id": "unused-javascript",
-"titre": "Réduisez les ressources JavaScript inutilisées",
-"gain_ms": 300,
-"gain_ko": 77
-}
-],
-"echecs": [
-{
-"id": "first-contentful-paint",
-"categorie": "performance",
-"titre": "First Contentful Paint"
-},
-{
-"id": "largest-contentful-paint",
-"categorie": "performance",
-"titre": "Largest Contentful Paint"
-}
-]
-},
-{
-"id": "mlaic",
-"nom": "Armes anciennes",
-"url": "https://mlaic.montirsportif.com/",
-"notes": {
 "performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 1542,
-"lcp": 1542,
-"tbt": 93,
-"cls": 0.003,
-"si": 1542,
-"poids": 960
+"fcp": 1761,
+"lcp": 1761,
+"tbt": 45,
+"cls": 0.0,
+"si": 1761,
+"poids": 963
 },
 "pistes": [],
 "echecs": []
+},
+{
+"id": "club",
+"nom": "Club",
+"url": "https://club.montirsportif.com/",
+"notes": {
+"performance": 97,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1555,
+"lcp": 2199,
+"tbt": 52,
+"cls": 0.073,
+"si": 1655,
+"poids": 1031
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "iau",
+"nom": "Arbalète",
+"url": "https://iau.montirsportif.com/",
+"notes": {
+"performance": 98,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1585,
+"lcp": 1599,
+"tbt": 100,
+"cls": 0,
+"si": 2686,
+"poids": 856
+},
+"pistes": [],
+"echecs": []
+},
+{
+"id": "mlaic",
+"nom": "Armes anciennes",
+"url": "https://mlaic.montirsportif.com/",
+"notes": {
+"performance": 98,
+"accessibility": 100,
+"best-practices": 100,
+"seo": 100
+},
+"metriques": {
+"fcp": 1828,
+"lcp": 1828,
+"tbt": 93,
+"cls": 0,
+"si": 1879,
+"poids": 961
+},
+"pistes": [],
+"echecs": [
+{
+"id": "first-contentful-paint",
+"categorie": "performance",
+"titre": "First Contentful Paint"
+}
+]
 },
 {
 "id": "prov",
 "nom": "Prov",
 "url": "https://prov.montirsportif.com/",
 "notes": {
-"performance": 70,
+"performance": 78,
 "accessibility": 98,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 2747,
-"lcp": 2747,
-"tbt": 108,
-"cls": 0.474,
-"si": 3090,
+"fcp": 1739,
+"lcp": 1739,
+"tbt": 52,
+"cls": 0.495,
+"si": 2430,
 "poids": 1107
 },
-"pistes": [
-{
-"id": "unused-javascript",
-"titre": "Réduisez les ressources JavaScript inutilisées",
-"gain_ms": 300,
-"gain_ko": 77
-}
-],
+"pistes": [],
 "echecs": [
-{
-"id": "first-contentful-paint",
-"categorie": "performance",
-"titre": "First Contentful Paint"
-},
-{
-"id": "largest-contentful-paint",
-"categorie": "performance",
-"titre": "Largest Contentful Paint"
-},
 {
 "id": "cumulative-layout-shift",
 "categorie": "performance",
@@ -460,11 +360,11 @@
 "seo": 100
 },
 "metriques": {
-"fcp": 1587,
-"lcp": 1587,
-"tbt": 79,
+"fcp": 1750,
+"lcp": 1750,
+"tbt": 26,
 "cls": 0.016,
-"si": 1587,
+"si": 1750,
 "poids": 961
 },
 "pistes": [],
@@ -475,39 +375,21 @@
 "nom": "Thot",
 "url": "https://thot.montirsportif.com/",
 "notes": {
-"performance": 90,
+"performance": 99,
 "accessibility": 100,
 "best-practices": 100,
 "seo": 100
 },
 "metriques": {
-"fcp": 2746,
-"lcp": 2746,
-"tbt": 142,
-"cls": 0,
-"si": 2847,
+"fcp": 1717,
+"lcp": 1717,
+"tbt": 61,
+"cls": 0.033,
+"si": 1717,
 "poids": 991
 },
-"pistes": [
-{
-"id": "unused-javascript",
-"titre": "Réduisez les ressources JavaScript inutilisées",
-"gain_ms": 300,
-"gain_ko": 77
-}
-],
-"echecs": [
-{
-"id": "first-contentful-paint",
-"categorie": "performance",
-"titre": "First Contentful Paint"
-},
-{
-"id": "largest-contentful-paint",
-"categorie": "performance",
-"titre": "Largest Contentful Paint"
-}
-]
+"pistes": [],
+"echecs": []
 }
 ]
 }
